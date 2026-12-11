@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>個人用モバイルニュースリーダー</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      overscroll-behavior-x: contain;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideInFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-enter {
+      animation: slideInFade 0.18s ease-out;
+    }
+  </style>
+</head>
+<body class="text-slate-900 antialiased">
+  <div id="app" class="mx-auto min-h-screen max-w-md bg-white shadow-xl flex flex-col relative">
+    <!-- Sticky Header & 9-Color Tab Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 transition-colors duration-200" id="mainHeader">
+      <div class="h-1 w-full transition-colors duration-300" id="themeTopBar" style="background-color: #DC2626;"></div>
+      <div class="px-4 pt-2.5 pb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="themeDot" class="w-2.5 h-2.5 rounded-full shrink-0 transition-colors duration-300" style="background-color: #DC2626;"></span>
+          <h1 class="text-base font-bold tracking-tight text-slate-900 truncate">My News Reader</h1>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600" id="updatedBadge">
+            6〜21時更新・24h以内
+          </span>
+          <button id="refreshBtn" type="button" title="最新データを再読み込み" class="p-1.5 rounded-full text-slate-500 hover:bg-slate-100 active:scale-95 transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 9 Rainbow Tabs (Scrollable with auto-centering) -->
+      <nav aria-label="ニュースカテゴリ" class="flex overflow-x-auto no-scrollbar border-t border-slate-100 bg-white" id="tabBar">
+        <!-- Rendered by JS -->
+      </nav>
+    </header>
+
+    <!-- Filter & Search Bar -->
+    <div class="px-3 py-2 bg-slate-50 border-b border-slate-200 flex flex-col gap-2">
+      <div class="flex items-center gap-1.5">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="searchInput" type="search" placeholder="見出し・媒体名で絞り込み..." class="w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 py-1.5 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-300" />
+        </div>
+        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shrink-0" role="group" aria-label="コンテンツ種別">
+          <button type="button" data-kind="all" class="kind-btn px-2 py-1 text-[11px] font-medium rounded-md transition">全て</button>
+          <button type="button" data-kind="article" class="kind-btn px-2 py-1 text-[11px] font-medium rounded-md transition">記事</button>
+          <button type="button" data-kind="youtube" class="kind-btn px-2 py-1 text-[11px] font-medium rounded-md transition">動画</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-[11px] text-slate-500 px-0.5">
+        <span id="tabSubtitle" class="truncate mr-2">日向坂46・24時間以内（同一媒体最大6件）</span>
+        <span id="itemCountBadge" class="font-medium text-slate-700 shrink-0">0件</span>
+      </div>
+    </div>
+
+    <!-- Swipeable Main Feed Area -->
+    <main id="swipeContainer" class="flex-1 px-3 py-3 space-y-3 bg-slate-50/60 min-h-[70vh] touch-pan-y">
+      <!-- Market & Heatmap Section (Shown on jp_stocks / us_stocks tabs) -->
+      <section id="marketSection" class="hidden space-y-3"></section>
+
+      <!-- News & YouTube Cards -->
+      <div id="feedList" class="space-y-2.5"></div>
+    </main>
+
+    <!-- Bottom Swipe & Navigation Hint Bar -->
+    <footer class="sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2 flex items-center justify-between text-xs text-slate-500">
+      <button id="prevTabBtn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md hover:bg-slate-100 active:scale-95 transition font-medium">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        <span id="prevTabLabel">Yahoo!</span>
+      </button>
+      <span class="text-[10px] text-slate-400 select-none">← 左スワイプで右タブ / 広告なし</span>
+      <button id="nextTabBtn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-md hover:bg-slate-100 active:scale-95 transition font-medium">
+        <span id="nextTabLabel">野球</span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-14 left-1/2 -translate-x-1/2 z-50 hidden rounded-full bg-slate-900/90 px-4 py-1.5 text-xs font-medium text-white shadow-lg transition-opacity"></div>
+
+  <script>
+    // 左から赤→橙→黄→黄緑→緑→水色→青→藍→紫の9タブ構成
+    const TABS = [
+      { id: 'hinatazaka', label: '日向坂46', short: '日向坂46', color: '#DC2626', lightBg: '#FEF2F2', desc: '日向坂46公式・音楽ニュース・YouTube' },
+      { id: 'baseball', label: '野球', short: '野球', color: '#EA580C', lightBg: '#FFF7ED', desc: '広島東洋カープ中心・NPB・YouTube' },
+      { id: 'soccer', label: 'サッカー', short: 'サッカー', color: '#CA8A04', lightBg: '#FEFCE8', desc: 'サンフレッチェ広島・日本代表中心' },
+      { id: 'entame', label: 'エンタメ', short: 'エンタメ', color: '#65A30D', lightBg: '#F7FEE7', desc: '映画・音楽（週刊誌・ゴシップ除外）' },
+      { id: 'politics_econ', label: '政治経済', short: '政治経済', color: '#16A34A', lightBg: '#F0FDF4', desc: '政策中心の政治・経済・解説YouTube' },
+      { id: 'overseas', label: '海外の反応', short: '海外の反応', color: '#0891B2', lightBg: '#ECFEFF', desc: '海外メディア・国際世論（日本語翻訳）' },
+      { id: 'jp_stocks', label: '日本株', short: '日本株', color: '#2563EB', lightBg: '#EFF6FF', desc: '前日市況・日本株ヒートマップ・FISCO/日経CNBC' },
+      { id: 'us_stocks', label: '米国株', short: '米国株', color: '#4F46E5', lightBg: '#EEF2FF', desc: '前日市況・米国株ヒートマップ・Reuters/CNBC' },
+      { id: 'yahoo_news', label: 'Yahoo!ニュース', short: 'Yahoo!', color: '#9333EA', lightBg: '#FAF5FF', desc: '主要トピックス（元媒体名を出典表示）' }
+    ];
+
+    const FALLBACK_DATA = {
+      updated_at: "2026-12-11T21:40:00+09:00",
+      max_age_hours: 24,
+      max_per_source: 6,
+      market_topics_jp: [
+        "日経平均6万円攻防下でタカ派FRBが残した影響と短期シナリオに注目",
+        "米株安を受け東京市場でも半導体・主力株の動向を警戒（FISCO / 日経CNBC）"
+      ],
+      market_topics_us: [
+        "米国株は全面安（S&P500 -2.91%の7,046.57、ダウ -1,586.58ドルの49,148.59）",
+        "11月米CPIは前年比+3.7%、コア+2.9%と5月以来の高い伸びで利上げ観測継続",
+        "英データセンター事業者NscaleがAnthropic向け大型施設計画を一時停止"
+      ],
+      tabs: {
+        hinatazaka: [
+          {
+            id: "hz-1",
+            tab: "hinatazaka",
+            kind: "article",
+            title: "日向坂46 ARENA TOUR「ひなくり2026」12月11日生配信＆森本茉莉 卒業セレモニー開催",
+            original_title: "",
+            summary: "約4年ぶりに復活する「ひなくり」全国3都市ツアー。12月11日公演では三期生・森本茉莉の卒業セレモニーも開催され、Leminoで生配信およびリピート配信を実施。",
+            url: "https://lemino.docomo.ne.jp/leminonews/articles/hinatazaka46-arena-tour-hinakuri-2026-livestreaming",
+            source: "Lemino",
+            published_at: "2026-12-11T18:30:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "hz-2",
+            tab: "hinatazaka",
+            kind: "article",
+            title: "映画『ゼンブ・オブ・ワールド』劇中アイドルグループ「Blue Hour」メンバー解禁＆公式ノベライズ発売決定",
+            original_title: "",
+            summary: "2027年2月26日公開予定の映画『ゼンブ・オブ・ワールド』および四期生出演作の関連展開を発表。",
+            url: "https://www.hinatazaka46.com/s/official/news/list",
+            source: "日向坂46公式サイト",
+            published_at: "2026-12-10T18:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "hz-3",
+            tab: "hinatazaka",
+            kind: "youtube",
+            title: "日向坂ちゃんねる 最新動画チェック",
+            original_title: "",
+            summary: "指定チャンネル（@hinatazakachannel）の24時間以内の新着動画をYouTube RSSから自動取得します。",
+            url: "https://youtube.com/@hinatazakachannel",
+            source: "日向坂ちゃんねる",
+            published_at: "2026-12-11T15:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          }
+        ],
+        baseball: [
+          {
+            id: "bb-1",
+            tab: "baseball",
+            kind: "article",
+            title: "広島東洋カープ シーズンオフイベント（2026/12/14〜12/20）開催のお知らせ",
+            original_title: "",
+            summary: "広島東洋カープ公式より、12月中旬に開催されるシーズンオフイベントの詳細スケジュールが発表。",
+            url: "https://www.carp.co.jp/news/20261211_01",
+            source: "広島東洋カープ公式",
+            published_at: "2026-12-11T16:40:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "bb-2",
+            tab: "baseball",
+            kind: "article",
+            title: "【フロントドア】カープドラ1・山里宝選手が語る野球観＆ボクシング世界王者・増田陸選手が生出演",
+            original_title: "",
+            summary: "広島ホームテレビ「フロントドア」にて、カープのドラフト1位・山里宝選手が自身の野球観を語る特別企画を放送。",
+            url: "https://newscast.jp/smart/news/2335212",
+            source: "広島ホームテレビ",
+            published_at: "2026-12-11T19:40:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "bb-3",
+            tab: "baseball",
+            kind: "youtube",
+            title: "カープ関連チャンネル（@kyounocarp / @carpmatsuyann55 / @satozakichannel1910）新着連携",
+            original_title: "",
+            summary: "指定された野球・カープ系YouTubeチャンネルから24時間以内の動画を自動収集して表示します。",
+            url: "https://youtube.com/@kyounocarp",
+            source: "今日のカープ",
+            published_at: "2026-12-11T14:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          }
+        ],
+        soccer: [
+          {
+            id: "sc-1",
+            tab: "soccer",
+            kind: "article",
+            title: "天皇杯 サンフレッチェ広島が京都サンガに2-1で勝利しベスト8進出",
+            original_title: "",
+            summary: "天皇杯ベスト16でサンフレッチェ広島は前半に先制し、後半も追加点を挙げて京都サンガに2-1で競り勝った。GK大迫も好セーブで貢献。",
+            url: "https://www.kbs-kyoto.co.jp/news/2026/12/n20261211_149011.htm",
+            source: "KBS京都",
+            published_at: "2026-12-11T18:36:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "sc-2",
+            tab: "soccer",
+            kind: "article",
+            title: "U-18日本代表（2026 SBSカップ国際ユースサッカー）にサンフレッチェ広島ユース・原湊士選手が選出",
+            original_title: "",
+            summary: "12月17日〜20日に開催されるSBSカップ国際ユースサッカーのU-18日本代表メンバーに、サンフレッチェ広島ユース所属MF原湊士選手が選出。",
+            url: "https://www.sanfrecce.co.jp/news/academy/13119",
+            source: "サンフレッチェ広島公式",
+            published_at: "2026-12-11T15:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "sc-3",
+            tab: "soccer",
+            kind: "youtube",
+            title: "サッカーラボ / 日本代表解説チャンネル連携",
+            original_title: "",
+            summary: "指定されたサッカー系YouTubeチャンネル（@soccer-labo 等）の最新動画を自動取得します。",
+            url: "https://youtube.com/@soccer-labo",
+            source: "サッカーラボ",
+            published_at: "2026-12-11T12:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          }
+        ],
+        entame: [
+          {
+            id: "en-1",
+            tab: "entame",
+            kind: "article",
+            title: "back number、初のアジアツアーより「ヒロイン」台北公演ライブ映像を公開",
+            original_title: "",
+            summary: "back numberが台北アリーナで行われたアジアツアー公演の「ヒロイン」ライブ映像をオフィシャルYouTubeで公開。12月23日には日産スタジアム公演BD/DVDも発売。",
+            url: "https://tvfan.kyodo.co.jp/music/news-music/1533980",
+            source: "エンタメOVO",
+            published_at: "2026-12-11T20:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "en-2",
+            tab: "entame",
+            kind: "article",
+            title: "小津安二郎×山田洋次×小曽根真『大人の見る繪本 生れてはみたけれど REBORN』2027年2月公開決定",
+            original_title: "",
+            summary: "1932年の小津安二郎監督サイレント映画が、山田洋次監督の総合監修と小曽根真のピアノ音楽で新音声版として劇場公開されることが決定。",
+            url: "https://prtimes.jp/main/html/rd/p/000000660.000053064.html",
+            source: "松竹 / PR TIMES",
+            published_at: "2026-12-11T07:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          }
+        ],
+        politics_econ: [
+          {
+            id: "pe-1",
+            tab: "politics_econ",
+            kind: "article",
+            title: "消費減税法案、参院特別委で否決 政府与党は本会議で逆転可決・成立目指す",
+            original_title: "",
+            summary: "来年4月から2年間、食料品の消費税率を8%から1%へ引き下げ、中・低所得者への給付を行う消費減税関連法案について、与党は本会議での逆転可決を目指す方針。",
+            url: "https://www.kab.co.jp/news/article/17126795",
+            source: "熊本朝日放送",
+            published_at: "2026-12-11T19:55:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "pe-2",
+            tab: "politics_econ",
+            kind: "article",
+            title: "令和9年度予算編成大綱案を議論：食料品減税・既存基金の国庫返納など歳出改革を明記",
+            original_title: "",
+            summary: "政調全体会議で来年度予算編成大綱の原案を議論。補正予算依存からの脱却や2年間限定の飲食料品消費税率1%への引き下げ等を盛り込む。",
+            url: "https://www.jimin.jp/news/information/214829.html",
+            source: "自由民主党",
+            published_at: "2026-12-11T16:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "pe-3",
+            tab: "politics_econ",
+            kind: "youtube",
+            title: "東洋経済TV / 虎ノ門ニュース 政策解説チャンネル連携",
+            original_title: "",
+            summary: "指定された政治経済系YouTubeチャンネル（@toyokeizaitv, @toranomonnews 等）から24時間以内の動画を自動取得します。",
+            url: "https://youtube.com/@toyokeizaitv",
+            source: "東洋経済TV",
+            published_at: "2026-12-11T15:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          }
+        ],
+        overseas: [
+          {
+            id: "ov-1",
+            tab: "overseas",
+            kind: "article",
+            title: "ジェトロ「2026年度 海外進出日系企業実態調査（中東編）」：物流混乱下でも事業拡大意欲は底堅い",
+            original_title: "JETRO 2026 Survey of Japanese Companies in the Middle East: Resilient Expansion Amid Logistics Disruption",
+            summary: "国際物流の混乱で84.8%が影響を受けつつも、UAEやサウジアラビア進出企業の半数以上が今後1〜2年の事業拡大を見込む結果となった。",
+            url: "https://www.jetro.go.jp/biznews/2026/12/a248bcb90b6340b1.html",
+            source: "ジェトロ",
+            published_at: "2026-12-11T13:00:00+09:00",
+            is_translated: true,
+            thumbnail: ""
+          },
+          {
+            id: "ov-2",
+            tab: "overseas",
+            kind: "article",
+            title: "米国・世界世論調査に見る日本への好感度：米国の65%が日本を好意的に評価（8pt上昇）",
+            original_title: "Pew Research Center: 65% of Americans Hold Favorable View of Japan in 2026 Global Survey",
+            summary: "ピュー・リサーチ・センターの国際世論調査で日本の感情温度計スコアが2016年比8ポイント上昇。ASEANでも93%が友好的と回答。",
+            url: "https://www.leanwisdom.com/travel/kaigainohannou-51305/",
+            source: "Pew Research / 調査まとめ",
+            published_at: "2026-12-10T20:00:00+09:00",
+            is_translated: true,
+            thumbnail: ""
+          }
+        ],
+        jp_stocks: [
+          {
+            id: "jp-1",
+            tab: "jp_stocks",
+            kind: "article",
+            title: "明日の株式相場に向けて＝日経平均6万円攻防下で「タカ派FRB」が残した影響",
+            original_title: "",
+            summary: "米国市場の利上げ警戒感と東京市場の半導体・輸出関連株の動向を解説（FISCO / 日経CNBC / 株探参照）。",
+            url: "https://s.kabutan.jp/news/n202612101236/",
+            source: "株探",
+            published_at: "2026-12-11T17:57:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "jp-2",
+            tab: "jp_stocks",
+            kind: "youtube",
+            title: "日経CNBC / 松井証券 / ピクテ・ジャパン 日本株解説チャンネル連携",
+            original_title: "",
+            summary: "指定チャンネル（@nikkeicnbc, @kabu.moriguchi, @matsuisecurities-sub 等）の最新動画を自動取得します。",
+            url: "https://youtube.com/@nikkeicnbc",
+            source: "日経CNBC",
+            published_at: "2026-12-11T17:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          }
+        ],
+        us_stocks: [
+          {
+            id: "us-1",
+            tab: "us_stocks",
+            kind: "article",
+            title: "米株価指数先物 下落、積極利上げ観測と景気減速懸念",
+            original_title: "US Stock Futures Slip Amid Hawkish Fed Rate Expectations and Growth Concerns",
+            summary: "ダウ平均先物・S&P500先物・NASDAQ100先物がそろって下落。FRBの利上げ姿勢と景気減速への警戒感が意識されている。",
+            url: "https://kabutan.jp/news/marketnews/?b=n202612110514",
+            source: "Reuters / 株探",
+            published_at: "2026-12-11T10:45:00+09:00",
+            is_translated: true,
+            thumbnail: ""
+          },
+          {
+            id: "us-2",
+            tab: "us_stocks",
+            kind: "article",
+            title: "ダウ先物・ナスダック100が下落、AIデータセンター建設停止や11月米CPIに注目",
+            original_title: "Dow, Nasdaq 100 Futures Fall as Nscale Pauses Anthropic Data Center Build",
+            summary: "英ネオクラウドNscaleがAnthropic向けデータセンター建設計画を一時停止したことでAI投資への警戒感が再燃。半導体株中心に売りが優勢となった。",
+            url: "https://s.kabutan.jp/news/n202612101236/",
+            source: "CNBC / 株探",
+            published_at: "2026-12-10T22:01:00+09:00",
+            is_translated: true,
+            thumbnail: ""
+          },
+          {
+            id: "us-3",
+            tab: "us_stocks",
+            kind: "youtube",
+            title: "PAN米国株 / ロジャーパパ / たぱぞう米国株 チャンネル連携",
+            original_title: "",
+            summary: "指定された米国株YouTubeチャンネル（@pan-invest, @rogerpapa, @watusinvestor, @tapazou29）の最新動画を自動取得します。",
+            url: "https://youtube.com/@pan-invest",
+            source: "PAN米国株投資",
+            published_at: "2026-12-11T16:00:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          }
+        ],
+        yahoo_news: [
+          {
+            id: "yn-1",
+            tab: "yahoo_news",
+            kind: "article",
+            title: "消費減税法案、参院特別委で否決 政府与党は本会議で逆転可決・成立目指す",
+            original_title: "",
+            summary: "Yahoo!ニューストピックス経由の記事でも、出典表示には集約元ではなく記事を出した元媒体名（例：熊本朝日放送）を表示します。",
+            url: "https://www.kab.co.jp/news/article/17126795",
+            source: "熊本朝日放送",
+            published_at: "2026-12-11T19:55:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          },
+          {
+            id: "yn-2",
+            tab: "yahoo_news",
+            kind: "article",
+            title: "天皇杯 サンフレッチェ広島が京都サンガに2-1で勝利しベスト8進出",
+            original_title: "",
+            summary: "週刊誌系・ゴシップ・釣り記事は自動除外され、元媒体名を出典として表示します。",
+            url: "https://www.kbs-kyoto.co.jp/news/2026/12/n20261211_149011.htm",
+            source: "KBS京都",
+            published_at: "2026-12-11T18:36:00+09:00",
+            is_translated: false,
+            thumbnail: ""
+          }
+        ]
+      }
+    };
+
+    const state = {
+      activeTabIndex: 0,
+      kindFilter: 'all',
+      searchQuery: '',
+      showMarketTopics: true,
+      newsData: FALLBACK_DATA,
+      revealedOriginalIds: new Set()
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function formatRelativeTime(isoStr) {
+      const dt = new Date(isoStr);
+      if (Number.isNaN(dt.getTime())) return '';
+      const diffMs = Date.now() - dt.getTime();
+      const diffMin = Math.floor(diffMs / 60000);
+      if (diffMin < 1) return 'たった今';
+      if (diffMin < 60) return `${diffMin}分前`;
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour <= 24) return `${diffHour}時間前`;
+      const m = dt.getMonth() + 1;
+      const d = dt.getDate();
+      const hh = String(dt.getHours()).padStart(2, '0');
+      const mm = String(dt.getMinutes()).padStart(2, '0');
+      return `${m}/${d} ${hh}:${mm}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getFilteredItems(tabId) {
+      const raw = [...((state.newsData.tabs && state.newsData.tabs[tabId]) || [])]
+        .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime());
+      const q = state.searchQuery.trim().toLowerCase();
+      const sourceCounts = {};
+      const result = [];
+
+      for (const item of raw) {
+        if (state.kindFilter !== 'all' && item.kind !== state.kindFilter) continue;
+        if (q) {
+          const hay = `${item.title} ${item.summary} ${item.source} ${item.original_title || ''}`.toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+        const src = item.source || '不明';
+        sourceCounts[src] = (sourceCounts[src] || 0) + 1;
+        if (sourceCounts[src] > 6) continue;
+        result.push(item);
+      }
+      return result;
+    }
+
+    function renderTabs() {
+      const tabBar = document.getElementById('tabBar');
+      tabBar.innerHTML = TABS.map((tab, idx) => {
+        const isActive = idx === state.activeTabIndex;
+        return `
+          <button
+            type="button"
+            data-tab-index="${idx}"
+            class="tab-btn relative py-2.5 px-3 text-[11px] font-bold tracking-tight transition-colors shrink-0 whitespace-nowrap"
+            style="color: ${isActive ? tab.color : '#64748b'}; background-color: ${isActive ? tab.lightBg : 'transparent'};"
+          >
+            <span>${escapeHtml(tab.short)}</span>
+            <span
+              class="absolute bottom-0 left-0 right-0 h-[3px] transition-opacity duration-200"
+              style="background-color: ${tab.color}; opacity: ${isActive ? 1 : 0};"
+            ></span>
+          </button>
+        `;
+      }).join('');
+
+      tabBar.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-tab-index'));
+          selectTab(idx, true);
+        });
+      });
+
+      const activeBtn = tabBar.querySelector(`[data-tab-index="${state.activeTabIndex}"]`);
+      if (activeBtn && activeBtn.scrollIntoView) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function renderThemeAndFooter() {
+      const activeTab = TABS[state.activeTabIndex];
+      document.getElementById('themeTopBar').style.backgroundColor = activeTab.color;
+      document.getElementById('themeDot').style.backgroundColor = activeTab.color;
+      document.getElementById('tabSubtitle').textContent = `${activeTab.label}・${activeTab.desc}`;
+
+      const prevIdx = (state.activeTabIndex - 1 + TABS.length) % TABS.length;
+      const nextIdx = (state.activeTabIndex + 1) % TABS.length;
+      document.getElementById('prevTabLabel').textContent = TABS[prevIdx].short;
+      document.getElementById('nextTabLabel').textContent = TABS[nextIdx].short;
+
+      document.querySelectorAll('.kind-btn').forEach(btn => {
+        const k = btn.getAttribute('data-kind');
+        const active = k === state.kindFilter;
+        btn.style.backgroundColor = active ? activeTab.color : 'transparent';
+        btn.style.color = active ? '#ffffff' : '#475569';
+      });
+    }
+
+    function loadTradingViewHeatmap(container, dataSource) {
+      container.innerHTML = '';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'tradingview-widget-container w-full h-full';
+      const widgetDiv = document.createElement('div');
+      widgetDiv.className = 'tradingview-widget-container__widget w-full h-full';
+      wrapper.appendChild(widgetDiv);
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js';
+      script.async = true;
+      script.text = JSON.stringify({
+        exchanges: [],
+        dataSource: dataSource,
+        grouping: "sector",
+        blockSize: "market_cap_basic",
+        blockColor: "change",
+        locale: "ja",
+        symbolUrl: "",
+        colorTheme: "light",
+        hasTopBar: false,
+        isDataSetEnabled: false,
+        isZoomEnabled: true,
+        hasSymbolTooltip: true,
+        width: "100%",
+        height: "100%"
+      });
+      wrapper.appendChild(script);
+      container.appendChild(wrapper);
+    }
+
+    function renderMarketSection() {
+      const section = document.getElementById('marketSection');
+      const activeTab = TABS[state.activeTabIndex];
+      if (activeTab.id !== 'jp_stocks' && activeTab.id !== 'us_stocks') {
+        section.classList.add('hidden');
+        section.innerHTML = '';
+        return;
+      }
+
+      const isJp = activeTab.id === 'jp_stocks';
+      const dataSource = isJp ? 'NI225' : 'SPX500';
+      const topics = isJp ? (state.newsData.market_topics_jp || []) : (state.newsData.market_topics_us || []);
+      const titleText = isJp ? '前日の日本株市況・トピック' : '前日の米国株市況・トピック';
+      const heatmapTitle = isJp ? 'セクター別株式ヒートマップ（日本株225）' : 'セクター別株式ヒートマップ（S&P500）';
+      const refText = isJp
+        ? '参照: FISCO / 日経CNBC / Reuters / 株探'
+        : '参照: Reuters / Yahoo! Finance US / CNBC Markets';
+      const accentBorder = isJp ? 'border-blue-200' : 'border-indigo-200';
+      const accentBg = isJp ? 'bg-blue-50/80' : 'bg-indigo-50/80';
+      const accentText = isJp ? 'text-blue-600' : 'text-indigo-600';
+      const accentTitle = isJp ? 'text-blue-950' : 'text-indigo-950';
+      const bulletBg = isJp ? 'bg-blue-500' : 'bg-indigo-500';
+
+      section.classList.remove('hidden');
+      const topicsHtml = topics.length
+        ? topics.map(t => `<li class="flex items-start gap-1.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full ${bulletBg} shrink-0"></span><span>${escapeHtml(t)}</span></li>`).join('')
+        : '<li class="text-slate-400">市況トピックを取得中...</li>';
+
+      section.innerHTML = `
+        <div class="rounded-xl border ${accentBorder} bg-white shadow-sm overflow-hidden">
+          <button id="toggleMarketTopicsBtn" type="button" class="w-full px-3.5 py-2.5 ${accentBg} flex items-center justify-between text-left">
+            <div class="flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-4 h-4 ${accentText}"></i>
+              <span class="text-xs font-bold ${accentTitle}">${titleText}</span>
+            </div>
+            <i data-lucide="${state.showMarketTopics ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 ${accentText}"></i>
+          </button>
+          ${state.showMarketTopics ? `
+            <div class="px-3.5 py-2.5 text-xs text-slate-700 space-y-1.5 border-t border-slate-100">
+              <ul class="space-y-1.5">${topicsHtml}</ul>
+              <p class="text-[10px] text-slate-400 pt-1">${refText}</p>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="layout-grid" class="w-4 h-4 ${accentText}"></i>
+              <span class="text-xs font-bold text-slate-800">${heatmapTitle}</span>
+            </div>
+            <span class="text-[10px] font-medium text-slate-400">TradingView</span>
+          </div>
+          <div id="tvHeatmapContainer" class="w-full h-72 bg-slate-50"></div>
+        </div>
+      `;
+
+      document.getElementById('toggleMarketTopicsBtn').addEventListener('click', () => {
+        state.showMarketTopics = !state.showMarketTopics;
+        renderMarketSection();
+        lucide.createIcons();
+      });
+
+      const hmContainer = document.getElementById('tvHeatmapContainer');
+      loadTradingViewHeatmap(hmContainer, dataSource);
+    }
+
+    function renderFeed() {
+      const activeTab = TABS[state.activeTabIndex];
+      const items = getFilteredItems(activeTab.id);
+      document.getElementById('itemCountBadge').textContent = `${items.length}件`;
+
+      const listEl = document.getElementById('feedList');
+      if (items.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500 space-y-1">
+            <p class="font-medium text-slate-700">該当する24時間以内の記事・動画がありません</p>
+            <p>フィルタ条件や検索キーワードを変更してみてください。</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items.map(item => {
+        const isYouTube = item.kind === 'youtube';
+        const isTranslated = Boolean(item.is_translated && item.original_title);
+        const showOrig = state.revealedOriginalIds.has(item.id);
+        const timeText = formatRelativeTime(item.published_at);
+
+        return `
+          <article class="card-enter rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm hover:border-slate-300 transition">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+                <span class="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-bold text-white shrink-0" style="background-color: ${isYouTube ? '#DC2626' : activeTab.color};">
+                  ${isYouTube ? 'YouTube' : '記事'}
+                </span>
+                <span class="text-[11px] font-bold text-slate-700 truncate max-w-[170px]">
+                  ${escapeHtml(item.source)}
+                </span>
+                ${isTranslated ? '<span class="inline-flex items-center rounded bg-cyan-100 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-800">日本語翻訳</span>' : ''}
+              </div>
+              <time class="text-[11px] text-slate-400 shrink-0">${escapeHtml(timeText)}</time>
+            </div>
+
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block group">
+              <h2 class="text-sm font-bold leading-snug text-slate-900 group-hover:underline">
+                ${escapeHtml(item.title)}
+              </h2>
+            </a>
+
+            ${item.thumbnail ? `
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block mt-2 overflow-hidden rounded-lg border border-slate-100">
+                <img src="${escapeHtml(item.thumbnail)}" alt="${escapeHtml(item.title)}" class="w-full h-auto max-h-44 object-cover" loading="lazy" />
+              </a>
+            ` : ''}
+
+            ${item.summary ? `
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-600 line-clamp-3">
+                ${escapeHtml(item.summary)}
+              </p>
+            ` : ''}
+
+            ${isTranslated ? `
+              <div class="mt-2 pt-1.5 border-t border-slate-100">
+                <button type="button" data-orig-id="${escapeHtml(item.id)}" class="orig-toggle-btn text-[11px] font-medium text-cyan-700 hover:underline">
+                  ${showOrig ? '原文タイトルを隠す' : '原文タイトルを見る'}
+                </button>
+                ${showOrig ? `<p class="mt-1 text-[11px] text-slate-500 italic">${escapeHtml(item.original_title)}</p>` : ''}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.orig-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-orig-id');
+          if (state.revealedOriginalIds.has(id)) {
+            state.revealedOriginalIds.delete(id);
+          } else {
+            state.revealedOriginalIds.add(id);
+          }
+          renderFeed();
+        });
+      });
+    }
+
+    function selectTab(index, shouldScrollTop = true) {
+      const normalized = (index + TABS.length) % TABS.length;
+      state.activeTabIndex = normalized;
+      try {
+        localStorage.setItem('news_reader_active_tab_v2', String(normalized));
+      } catch (_) {}
+
+      renderTabs();
+      renderThemeAndFooter();
+      renderMarketSection();
+      renderFeed();
+      lucide.createIcons();
+
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    async function loadNewsData(manual = false) {
+      try {
+        const res = await fetch(`./data/news.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.tabs) {
+            state.newsData = json;
+            if (manual) showToast('最新フィードを読み込みました');
+          }
+        } else if (manual) {
+          showToast('プレビュー用初期データを表示中です');
+        }
+      } catch (_) {
+        if (manual) showToast('プレビュー用初期データを表示中です');
+      }
+      renderMarketSection();
+      renderFeed();
+      lucide.createIcons();
+    }
+
+    function initSwipe() {
+      const area = document.getElementById('swipeContainer');
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      area.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+
+      area.addEventListener('touchend', (e) => {
+        if (!tracking || e.changedTouches.length !== 1) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) {
+            selectTab(state.activeTabIndex + 1, true);
+          } else {
+            selectTab(state.activeTabIndex - 1, true);
+          }
+        }
+      }, { passive: true });
+    }
+
+    function initApp() {
+      try {
+        const saved = localStorage.getItem('news_reader_active_tab_v2');
+        if (saved !== null) {
+          const idx = Number(saved);
+          if (!Number.isNaN(idx) && idx >= 0 && idx < TABS.length) {
+            state.activeTabIndex = idx;
+          }
+        }
+      } catch (_) {}
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderFeed();
+      });
+
+      document.querySelectorAll('.kind-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.kindFilter = btn.getAttribute('data-kind');
+          renderThemeAndFooter();
+          renderFeed();
+        });
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', () => loadNewsData(true));
+      document.getElementById('prevTabBtn').addEventListener('click', () => selectTab(state.activeTabIndex - 1, true));
+      document.getElementById('nextTabBtn').addEventListener('click', () => selectTab(state.activeTabIndex + 1, true));
+
+      initSwipe();
+      selectTab(state.activeTabIndex, false);
+      loadNewsData(false);
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

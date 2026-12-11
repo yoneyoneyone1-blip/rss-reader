@@ -1,0 +1,333 @@
+{
+  "updated_at": "2026-12-11T21:40:00+09:00",
+  "max_age_hours": 24,
+  "max_per_source": 6,
+  "market_topics_jp": [
+    "日経平均6万円攻防下でタカ派FRBが残した影響と短期シナリオに注目",
+    "米株安を受け東京市場でも半導体・主力株の動向を警戒（FISCO / 日経CNBC）"
+  ],
+  "market_topics_us": [
+    "米国株は全面安（S&P500 -2.91%の7,046.57、ダウ -1,586.58ドルの49,148.59）",
+    "11月米CPIは前年比+3.7%、コア+2.9%と5月以来の高い伸びで利上げ観測継続",
+    "英データセンター事業者NscaleがAnthropic向け大型施設計画を一時停止"
+  ],
+  "tabs": {
+    "hinatazaka": [
+      {
+        "id": "hz-1",
+        "tab": "hinatazaka",
+        "kind": "article",
+        "title": "日向坂46 ARENA TOUR「ひなくり2026」12月11日生配信＆森本茉莉 卒業セレモニー開催",
+        "original_title": "",
+        "summary": "約4年ぶりに復活する「ひなくり」全国3都市ツアー。12月11日公演では三期生・森本茉莉の卒業セレモニーも開催され、Leminoで生配信およびリピート配信を実施。",
+        "url": "https://lemino.docomo.ne.jp/leminonews/articles/hinatazaka46-arena-tour-hinakuri-2026-livestreaming",
+        "source": "Lemino",
+        "published_at": "2026-12-11T18:30:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "hz-2",
+        "tab": "hinatazaka",
+        "kind": "article",
+        "title": "映画『ゼンブ・オブ・ワールド』劇中アイドルグループ「Blue Hour」メンバー解禁＆公式ノベライズ発売決定",
+        "original_title": "",
+        "summary": "2027年2月26日公開予定の映画『ゼンブ・オブ・ワールド』および四期生出演作の関連展開を発表。",
+        "url": "https://www.hinatazaka46.com/s/official/news/list",
+        "source": "日向坂46公式サイト",
+        "published_at": "2026-12-10T18:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "hz-3",
+        "tab": "hinatazaka",
+        "kind": "youtube",
+        "title": "日向坂ちゃんねる 最新動画チェック",
+        "original_title": "",
+        "summary": "指定チャンネル（@hinatazakachannel）の24時間以内の新着動画をYouTube RSSから自動取得します。",
+        "url": "https://youtube.com/@hinatazakachannel",
+        "source": "日向坂ちゃんねる",
+        "published_at": "2026-12-11T15:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      }
+    ],
+    "baseball": [
+      {
+        "id": "bb-1",
+        "tab": "baseball",
+        "kind": "article",
+        "title": "広島東洋カープ シーズンオフイベント（2026/12/14〜12/20）開催のお知らせ",
+        "original_title": "",
+        "summary": "広島東洋カープ公式より、12月中旬に開催されるシーズンオフイベントの詳細スケジュールが発表。",
+        "url": "https://www.carp.co.jp/news/20261211_01",
+        "source": "広島東洋カープ公式",
+        "published_at": "2026-12-11T16:40:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "bb-2",
+        "tab": "baseball",
+        "kind": "article",
+        "title": "【フロントドア】カープドラ1・山里宝選手が語る野球観＆ボクシング世界王者・増田陸選手が生出演",
+        "original_title": "",
+        "summary": "広島ホームテレビ「フロントドア」にて、カープのドラフト1位・山里宝選手が自身の野球観を語る特別企画を放送。",
+        "url": "https://newscast.jp/smart/news/2335212",
+        "source": "広島ホームテレビ",
+        "published_at": "2026-12-11T19:40:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "bb-3",
+        "tab": "baseball",
+        "kind": "youtube",
+        "title": "カープ関連チャンネル（@kyounocarp / @carpmatsuyann55 / @satozakichannel1910）新着連携",
+        "original_title": "",
+        "summary": "指定された野球・カープ系YouTubeチャンネルから24時間以内の動画を自動収集して表示します。",
+        "url": "https://youtube.com/@kyounocarp",
+        "source": "今日のカープ",
+        "published_at": "2026-12-11T14:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      }
+    ],
+    "soccer": [
+      {
+        "id": "sc-1",
+        "tab": "soccer",
+        "kind": "article",
+        "title": "天皇杯 サンフレッチェ広島が京都サンガに2-1で勝利しベスト8進出",
+        "original_title": "",
+        "summary": "天皇杯ベスト16でサンフレッチェ広島は前半に先制し、後半も追加点を挙げて京都サンガに2-1で競り勝った。GK大迫も好セーブで貢献。",
+        "url": "https://www.kbs-kyoto.co.jp/news/2026/12/n20261211_149011.htm",
+        "source": "KBS京都",
+        "published_at": "2026-12-11T18:36:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "sc-2",
+        "tab": "soccer",
+        "kind": "article",
+        "title": "U-18日本代表（2026 SBSカップ国際ユースサッカー）にサンフレッチェ広島ユース・原湊士選手が選出",
+        "original_title": "",
+        "summary": "12月17日〜20日に開催されるSBSカップ国際ユースサッカーのU-18日本代表メンバーに、サンフレッチェ広島ユース所属MF原湊士選手が選出。",
+        "url": "https://www.sanfrecce.co.jp/news/academy/13119",
+        "source": "サンフレッチェ広島公式",
+        "published_at": "2026-12-11T15:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "sc-3",
+        "tab": "soccer",
+        "kind": "youtube",
+        "title": "サッカーラボ / 日本代表解説チャンネル連携",
+        "original_title": "",
+        "summary": "指定されたサッカー系YouTubeチャンネル（@soccer-labo 等）の最新動画を自動取得します。",
+        "url": "https://youtube.com/@soccer-labo",
+        "source": "サッカーラボ",
+        "published_at": "2026-12-11T12:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      }
+    ],
+    "entame": [
+      {
+        "id": "en-1",
+        "tab": "entame",
+        "kind": "article",
+        "title": "back number、初のアジアツアーより「ヒロイン」台北公演ライブ映像を公開",
+        "original_title": "",
+        "summary": "back numberが台北アリーナで行われたアジアツアー公演の「ヒロイン」ライブ映像をオフィシャルYouTubeで公開。12月23日には日産スタジアム公演BD/DVDも発売。",
+        "url": "https://tvfan.kyodo.co.jp/music/news-music/1533980",
+        "source": "エンタメOVO",
+        "published_at": "2026-12-11T20:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "en-2",
+        "tab": "entame",
+        "kind": "article",
+        "title": "小津安二郎×山田洋次×小曽根真『大人の見る繪本 生れてはみたけれど REBORN』2027年2月公開決定",
+        "original_title": "",
+        "summary": "1932年の小津安二郎監督サイレント映画が、山田洋次監督の総合監修と小曽根真のピアノ音楽で新音声版として劇場公開されることが決定。",
+        "url": "https://prtimes.jp/main/html/rd/p/000000660.000053064.html",
+        "source": "松竹 / PR TIMES",
+        "published_at": "2026-12-11T07:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      }
+    ],
+    "politics_econ": [
+      {
+        "id": "pe-1",
+        "tab": "politics_econ",
+        "kind": "article",
+        "title": "消費減税法案、参院特別委で否決 政府与党は本会議で逆転可決・成立目指す",
+        "original_title": "",
+        "summary": "来年4月から2年間、食料品の消費税率を8%から1%へ引き下げ、中・低所得者への給付を行う消費減税関連法案について、与党は本会議での逆転可決を目指す方針。",
+        "url": "https://www.kab.co.jp/news/article/17126795",
+        "source": "熊本朝日放送",
+        "published_at": "2026-12-11T19:55:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "pe-2",
+        "tab": "politics_econ",
+        "kind": "article",
+        "title": "令和9年度予算編成大綱案を議論：食料品減税・既存基金の国庫返納など歳出改革を明記",
+        "original_title": "",
+        "summary": "政調全体会議で来年度予算編成大綱の原案を議論。補正予算依存からの脱却や2年間限定の飲食料品消費税率1%への引き下げ等を盛り込む。",
+        "url": "https://www.jimin.jp/news/information/214829.html",
+        "source": "自由民主党",
+        "published_at": "2026-12-11T16:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "pe-3",
+        "tab": "politics_econ",
+        "kind": "youtube",
+        "title": "東洋経済TV / 虎ノ門ニュース 政策解説チャンネル連携",
+        "original_title": "",
+        "summary": "指定された政治経済系YouTubeチャンネル（@toyokeizaitv, @toranomonnews 等）から24時間以内の動画を自動取得します。",
+        "url": "https://youtube.com/@toyokeizaitv",
+        "source": "東洋経済TV",
+        "published_at": "2026-12-11T15:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      }
+    ],
+    "overseas": [
+      {
+        "id": "ov-1",
+        "tab": "overseas",
+        "kind": "article",
+        "title": "ジェトロ「2026年度 海外進出日系企業実態調査（中東編）」：物流混乱下でも事業拡大意欲は底堅い",
+        "original_title": "JETRO 2026 Survey of Japanese Companies in the Middle East: Resilient Expansion Amid Logistics Disruption",
+        "summary": "国際物流の混乱で84.8%が影響を受けつつも、UAEやサウジアラビア進出企業の半数以上が今後1〜2年の事業拡大を見込む結果となった。",
+        "url": "https://www.jetro.go.jp/biznews/2026/12/a248bcb90b6340b1.html",
+        "source": "ジェトロ",
+        "published_at": "2026-12-11T13:00:00+09:00",
+        "is_translated": true,
+        "thumbnail": ""
+      },
+      {
+        "id": "ov-2",
+        "tab": "overseas",
+        "kind": "article",
+        "title": "米国・世界世論調査に見る日本への好感度：米国の65%が日本を好意的に評価（8pt上昇）",
+        "original_title": "Pew Research Center: 65% of Americans Hold Favorable View of Japan in 2026 Global Survey",
+        "summary": "ピュー・リサーチ・センターの国際世論調査で日本の感情温度計スコアが2016年比8ポイント上昇。ASEANでも93%が友好的と回答。",
+        "url": "https://www.leanwisdom.com/travel/kaigainohannou-51305/",
+        "source": "Pew Research / 調査まとめ",
+        "published_at": "2026-12-10T20:00:00+09:00",
+        "is_translated": true,
+        "thumbnail": ""
+      }
+    ],
+    "jp_stocks": [
+      {
+        "id": "jp-1",
+        "tab": "jp_stocks",
+        "kind": "article",
+        "title": "明日の株式相場に向けて＝日経平均6万円攻防下で「タカ派FRB」が残した影響",
+        "original_title": "",
+        "summary": "米国市場の利上げ警戒感と東京市場の半導体・輸出関連株の動向を解説（FISCO / 日経CNBC / 株探参照）。",
+        "url": "https://s.kabutan.jp/news/n202612101236/",
+        "source": "株探",
+        "published_at": "2026-12-11T17:57:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "jp-2",
+        "tab": "jp_stocks",
+        "kind": "youtube",
+        "title": "日経CNBC / 松井証券 / ピクテ・ジャパン 日本株解説チャンネル連携",
+        "original_title": "",
+        "summary": "指定チャンネル（@nikkeicnbc, @kabu.moriguchi, @matsuisecurities-sub 等）の最新動画を自動取得します。",
+        "url": "https://youtube.com/@nikkeicnbc",
+        "source": "日経CNBC",
+        "published_at": "2026-12-11T17:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      }
+    ],
+    "us_stocks": [
+      {
+        "id": "us-1",
+        "tab": "us_stocks",
+        "kind": "article",
+        "title": "米株価指数先物 下落、積極利上げ観測と景気減速懸念",
+        "original_title": "US Stock Futures Slip Amid Hawkish Fed Rate Expectations and Growth Concerns",
+        "summary": "ダウ平均先物・S&P500先物・NASDAQ100先物がそろって下落。FRBの利上げ姿勢と景気減速への警戒感が意識されている。",
+        "url": "https://kabutan.jp/news/marketnews/?b=n202612110514",
+        "source": "Reuters / 株探",
+        "published_at": "2026-12-11T10:45:00+09:00",
+        "is_translated": true,
+        "thumbnail": ""
+      },
+      {
+        "id": "us-2",
+        "tab": "us_stocks",
+        "kind": "article",
+        "title": "ダウ先物・ナスダック100が下落、AIデータセンター建設停止や11月米CPIに注目",
+        "original_title": "Dow, Nasdaq 100 Futures Fall as Nscale Pauses Anthropic Data Center Build",
+        "summary": "英ネオクラウドNscaleがAnthropic向けデータセンター建設計画を一時停止したことでAI投資への警戒感が再燃。半導体株中心に売りが優勢となった。",
+        "url": "https://s.kabutan.jp/news/n202612101236/",
+        "source": "CNBC / 株探",
+        "published_at": "2026-12-10T22:01:00+09:00",
+        "is_translated": true,
+        "thumbnail": ""
+      },
+      {
+        "id": "us-3",
+        "tab": "us_stocks",
+        "kind": "youtube",
+        "title": "PAN米国株 / ロジャーパパ / たぱぞう米国株 チャンネル連携",
+        "original_title": "",
+        "summary": "指定された米国株YouTubeチャンネル（@pan-invest, @rogerpapa, @watusinvestor, @tapazou29）の最新動画を自動取得します。",
+        "url": "https://youtube.com/@pan-invest",
+        "source": "PAN米国株投資",
+        "published_at": "2026-12-11T16:00:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      }
+    ],
+    "yahoo_news": [
+      {
+        "id": "yn-1",
+        "tab": "yahoo_news",
+        "kind": "article",
+        "title": "消費減税法案、参院特別委で否決 政府与党は本会議で逆転可決・成立目指す",
+        "original_title": "",
+        "summary": "Yahoo!ニューストピックス経由の記事でも、出典表示には集約元ではなく記事を出した元媒体名（例：熊本朝日放送）を表示します。",
+        "url": "https://www.kab.co.jp/news/article/17126795",
+        "source": "熊本朝日放送",
+        "published_at": "2026-12-11T19:55:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      },
+      {
+        "id": "yn-2",
+        "tab": "yahoo_news",
+        "kind": "article",
+        "title": "天皇杯 サンフレッチェ広島が京都サンガに2-1で勝利しベスト8進出",
+        "original_title": "",
+        "summary": "週刊誌系・ゴシップ・釣り記事は自動除外され、元媒体名を出典として表示します。",
+        "url": "https://www.kbs-kyoto.co.jp/news/2026/12/n20261211_149011.htm",
+        "source": "KBS京都",
+        "published_at": "2026-12-11T18:36:00+09:00",
+        "is_translated": false,
+        "thumbnail": ""
+      }
+    ]
+  }
+}
