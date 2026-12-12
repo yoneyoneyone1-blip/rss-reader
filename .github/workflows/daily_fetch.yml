@@ -1,34 +1,31 @@
 name: Daily Fetch News
+
 on:
-schedule:
-- cron: '0 6,8,10,12,14,16,18,20,22,0 * * *'
-workflow_dispatch:
+  schedule:
+    - cron: '0 6,8,10,12,14,16,18,20,22,0 * * *'
+  workflow_dispatch:
+
 jobs:
-build:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/checkout@v3
-- name: Set up Python
-uses: actions/setup-python@v4
-with:
-python-version: '3.9'
-- run: pip install -r requirements.txt
-- name: Run script
-run: python fetch_news.py
-- name: Commit changes
-run: |
-git config user.name github-actions
-git config user.email github-actions@github.com
-git add .
-git commit -m "Update news data" || exit 0
-git push
-steps:
-- uses: actions/checkout@v3
-- name: Set up Python
-uses: actions/setup-python@v4
-with:
-python-version: '3.9'
-- name: Install dependencies
-run: pip install -r requirements.txt
-- name: Run script
-run: python fetch_news.py
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run script
+        run: python fetch_news.py
+
+      - name: Commit changes
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add .
+          git commit -m "Update news data" || exit 0
+          git push
