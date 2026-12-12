@@ -7,23 +7,20 @@
       "rss": [
         {
           "name": "音楽ナタリー",
-          "url": "https://news.google.com/rss/search?q=when:24h+%E6%97%A5%E5%90%91%E5%9D%8246&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=日向坂46+site:natalie.mu&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         },
         {
           "name": "日向坂46公式サイト",
-          "url": "https://news.google.com/rss/search?q=when:24h+site:hinatazaka46.com&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=site:hinatazaka46.com&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         }
       ],
       "blogs": [
         { "name": "日向坂46まとめ速報", "url": "https://hiraganakeyaki.blog.jp/" },
         { "name": "日向坂46 公式ブログ", "url": "https://www.hinatazaka46.com/s/official/diary/member" },
-        { "name": "日向坂46まとめもり～", "url": "https://46matome.net/" },
-        { "name": "日向坂46まとめ -日向速報-", "url": "https://hinatasoku.blog.jp/" },
-        { "name": "日向坂46などで恋したい！", "url": "https://hinatazakakoi.livedoor.blog/" },
-        { "name": "乃木通 乃木坂46櫻坂46日向坂46", "url": "https://sakamichi48.blog.jp/" },
-        { "name": "超・乃木坂まとめ誕生！", "url": "https://nogizaka46-matome.jp/" }
+        { "name": "日向坂46まとめもり〜", "url": "https://46matome.net/" },
+        { "name": "日向坂46まとめ -日向速報-", "url": "https://hinatasoku.blog.jp/" }
       ],
       "youtube": [
         "https://youtube.com/@hinatazakachannel",
@@ -33,7 +30,6 @@
         "https://youtube.com/@tomotomotomo-v3y",
         "https://youtube.com/@moha-p",
         "https://youtube.com/@tensaioniya",
-        "https://youtube.com/@tubematu7441",
         "https://youtube.com/channel/UC5lyMcJ71NnwN8PJ3Ej87og"
       ]
     },
@@ -44,25 +40,22 @@
       "rss": [
         {
           "name": "広島カープニュース",
-          "url": "https://news.google.com/rss/search?q=when:24h+%E5%BA%83%E5%B3%B6%E6%9D%B1%E6%B4%8B%E3%82%AB%E3%83%BC%E3%83%97+OR+%E3%82%AB%E3%83%BC%E3%83%97&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=広島東洋カープ&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         },
         {
           "name": "プロ野球ニュース",
-          "url": "https://news.google.com/rss/search?q=when:24h+%E3%83%97%E3%83%AD%E9%87%8E%E7%90%83&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=プロ野球&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         }
       ],
       "blogs": [],
       "youtube": [
-        "https://youtube.com/@satozakichannel1910",
-        "https://youtube.com/@sarasukadorafuto",
-        "https://youtube.com/@yakyujinsan",
-        "https://youtube.com/@carpblog.kitahehu-o-k-t",
-        "https://youtube.com/@kyounocarp",
         "https://youtube.com/@carpmatsuyann55",
+        "https://youtube.com/@carp-news",
         "https://youtube.com/channel/UC8fTn4DsxlAlql3OXJ8syRA",
-        "https://youtube.com/channel/UCDhIMEh106Abp9npMzkhk_A"
+        "https://youtube.com/@yakyuikkan",
+        "https://youtube.com/channel/UCGv1F8AMD7l2fFSOMoNkcaA"
       ]
     },
     {
@@ -72,12 +65,12 @@
       "rss": [
         {
           "name": "サンフレッチェ広島",
-          "url": "https://news.google.com/rss/search?q=when:24h+%E3%82%B5%E3%83%B3%E3%83%95%E3%83%AC%E3%83%83%E3%83%81%E3%82%A7%E5%BA%83%E5%B3%B6&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=サンフレッチェ広島&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         },
         {
           "name": "サッカー日本代表",
-          "url": "https://news.google.com/rss/search?q=when:24h+%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E6%97%A5%E6%9C%AC%E4%BB%A3%E8%A1%A8&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=サッカー日本代表&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         }
       ],
@@ -87,7 +80,10 @@
       "youtube": [
         "https://youtube.com/@soccer-labo",
         "https://youtube.com/@japan8357",
-        "https://youtube.com/channel/UCgE9lrN1n1dVKoFKSlgortg"
+        "https://youtube.com/channel/UCgE9lrN1n1dVKoFKSlgortg",
+        "https://youtube.com/@football2ch-nx1cl",
+        "https://youtube.com/@socccerdigesttv",
+        "https://youtube.com/@nomukenchannel"
       ]
     },
     {
@@ -102,12 +98,14 @@
         },
         {
           "name": "映画・音楽",
-          "url": "https://news.google.com/rss/search?q=when:24h+(%E6%98%A0%E7%94%BB+OR+%E9%9F%B3%E6%A5%BD+OR+%E3%82%A2%E3%83%8B%E3%83%A1)+-site:bunshun.jp+-site:friday.kodansha.co.jp&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=映画+OR+音楽+エンタメ&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         }
       ],
       "blogs": [],
-      "youtube": []
+      "youtube": [
+        "https://youtube.com/@shuzaityu"
+      ]
     },
     {
       "id": "politics_econ",
@@ -130,9 +128,10 @@
         "https://youtube.com/@toranomonnews",
         "https://youtube.com/@toyokeizaitv",
         "https://youtube.com/@genchannelpolitics-lu2cf",
-        "https://youtube.com/@tajimakeisuke",
-        "https://youtube.com/@j-do8yv",
-        "https://youtube.com/channel/UCKb-2uEqPtN6t0vyqd81yjA",
+        "https://youtube.com/@sakisiru",
+        "https://youtube.com/@makabee7",
+        "https://youtube.com/@globalstream",
+        "https://youtube.com/@abc-gd9rx",
         "https://youtube.com/@kou7015"
       ]
     },
@@ -143,13 +142,13 @@
       "rss": [
         {
           "name": "Reuters World",
-          "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com+Japan&hl=en-US&gl=US&ceid=US:en",
+          "url": "https://news.google.com/rss/search?q=site:reuters.com&hl=en-US&gl=US&ceid=US:en",
           "type": "google_news",
           "lang": "en"
         },
         {
           "name": "BBC Japan",
-          "url": "https://news.google.com/rss/search?q=when:24h+site:bbc.com+Japan&hl=en-US&gl=US&ceid=US:en",
+          "url": "https://news.google.com/rss/search?q=Japan+site:bbc.com&hl=en-US&gl=US&ceid=US:en",
           "type": "google_news",
           "lang": "en"
         },
@@ -161,52 +160,27 @@
         }
       ],
       "blogs": [
-        { "name": "【海外の反応】パンドラの憂鬱", "url": "https://pandora11.com/" },
-        { "name": "海外反応！I LOVE JAPAN", "url": "https://blog.livedoor.jp/kaigai_no/" },
-        { "name": "海外の万国反応記＠海外の反応", "url": "https://all-nationz.com/" },
-        { "name": "すらるど - 海外の反応", "url": "https://sow.blog.jp/" },
-        { "name": "どんぐりこ - 海外の反応", "url": "https://dng65.com/" },
+        { "name": "【海外の反応】パンドラの憂鬱", "url": "http://kaigainohannoublog.blog55.fc2.com/" },
+        { "name": "海外反応！I LOVE JAPAN", "url": "http://blog.livedoor.jp/zzcj/" },
+        { "name": "海外の万国反応記＠海外の反応", "url": "https://www.all-nationz.com/" },
+        { "name": "すらるど - 海外の反応", "url": "http://sow.blog.jp/" },
+        { "name": "どんぐりこ - 海外の反応", "url": "http://dng65.com/" },
         { "name": "海外のお前ら 海外の反応", "url": "https://kaigainoomaera.com/" },
-        { "name": "超訳コネクト", "url": "https://chouyakuc.blog.fc2.com/" },
         { "name": "じゃぽにか反応帳", "url": "https://japohan.net/" },
-        { "name": "かいこれ！海外の反応コレクション", "url": "https://kaikore.blogspot.com/" },
+        { "name": "かいこれ！ 海外の反応 コレクション", "url": "https://kaikore.blogspot.com/" },
         { "name": "海外の反応ジャーナル", "url": "https://overseasresponse.com/" },
         { "name": "こんなニュースにでくわした", "url": "https://konnanewsnidekuwashita.com/" },
         { "name": "海外の反応 - ヤクテナ", "url": "https://yakutena.com/" },
         { "name": "ガラパゴスジャパン - 海外の反応", "url": "https://galapagosjapan.jp/" },
-        { "name": "海外の反応アニメまとめ", "url": "https://hannoumatome.com/" },
         { "name": "海外の反応アンテナ", "url": "https://kaigai-antenna.com/" },
-        { "name": "KEブログ", "url": "https://tamenal.com/" },
-        { "name": "ポーランドボール 翻訳", "url": "https://polandball.jp/" },
         { "name": "海外の反応 お隣速報", "url": "https://otonarisoku.com/" },
         { "name": "QQQ(海外の反応)", "url": "https://no-one-no.net/" },
-        { "name": "あにかい | アニメ・ゲーム海外の反応", "url": "https://anicai.jp/" },
-        { "name": "コーヒーと翻訳", "url": "https://coffeehonyaku.blogspot.com/" },
         { "name": "タイの反応 タイコエ", "url": "https://thainokoe.com/" },
-        { "name": "にゅーやく - 海外の反応まとめ", "url": "https://newyaku.blog.fc2.com/" },
-        { "name": "海外報道翻訳所", "url": "https://foreignnews.biz/" },
-        { "name": "蠱惑の壺DX", "url": "https://kowakunotsubo.com/" },
-        { "name": "フロムOverSS", "url": "https://fromdistant.blog.jp/" },
-        { "name": "かいにちニュース【海外の反応】", "url": "https://kai-nichi.com/" },
+        { "name": "にゅーやく - 海外の反応まとめ", "url": "http://newyaku.blog.fc2.com/" },
+        { "name": "かいにぃちニュース【海外の反応】", "url": "https://kai-nichi.com/" },
         { "name": "海外さんいらっしゃい 海外の反応", "url": "https://kaigaiwelcome.com/" },
-        { "name": "海外トークログ", "url": "https://toku-log.com/" },
-        { "name": "海外の小反応", "url": "https://mykeibamemory.blog.fc2.com/" },
-        { "name": "ネット民の反応：国内・海外のゲーム", "url": "https://dsarada.com/" },
-        { "name": "eigotoka ～海外スレ翻訳所～", "url": "https://eigotoka.com/" },
-        { "name": "あにめりあ - 海外の反応まとめ", "url": "https://imimemo.com/" },
-        { "name": "だめぽアンテナ（翻訳）", "url": "https://moudamepo.com/" },
-        { "name": "アニメリアクト", "url": "https://animereact.hatenablog.com/" },
-        { "name": "かんにゅー -韓国の反応-", "url": "https://kannyu.blog.jp/" },
-        { "name": "世界はグーチョキパー", "url": "https://sekai-gcp.com/" },
-        { "name": "にゅーぷる - 海外の反応", "url": "https://newpuru.doorblog.jp/" },
-        { "name": "楽韓Web", "url": "https://rakukan.net/" },
-        { "name": "パリときどきバブー from Paris France", "url": "https://tonomariko.exblog.jp/" },
-        { "name": "NO FOOTY NO LIFE", "url": "https://nofootynolife.net/" },
-        { "name": "シンシアリーのブログ", "url": "https://sincereleeblog.com/" },
-        { "name": "国際ニュース - CNN.co.jp", "url": "https://www.cnn.co.jp/" },
-        { "name": "ハナミズキの韓国ブログ[海外の反応]", "url": "https://tam.tchal.net/" },
-        { "name": "世界のジャンプ速報", "url": "https://sekainojump.com/" },
-        { "name": "コリアル", "url": "https://kore-real.info/" }
+        { "name": "にゅーぷる - 海外の反応", "url": "http://newpuru.doorblog.jp/" },
+        { "name": "ハナミズキの韓国ブログ[海外の反応]", "url": "http://tam.tchal.net/" }
       ],
       "youtube": []
     },
@@ -217,17 +191,17 @@
       "rss": [
         {
           "name": "FISCO",
-          "url": "https://news.google.com/rss/search?q=when:24h+site:fisco.jp+OR+%E3%83%95%E3%82%A3%E3%82%B9%E3%82%B3+%E6%97%A5%E7%B5%8C%E5%B9%B3%E5%9D%87&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=site:fisco.jp&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         },
         {
           "name": "日経CNBC",
-          "url": "https://news.google.com/rss/search?q=when:24h+site:nikkei-cnbc.co.jp+OR+%E6%97%A5%E7%B5%8CCNBC&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=site:nikkei-cnbc.co.jp&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         },
         {
           "name": "株探",
-          "url": "https://news.google.com/rss/search?q=when:24h+site:kabutan.jp+%E6%97%A5%E7%B5%8C%E5%B9%B3%E5%9D%87&hl=ja&gl=JP&ceid=JP:ja",
+          "url": "https://news.google.com/rss/search?q=site:kabutan.jp&hl=ja&gl=JP&ceid=JP:ja",
           "type": "google_news"
         }
       ],
@@ -236,9 +210,10 @@
         "https://youtube.com/@nikkeicnbc",
         "https://youtube.com/@kabu.moriguchi",
         "https://youtube.com/@matsuisecurities-sub",
-        "https://youtube.com/@pictetjapan",
         "https://youtube.com/@harukami_inv",
-        "https://youtube.com/@bunyaarata"
+        "https://youtube.com/@investor-horie",
+        "https://youtube.com/@toushitetteikaisetu",
+        "https://youtube.com/@bacchama"
       ]
     },
     {
@@ -248,19 +223,19 @@
       "rss": [
         {
           "name": "Reuters",
-          "url": "https://news.google.com/rss/search?q=when:24h+site:reuters.com+markets+OR+stocks&hl=en-US&gl=US&ceid=US:en",
+          "url": "https://news.google.com/rss/search?q=US+stocks+site:reuters.com&hl=en-US&gl=US&ceid=US:en",
           "type": "google_news",
           "lang": "en"
         },
         {
           "name": "CNBC Markets",
-          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069",
           "type": "direct",
           "lang": "en"
         },
         {
           "name": "Yahoo! Finance US",
-          "url": "https://news.google.com/rss/search?q=when:24h+site:finance.yahoo.com+stock+market&hl=en-US&gl=US&ceid=US:en",
+          "url": "https://news.google.com/rss/search?q=stock+market+site:finance.yahoo.com&hl=en-US&gl=US&ceid=US:en",
           "type": "google_news",
           "lang": "en"
         }
@@ -268,9 +243,9 @@
       "blogs": [],
       "youtube": [
         "https://youtube.com/@pan-invest",
-        "https://youtube.com/@rogerpapa",
         "https://youtube.com/@watusinvestor",
-        "https://youtube.com/@tapazou29"
+        "https://youtube.com/@deepcramerjp",
+        "https://youtube.com/@soxl"
       ]
     },
     {
