@@ -35,7 +35,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SOURCES_PATH = BASE_DIR / "scripts" / "sources.json"
 CACHE_PATH = BASE_DIR / "data" / "channel_cache.json"
 BLOG_CACHE_PATH = BASE_DIR / "data" / "blog_rss_cache.json"
-OUTPUT_PATH = BASE_DIR / "data" / "news.json"
+OUTPUT_PATH = BASE_DIR /  "news.json"
 
 MAX_AGE_HOURS = 24
 MAX_PER_SOURCE = 6
