@@ -38,7 +38,7 @@ BLOG_CACHE_PATH = BASE_DIR / "data" / "blog_rss_cache.json"
 OUTPUT_PATH = BASE_DIR /  "news.json"
 
 MAX_AGE_HOURS = 24
-MAX_PER_SOURCE = 6
+MAX_PER_SOURCE = 60
 REQUEST_TIMEOUT = 12
 HEADERS = {
     "User-Agent": (
