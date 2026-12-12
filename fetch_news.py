@@ -120,7 +120,10 @@ def parse_youtube_feed(channel_id: str, tab_id: str) -> list[dict[str, Any]]:
 
 def main():
     with open("sources.json", "r", encoding="utf-8") as f: 
-     targets = json.load(f)["targets"]
+     targets = json.load(f)targets = 【 ]
+for tab in data.get('tabs', []):
+for category in ['rss', 'blogs', 'youtube']:
+ targets.extend(tab.get(category, [])
     # 運用に合わせてここのURLやIDを管理する構成
      targets = [
         # 例: {"type": "youtube", "id": "チャンネルID", "tab": "baseball"},
