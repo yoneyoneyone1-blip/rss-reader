@@ -10,7 +10,7 @@ import urllib.request
 import feedparser
 import requests
 from bs4 import BeautifulSoup
-from googletrans import GoogleTranslator
+from deep_translator import GoogleTranslator
 
 # 共通して除外する明らかなスパム・成人向けワード
 NG_KEYWORDS = ["エロ", "アダルト", "18禁", "無修正", "出会い系"]
