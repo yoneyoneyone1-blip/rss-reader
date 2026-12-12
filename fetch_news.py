@@ -1,148 +1,123 @@
 import json
 import time
-import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
-import urllib.parse
 import urllib.request
-
 import feedparser
-import requests
 from bs4 import BeautifulSoup
 from deep_translator import GoogleTranslator
-
-# 共通して除外する明らかなスパム・成人向けワード
-NG_KEYWORDS = ["エロ", "アダルト", "18禁", "無修正", "出会い系"]
-
+検索ワードの設定
+NO_KEYWORDS = ["エロ", "アダルト", "ゴムテ", "集団ストーカー", "集団いじめ"]
 def is_ng_content(title: str, summary: str, source_type: str) -> bool:
-    """
-    コンテンツを除外するかどうかを判定する
-    source_type: 'youtube' または 'rss'
-    """
-    text = f"{title} {summary}"
-
-    # 共通のNGワードチェック
-    for kw in NG_KEYWORDS:
-        if kw in text:
-            return True
-
-    # 1. YouTubeの登録チャンネル
-    # YouTube側の規約を通過しているため、過度な制限はかけず上記NG以外は通す
-    if source_type == "youtube":
-        return False
-
-    # 2. ブログ・まとめサイト（RSS）
-    # 運営者が選別した記事を尊重し、宣伝アフィリエイトや広告枠系のみを弾く
-    rss_ng_words = ["【PR】", "広告", "アフィリエイト", "無料登録", "今すぐクリック"]
-    for kw in rss_ng_words:
-        if kw in text:
-            return True
-
-    return False
-
+if source_type == "rss":
+text = f"{title} {summary}"
+elif source_type == "youtube":
+text = f"{title} {summary}"
+else:
+return False
+for ke in NO_KEYWORDS:
+if ke in text:
+return True
+return False
 def translate_text(text: str) -> str:
-    if not text:
-        return ""
-    try:
-        return GoogleTranslator(source='auto', target='ja').translate(text)
-    except Exception:
-        return text
-
-def parse_rss_feed(url: str, tab_id: str, kind: str) -> list[dict[str, Any]]:
-    parsed = feedparser.parse(url)
-    items = []
-    
-    for entry in parsed.entries[:20]:
-        title = entry.get("title", "")
-        summary = entry.get("summary", "")
-        # HTMLタグ除去
-        summary_clean = BeautifulSoup(summary, "html.parser").get_text() if summary else title
-        
-        # フィルタリング適用 (RSS扱い)
-        if is_ng_content(title, summary_clean, source_type="rss"):
-            continue
-
-        link = entry.get("link", "")
-        
-        # 翻訳が必要な場合の簡易処理
-        original_title = title
-        if any(ord(c) > 127 for c in title[:10]): # 日本語以外が混ざっている場合など
-            title = translate_text(title)
-
-        items.append({
-            "id": f"{tab_id}-{abs(hash(link))}",
-            "tab": tab_id,
-            "kind": kind,
-            "title": title,
-            "original_title": original_title,
-            "summary": summary_clean,
-            "url": link,
-            "source": parsed.feed.get("title", "WEB"),
-            "published_at": entry.get("published", datetime.utcnow().isoformat()),
-            "is_translated": True if title != original_title else False
-        })
-        
-    return items
-
-def parse_youtube_feed(channel_id: str, tab_id: str) -> list[dict[str, Any]]:
-    # YouTubeはRSS形式、もしくはAPI等から取得する想定の汎用処理
-    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-    parsed = feedparser.parse(url)
-    items = []
-
-    for entry in parsed.entries[:10]:
-        title = entry.get("title", "")
-        
-        # フィルタリング適用 (YouTube扱い)
-        if is_ng_content(title, "", source_type="youtube"):
-            continue
-
-        link = entry.get("link", "")
-        video_id = entry.get("yt_videoid", "")
-        thumbnail = f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg" if video_id else ""
-
-        items.append({
-            "id": f"{tab_id}-yt-{video_id}",
-            "tab": tab_id,
-            "kind": "youtube",
-            "title": title,
-            "original_title": title,
-            "summary": "",
-            "url": link,
-            "source": parsed.feed.get("title", "YouTube"),
-            "published_at": entry.get("published", datetime.utcnow().isoformat()),
-            "thumbnail": thumbnail,
-            "is_translated": False
-        })
-
-    return items
-
+if not text:
+return ""
+try:
+translated = GoogleTranslator(source='auto', target='ja').translate(text)
+return translated if translated else text
+except Exception:
+return text
+def parse_rss_feed(source: dict[str, Any], tab: str, source_type: str) -> list[dict[str, Any]]:
+items = []
+try:
+data = feedparser.parse(source['url'])
+except Exception:
+return items
+for entry in data.entries:
+title = getattr(entry, 'title', "")
+summary = getattr(entry, 'description', getattr(entry, 'summary', ""))
+soup = BeautifulSoup(summary, "html.parser")
+clean_summary = soup.get_text() if title else summary
+if is_ng_content(title, clean_summary, source_type):
+continue
+link = getattr(entry, 'link', "")
+video_id = getattr(entry, 'yt_videoid', "") # YouTube用
+if not video_id:
+# RSSリンクからの取得
+soup_link = BeautifulSoup(requests.get(link).text, "html.parser")
+video_id_meta = soup_link.find("meta", itemprop="videoId")
+if video_id_meta:
+video_id = video_id_meta.get("content")
+if not video_id:
+continue
+tab_id = source.get('tab_id', tab)
+title = title.strip()
+clean_summary = clean_summary.strip()
+original_title = title
+if is_translated := source.get('is_translated', False):
+title = translate_text(title)
+clean_summary = translate_text(clean_summary)
+author = getattr(entry, 'author', source.get('source_title', 'YouTube'))
+# 投稿日時の処理
+try:
+published_dt = datetime.fromisoformat(entry.published)
+except Exception:
+published_dt = datetime.now(timezone.utc)
+items.append({
+"id": f"yt_{video_id}",
+"tab": tab_id,
+"kind": "youtube",
+"original_title": original_title,
+"title": title,
+"summary": clean_summary,
+"url": link,
+"source": author,
+"published_at": published_dt.strftime("%Y-%m-%dT%H:%M:%S%z"),
+"thumbnail": f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg",
+"is_translated": is_translated
+})
+return items
+def parse_youtube_feed(source: dict[str, Any], tab: str, source_type: str) -> list[dict[str, Any]]:
+return parse_rss_feed(source, tab, source_type)
 def main():
-    all_items = []
-    for source in sources:
-        if source.get('type') == 'rss':
-            feed_data = parse_rss_feed(source)
-            if feed_data:
-                all_items.extend(feed_data)
-        elif source.get('type') == 'youtube':
-            video_data = parse_youtube_feed(source)
-            if video_data:
-                all_items.extend(video_data)
-                for target in all_items:
-        if target["type"] == "rss":
-            items = parse_rss_feed(target["url"], target["tab"], target["kind"])
-            all_items.extend(items)
-        elif target["type"] == "youtube":
-            items = parse_youtube_feed(target["id"], target["tab"])
-            all_items.extend(items)
-
-    # 重複削除などを適用して保存
-    output_path = Path(__file__).resolve().parent.parent/"news.json"
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(all_items, f, ensure_ascii=False, indent=2)
-
-if __name__ == "__main__":
-    main()
+root_dir = Path(file).resolve().parent
+sources_path = root_dir / "sources.json"
+cache_path = root_dir / "blog_rss_cache.json"
+news_json_path = root_dir / "news.json"
+index_html_path = root_dir / "index.html"
+os_news_path = root_dir.parent.parent.parent.parent / "src" / "parent" / "news.json"
+os_index_path = root_dir.parent.parent.parent.parent / "src" / "parent" / "index.html"
+index_tpl_path = root_dir / "template.html"
+with open(sources_path, 'r', encoding='utf-8') as f:
+sources = json.load(f)
+all_items = []
+for source in sources:
+if source.get('type') == 'rss':
+feed_data = parse_rss_feed(source, tab=source.get('tab', 'RSS'), source_type='rss')
+if feed_data:
+all_items.extend(feed_data)
+elif source.get('type') == 'youtube':
+video_data = parse_youtube_feed(source, tab=source.get('tab', 'YouTube'), source_type='youtube')
+if video_data:
+all_items.extend(video_data)
+all_items = sorted(all_items, key=lambda x: x["published_at"], reverse=True)
+# 重複排除
+seen_ids = set()
+unique_items = []
+for item in all_items:
+if item["id"] not in seen_ids:
+seen_ids.add(item["id"])
+unique_items.append(item)
+news_json_path.parent.mkdir(parents=True, exist_ok=True)
+with open(news_json_path, 'w', encoding='utf-8') as f:
+json.dump(unique_items, f, ensure_ascii=False, indent=2)
+if index_tpl_path.exists():
+with open(index_tpl_path, 'r', encoding='utf-8') as f:
+html_tpl = f.read()
+html_content = html_tpl.replace("{{NEWS_DATA}}", json.dumps(unique_items, ensure_ascii=False))
+index_html_path.parent.mkdir(parents=True, exist_ok=True)
+with open(index_html_path, 'w', encoding='utf-8') as f:
+f.write(html_content)
+if name == "main":
+main()
