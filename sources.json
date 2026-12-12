@@ -23,14 +23,14 @@
         { "name": "日向坂46まとめ -日向速報-", "url": "https://hinatasoku.blog.jp/" }
       ],
       "youtube": [
-        "https://youtube.com/@hinatazakachannel",
-        "https://youtube.com/@hinatazaka46official",
-        "https://youtube.com/@fdr89ch",
-        "https://youtube.com/@cha8co",
-        "https://youtube.com/@tomotomotomo-v3y",
-        "https://youtube.com/@moha-p",
-        "https://youtube.com/@tensaioniya",
-        "https://youtube.com/channel/UC5lyMcJ71NnwN8PJ3Ej87og"
+        { "url": "https://youtube.com/@hinatazakachannel" },
+        { "url": "https://youtube.com/@hinatazaka46official" },
+        { "url": "https://youtube.com/@fdr89ch" },
+        { "url": "https://youtube.com/@cha8co" },
+        { "url": "https://youtube.com/@tomotomotomo-v3y" },
+        { "url": "https://youtube.com/@moha-p" },
+        { "url": "https://youtube.com/@tensaioniya" },
+        { "url": "https://youtube.com/channel/UC5lyMcJ71NnwN8PJ3Ej87og" }
       ]
     },
     {
@@ -51,11 +51,11 @@
       ],
       "blogs": [],
       "youtube": [
-        "https://youtube.com/@carpmatsuyann55",
-        "https://youtube.com/@carp-news",
-        "https://youtube.com/channel/UC8fTn4DsxlAlql3OXJ8syRA",
-        "https://youtube.com/@yakyuikkan",
-        "https://youtube.com/channel/UCGv1F8AMD7l2fFSOMoNkcaA"
+        { "url": "https://youtube.com/@carpmatsuyann55" },
+        { "url": "https://youtube.com/@carp-news" },
+        { "url": "https://youtube.com/channel/UC8fTn4DsxlAlql3OXJ8syRA" },
+        { "url": "https://youtube.com/@yakyuikkan" },
+        { "url": "https://youtube.com/channel/UCGv1F8AMD7l2fFSOMoNkcaA" }
       ]
     },
     {
@@ -78,12 +78,12 @@
         { "name": "NO FOOTY NO LIFE", "url": "https://nofootynolife.net/" }
       ],
       "youtube": [
-        "https://youtube.com/@soccer-labo",
-        "https://youtube.com/@japan8357",
-        "https://youtube.com/channel/UCgE9lrN1n1dVKoFKSlgortg",
-        "https://youtube.com/@football2ch-nx1cl",
-        "https://youtube.com/@socccerdigesttv",
-        "https://youtube.com/@nomukenchannel"
+        { "url": "https://youtube.com/@soccer-labo" },
+        { "url": "https://youtube.com/@japan8357" },
+        { "url": "https://youtube.com/channel/UCgE9lrN1n1dVKoFKSlgortg" },
+        { "url": "https://youtube.com/@football2ch-nx1cl" },
+        { "url": "https://youtube.com/@socccerdigesttv" },
+        { "url": "https://youtube.com/@nomukenchannel" }
       ]
     },
     {
@@ -104,7 +104,7 @@
       ],
       "blogs": [],
       "youtube": [
-        "https://youtube.com/@shuzaityu"
+        { "url": "https://youtube.com/@shuzaityu" }
       ]
     },
     {
@@ -125,14 +125,14 @@
       ],
       "blogs": [],
       "youtube": [
-        "https://youtube.com/@toranomonnews",
-        "https://youtube.com/@toyokeizaitv",
-        "https://youtube.com/@genchannelpolitics-lu2cf",
-        "https://youtube.com/@sakisiru",
-        "https://youtube.com/@makabee7",
-        "https://youtube.com/@globalstream",
-        "https://youtube.com/@abc-gd9rx",
-        "https://youtube.com/@kou7015"
+        { "url": "https://youtube.com/@toranomonnews" },
+        { "url": "https://youtube.com/@toyokeizaitv" },
+        { "url": "https://youtube.com/@genchannelpolitics-lu2cf" },
+        { "url": "https://youtube.com/@sakisiru" },
+        { "url": "https://youtube.com/@makabee7" },
+        { "url": "https://youtube.com/@globalstream" },
+        { "url": "https://youtube.com/@abc-gd9rx" },
+        { "url": "https://youtube.com/@kou7015" }
       ]
     },
     {
@@ -207,13 +207,13 @@
       ],
       "blogs": [],
       "youtube": [
-        "https://youtube.com/@nikkeicnbc",
-        "https://youtube.com/@kabu.moriguchi",
-        "https://youtube.com/@matsuisecurities-sub",
-        "https://youtube.com/@harukami_inv",
-        "https://youtube.com/@investor-horie",
-        "https://youtube.com/@toushitetteikaisetu",
-        "https://youtube.com/@bacchama"
+        { "url": "https://youtube.com/@nikkeicnbc" },
+        { "url": "https://youtube.com/@kabu.moriguchi" },
+        { "url": "https://youtube.com/@matsuisecurities-sub" },
+        { "url": "https://youtube.com/@harukami_inv" },
+        { "url": "https://youtube.com/@investor-horie" },
+        { "url": "https://youtube.com/@toushitetteikaisetu" },
+        { "url": "https://youtube.com/@bacchama" }
       ]
     },
     {
@@ -242,10 +242,10 @@
       ],
       "blogs": [],
       "youtube": [
-        "https://youtube.com/@pan-invest",
-        "https://youtube.com/@watusinvestor",
-        "https://youtube.com/@deepcramerjp",
-        "https://youtube.com/@soxl"
+        { "url": "https://youtube.com/@pan-invest" },
+        { "url": "https://youtube.com/@watusinvestor" },
+        { "url": "https://youtube.com/@deepcramerjp" },
+        { "url": "https://youtube.com/@soxl" }
       ]
     },
     {
