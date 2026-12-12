@@ -137,7 +137,7 @@ def main():
             all_items.extend(items)
 
     # 重複削除などを適用して保存
-    output_path = Path(__file__).resolve().parent.parent / "data" / "news.json"
+    output_path = Path(__file__).resolve().parent.parent/"news.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(output_path, "w", encoding="utf-8") as f:
