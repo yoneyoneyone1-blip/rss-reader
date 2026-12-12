@@ -128,7 +128,8 @@ def main():
         elif source.get('type') == 'youtube':
             video_data = parse_youtube_feed(source)
             if video_data:
-                all_items.extend(video_data)    for target in all_items:
+                all_items.extend(video_data)
+                for target in all_items:
         if target["type"] == "rss":
             items = parse_rss_feed(target["url"], target["tab"], target["kind"])
             all_items.extend(items)
