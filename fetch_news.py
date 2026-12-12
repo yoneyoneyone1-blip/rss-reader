@@ -24,7 +24,7 @@ def translate_text(text: str) -> str:
 if not text:
 return ""
 try:
-translated = GoogleTranslator(source='auto', target='ja').translate(text)
+　translated = GoogleTranslator(source='auto', target='ja').translate(text)
 return translated if translated else text
 except Exception:
 return text
