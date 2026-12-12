@@ -121,7 +121,7 @@ def parse_youtube_feed(channel_id: str, tab_id: str) -> list[dict[str, Any]]:
 def main():
     all_items = []
 
-    for target in targets:
+    for target in all_items
         if target["type"] == "rss":
             items = parse_rss_feed(target["url"], target["tab"], target["kind"])
             all_items.extend(items)
