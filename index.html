@@ -516,7 +516,7 @@
         }
         const src = item.source || '不明';
         sourceCounts[src] = (sourceCounts[src] || 0) + 1;
-        if (sourceCounts[src] > 6) continue;
+        if (sourceCounts[src] > 60) continue;
         result.push(item);
       }
       return result;
