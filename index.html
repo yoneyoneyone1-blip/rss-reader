@@ -141,54 +141,131 @@
       });
     }
 
+    function createTradingViewWidget(container, titleText, scriptSrc, configObj) {
+      const box = document.createElement("div");
+      box.className = "widget-box";
+
+      const title = document.createElement("div");
+      title.className = "widget-title";
+      title.textContent = titleText;
+      box.appendChild(title);
+
+      const widgetWrap = document.createElement("div");
+      widgetWrap.className = "tradingview-widget-container";
+
+      const widgetInner = document.createElement("div");
+      widgetInner.className = "tradingview-widget-container__widget";
+      widgetWrap.appendChild(widgetInner);
+
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src = scriptSrc;
+      script.async = true;
+      script.text = JSON.stringify(configObj);
+      widgetWrap.appendChild(script);
+
+      box.appendChild(widgetWrap);
+      container.appendChild(box);
+    }
+
     function renderWidgets() {
       const box = document.getElementById("market-widgets");
       box.innerHTML = "";
 
       if (currentCategory === "日本株") {
-        box.innerHTML = `
-          <div class="widget-box">
-            <div class="widget-title">📈 日本市場 主要インデックス</div>
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
-              {
-                "symbols": [["日経平均", "FRED:NIKKEI225|3M"]],
-                "chartOnly": false,
-                "width": "100%",
-                "height": "220",
-                "locale": "ja",
-                "colorTheme": "dark",
-                "autosize": true
-              }
-              <\/script>
-            </div>
-          </div>`;
+        createTradingViewWidget(
+          box,
+          "📈 日本市場 主要インデックス（3ヶ月推移）",
+          "https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js",
+          {
+            symbols: [
+              ["日経平均株価", "FRED:NIKKEI225|3M"],
+              ["TOPIX", "INDEX:TOPIX|3M"],
+              ["JPX日経400", "INDEX:JPXNK400|3M"]
+            ],
+            chartOnly: false,
+            width: "100%",
+            height: 280,
+            locale: "ja",
+            colorTheme: "dark",
+            autosize: false,
+            showVolume: false,
+            showMA: false,
+            hideDateRanges: false,
+            hideMarketStatus: false,
+            hideSymbolLogo: false,
+            scalePosition: "right",
+            scaleMode: "Normal"
+          }
+        );
+
+        createTradingViewWidget(
+          box,
+          "📊 日本ヒートマップ（JPX）",
+          "https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js",
+          {
+            exchanges: [],
+            dataSource: "TSE",
+            grouping: "sector",
+            blockSize: "market_cap_basic",
+            blockColor: "change",
+            locale: "ja",
+            colorTheme: "dark",
+            hasTopBar: true,
+            isDataSetEnabled: true,
+            isZoomEnabled: true,
+            hasSymbolTooltip: true,
+            width: "100%",
+            height: 360
+          }
+        );
       } else if (currentCategory === "米国株") {
-        box.innerHTML = `
-          <div class="widget-box">
-            <div class="widget-title">📊 米国市場ヒートマップ (S&P 500)</div>
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
-              {
-                "exchanges": [],
-                "dataSource": "SPX500",
-                "grouping": "sector",
-                "blockSize": "market_cap_basic",
-                "blockColor": "change",
-                "locale": "ja",
-                "colorTheme": "dark",
-                "hasTopBar": false,
-                "isDataSetEnabled": false,
-                "isZoomEnabled": true,
-                "hasSymbolTooltip": true,
-                "width": "100%",
-                "height": "320"
-              }
-              <\/script>
-            </div>
-          </div>`;
+        createTradingViewWidget(
+          box,
+          "📈 米国市場 主要インデックス（3ヶ月推移）",
+          "https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js",
+          {
+            symbols: [
+              ["S&P 500", "FOREXCOM:SPXUSD|3M"],
+              ["NASDAQ 100", "FOREXCOM:NSXUSD|3M"],
+              ["NYダウ平均", "FOREXCOM:DJI|3M"]
+            ],
+            chartOnly: false,
+            width: "100%",
+            height: 280,
+            locale: "ja",
+            colorTheme: "dark",
+            autosize: false,
+            showVolume: false,
+            showMA: false,
+            hideDateRanges: false,
+            hideMarketStatus: false,
+            hideSymbolLogo: false,
+            scalePosition: "right",
+            scaleMode: "Normal"
+          }
+        );
+
+        createTradingViewWidget(
+          box,
+          "📊 米国ヒートマップ（S&P 500）",
+          "https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js",
+          {
+            exchanges: [],
+            dataSource: "SPX500",
+            grouping: "sector",
+            blockSize: "market_cap_basic",
+            blockColor: "change",
+            locale: "ja",
+            colorTheme: "dark",
+            hasTopBar: true,
+            isDataSetEnabled: true,
+            isZoomEnabled: true,
+            hasSymbolTooltip: true,
+            width: "100%",
+            height: 360
+          }
+        );
       }
     }
 
