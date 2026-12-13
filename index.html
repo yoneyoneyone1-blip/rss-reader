@@ -19,7 +19,7 @@
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
     header {
       padding: 12px 16px;
@@ -31,14 +31,8 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    header h1 {
-      font-size: 16px;
-      margin: 0;
-    }
-    .updated {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    header h1 { font-size: 16px; margin: 0; }
+    .updated { font-size: 12px; color: var(--muted); }
     .tabs {
       display: flex;
       overflow-x: auto;
@@ -62,11 +56,7 @@
       border-bottom-color: var(--accent);
       font-weight: bold;
     }
-    main {
-      width: 100%;
-      max-width: 100%;
-      padding: 12px 16px;
-    }
+    main { width: 100%; max-width: 100%; padding: 12px 16px; }
     .widget-section {
       width: 100%;
       margin-bottom: 16px;
@@ -82,14 +72,8 @@
       background: #1f242d;
       border-bottom: 1px solid var(--border);
     }
-    .widget-container {
-      width: 100%;
-    }
-    .news-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .widget-container { width: 100%; min-height: 460px; }
+    .news-list { display: flex; flex-direction: column; gap: 8px; }
     .news-item {
       display: block;
       padding: 12px;
@@ -99,25 +83,10 @@
       text-decoration: none;
       color: var(--text);
     }
-    .news-item:hover {
-      border-color: var(--accent);
-    }
-    .news-title {
-      font-size: 14px;
-      line-height: 1.45;
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-    .news-meta {
-      font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      gap: 10px;
-    }
-    .badge-yt {
-      color: #ff4e45;
-      font-weight: bold;
-    }
+    .news-item:hover { border-color: var(--accent); }
+    .news-title { font-size: 14px; line-height: 1.45; margin-bottom: 6px; font-weight: 500; }
+    .news-meta { font-size: 11px; color: var(--muted); display: flex; gap: 10px; }
+    .badge-yt { color: #ff4e45; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -170,7 +139,6 @@
       container.innerHTML = '';
 
       if (tab === 'jp_stocks') {
-        // 1. 日本株 3ヶ月チャート (日経225)
         const overviewSec = createWidgetSection('🇯🇵 日本市場 主要インデックス（3ヶ月推移）');
         injectTradingViewScript(overviewSec.body, 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js', {
           "colorTheme": "dark",
@@ -178,33 +146,41 @@
           "showChart": true,
           "locale": "ja",
           "width": "100%",
-          "height": 420,
+          "height": 480,
           "largeChartUrl": "",
           "isTransparent": false,
           "showSymbolLogo": true,
+          "showFloatingTooltip": true,
+          "plotLineColorGrowing": "rgba(41, 98, 255, 1)",
+          "plotLineColorFalling": "rgba(41, 98, 255, 1)",
+          "gridLineColor": "rgba(240, 243, 250, 0.06)",
+          "scaleFontColor": "rgba(209, 212, 220, 1)",
+          "belowLineFillColorGrowing": "rgba(41, 98, 255, 0.12)",
+          "belowLineFillColorFalling": "rgba(41, 98, 255, 0.12)",
+          "belowLineFillColorGrowingBottom": "rgba(41, 98, 255, 0)",
+          "belowLineFillColorFallingBottom": "rgba(41, 98, 255, 0)",
+          "symbolActiveColor": "rgba(41, 98, 255, 0.12)",
           "tabs": [
             {
-              "title": "日本指数",
+              "title": "日本株",
               "symbols": [
                 { "s": "INDEX:NKY", "d": "日経平均株価 (Nikkei 225)" },
-                { "s": "TVC:NI225", "d": "日経225 CFD" },
-                { "s": "INDEX:JPXNIKKEI400", "d": "JPX日経400" }
+                { "s": "TSE:TOPIX", "d": "東証株価指数 (TOPIX)" },
+                { "s": "TSE:TPX", "d": "東証プライム市場指数" }
               ]
             }
           ]
         });
         container.appendChild(overviewSec.wrapper);
 
-        // 2. 日本株 TradingView ヒートマップ
-        const heatmapSec = createWidgetSection('🇯🇵 日本株 ヒートマップ（TradingView）');
+        const heatmapSec = createWidgetSection('🇯🇵 日本株 ヒートマップ');
         injectTradingViewScript(heatmapSec.body, 'https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js', {
-          "exchanges": [],
+          "exchanges": ["TSE"],
           "dataSource": "Nikkei225",
           "grouping": "sector",
           "blockSize": "market_cap_basic",
           "blockColor": "change",
           "locale": "ja",
-          "symbolUrl": "",
           "colorTheme": "dark",
           "hasTopBar": true,
           "isDataSetEnabled": true,
@@ -216,7 +192,6 @@
         container.appendChild(heatmapSec.wrapper);
 
       } else if (tab === 'us_stocks') {
-        // 1. 米国株 3ヶ月チャート (S&P 500)
         const overviewSec = createWidgetSection('🇺🇸 米国市場 主要インデックス（3ヶ月推移）');
         injectTradingViewScript(overviewSec.body, 'https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js', {
           "colorTheme": "dark",
@@ -224,13 +199,23 @@
           "showChart": true,
           "locale": "ja",
           "width": "100%",
-          "height": 420,
+          "height": 480,
           "largeChartUrl": "",
           "isTransparent": false,
           "showSymbolLogo": true,
+          "showFloatingTooltip": true,
+          "plotLineColorGrowing": "rgba(41, 98, 255, 1)",
+          "plotLineColorFalling": "rgba(41, 98, 255, 1)",
+          "gridLineColor": "rgba(240, 243, 250, 0.06)",
+          "scaleFontColor": "rgba(209, 212, 220, 1)",
+          "belowLineFillColorGrowing": "rgba(41, 98, 255, 0.12)",
+          "belowLineFillColorFalling": "rgba(41, 98, 255, 0.12)",
+          "belowLineFillColorGrowingBottom": "rgba(41, 98, 255, 0)",
+          "belowLineFillColorFallingBottom": "rgba(41, 98, 255, 0)",
+          "symbolActiveColor": "rgba(41, 98, 255, 0.12)",
           "tabs": [
             {
-              "title": "米国指数",
+              "title": "米国株",
               "symbols": [
                 { "s": "FOREXCOM:SPXUSD", "d": "S&P 500" },
                 { "s": "FOREXCOM:NSXUSD", "d": "NASDAQ 100" },
@@ -241,8 +226,7 @@
         });
         container.appendChild(overviewSec.wrapper);
 
-        // 2. 米国株 TradingView ヒートマップ (S&P 500)
-        const heatmapSec = createWidgetSection('🇺🇸 米国株 ヒートマップ（S&P 500）');
+        const heatmapSec = createWidgetSection('🇺🇸 米国株 ヒートマップ (S&P 500)');
         injectTradingViewScript(heatmapSec.body, 'https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js', {
           "exchanges": [],
           "dataSource": "SPX500",
@@ -250,7 +234,6 @@
           "blockSize": "market_cap_basic",
           "blockColor": "change",
           "locale": "ja",
-          "symbolUrl": "",
           "colorTheme": "dark",
           "hasTopBar": true,
           "isDataSetEnabled": true,
