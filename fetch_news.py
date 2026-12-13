@@ -1,21 +1,18 @@
 import json
-import os
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from deep_translator import GoogleTranslator
 
 JST = timezone(timedelta(hours=9))
 NOW = datetime.now(JST)
-TODAY_START = NOW.replace(hour=0, minute=0, second=0, microsecond=0)
 
 translator = GoogleTranslator(source='en', target='ja')
 
 def is_today(pub_date_str):
     try:
-        # RFC 2822 / ISO 8601 の日付パース
-        from email.utils import parsedate_to_datetime
         dt = parsedate_to_datetime(pub_date_str)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
@@ -24,10 +21,18 @@ def is_today(pub_date_str):
     except Exception:
         return True
 
+def format_pub_date(pub_date_str):
+    try:
+        dt = parsedate_to_datetime(pub_date_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(JST).strftime("%Y-%m-%d %H:%M")
+    except Exception:
+        return pub_date_str
+
 def fetch_youtube_rss(item):
     results = []
     query_encoded = urllib.parse.quote(item["query"])
-    # Google News経由またはYouTube検索RSSで当日分に絞り込み
     url = f"https://news.google.com/rss/search?q={query_encoded}+site:youtube.com+when:1d&hl=ja&gl=JP&ceid=JP:ja"
     
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -37,11 +42,10 @@ def fetch_youtube_rss(item):
         root = ET.fromstring(xml_data)
         
         for entry in root.findall(".//item"):
-            title = entry.findtext("title", "")
-            link = entry.findtext("link", "")
-            pub_date = entry.findtext("pubDate", "")
+            title = entry.findtext("title", "").strip()
+            link = entry.findtext("link", "").strip()
+            pub_date = entry.findtext("pubDate", "").strip()
             
-            # 必須ワード・除外ワードの厳密チェック
             if not any(word in title for word in item.get("must_include", [])):
                 continue
             if any(word in title for word in item.get("exclude", [])):
@@ -50,11 +54,12 @@ def fetch_youtube_rss(item):
                 continue
                 
             results.append({
-                "category": item["category"],
-                "source": "YouTube",
+                "source": f"YouTube ({item['category']})",
                 "title": title.replace(" - YouTube", ""),
+                "link": link,
                 "url": link,
-                "published": pub_date
+                "published": format_pub_date(pub_date),
+                "date": format_pub_date(pub_date)
             })
     except Exception as e:
         print(f"YouTube fetch error ({item['category']}): {e}")
@@ -79,12 +84,14 @@ def fetch_rss_feed(item):
                 except Exception:
                     pass
                     
+            formatted_date = format_pub_date(pub_date)
             results.append({
-                "category": item["category"],
                 "source": item["name"],
                 "title": title,
+                "link": link,
                 "url": link,
-                "published": pub_date
+                "published": formatted_date,
+                "date": formatted_date
             })
     except Exception as e:
         print(f"RSS fetch error ({item['name']}): {e}")
@@ -94,16 +101,21 @@ def main():
     with open("sources.json", "r", encoding="utf-8") as f:
         sources = json.load(f)
         
-    all_news = []
+    categories = {}
+    
     for yt in sources.get("youtube", []):
-        all_news.extend(fetch_youtube_rss(yt))
+        cat = yt["category"]
+        categories.setdefault(cat, [])
+        categories[cat].extend(fetch_youtube_rss(yt))
         
     for rss in sources.get("rss", []):
-        all_news.extend(fetch_rss_feed(rss))
+        cat = rss["category"]
+        categories.setdefault(cat, [])
+        categories[cat].extend(fetch_rss_feed(rss))
         
     output = {
         "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S JST"),
-        "articles": all_news
+        "categories": categories
     }
     
     with open("news.json", "w", encoding="utf-8") as f:
