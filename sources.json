@@ -34,6 +34,18 @@
     },
     {
       "category": "米国株",
+      "name": "Yahoo! Finance US",
+      "url": "https://news.google.com/rss/search?q=site:finance.yahoo.com+stock+market+when:1d&hl=ja&gl=JP&ceid=JP:ja",
+      "translate": true
+    },
+    {
+      "category": "米国株",
+      "name": "CNN Business",
+      "url": "https://news.google.com/rss/search?q=site:cnn.com/business+market+when:1d&hl=ja&gl=JP&ceid=JP:ja",
+      "translate": true
+    },
+    {
+      "category": "米国株",
       "name": "CNBC Top News",
       "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
       "translate": true
