@@ -1,387 +1,74 @@
 {
   "categories": [
     {
+      "id": "general",
+      "name": "総合・国内ニュース",
+      "sources": [
+        {
+          "name": "Yahoo!ニュース - 主要",
+          "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
+          "type": "rss"
+        },
+        {
+          "name": "NHKニュース",
+          "url": "https://www.nhk.or.jp/rss/news/cat0.xml",
+          "type": "rss"
+        }
+      ]
+    },
+    {
+      "id": "carp",
+      "name": "野球（カープ）",
+      "sources": [
+        {
+          "name": "YouTube検索: 広島カープ",
+          "query": "広島カープ",
+          "type": "youtube_search"
+        }
+      ]
+    },
+    {
+      "id": "sanfrecce",
+      "name": "サッカー（サンフレッチェ）",
+      "sources": [
+        {
+          "name": "YouTube検索: サンフレッチェ広島",
+          "query": "サンフレッチェ広島",
+          "type": "youtube_search"
+        }
+      ]
+    },
+    {
+      "id": "hinatazaka",
       "name": "日向坂46",
       "sources": [
         {
-          "title": "音楽ナタリー",
-          "url": "https://news.google.com/rss/search?q=日向坂46+site:natalie.mu&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "日向坂46公式サイト",
-          "url": "https://news.google.com/rss/search?q=site:hinatazaka46.com&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "日向坂46まとめ速報",
-          "url": "https://hiraganakeyaki.blog.jp/"
-        },
-        {
-          "title": "日向坂46 公式ブログ",
-          "url": "https://www.hinatazaka46.com/s/official/diary/member"
-        },
-        {
-          "title": "日向坂46まとめもり〜",
-          "url": "https://46matome.net/"
-        },
-        {
-          "title": "日向坂46まとめ -日向速報-",
-          "url": "https://hinatasoku.blog.jp/"
-        },
-        {
-          "title": "日向坂ちゃんねる",
-          "url": "https://www.youtube.com/@hinatazakachannel"
-        },
-        {
-          "title": "日向坂46 OFFICIAL YouTube CHANNEL",
-          "url": "https://www.youtube.com/@hinatazaka46official"
-        },
-        {
-          "title": "YouTube (@fdr89ch)",
-          "url": "https://www.youtube.com/@fdr89ch"
-        },
-        {
-          "title": "YouTube (@cha8co)",
-          "url": "https://www.youtube.com/@cha8co"
-        },
-        {
-          "title": "YouTube (@tomotomotomo-v3y)",
-          "url": "https://www.youtube.com/@tomotomotomo-v3y"
-        },
-        {
-          "title": "YouTube (@moha-p)",
-          "url": "https://www.youtube.com/@moha-p"
-        },
-        {
-          "title": "YouTube (@tensaioniya)",
-          "url": "https://www.youtube.com/@tensaioniya"
-        },
-        {
-          "title": "YouTube (UC5lyMcJ71NnwN8PJ3Ej87og)",
-          "url": "https://www.youtube.com/channel/UC5lyMcJ71NnwN8PJ3Ej87og"
+          "name": "YouTube検索: 日向坂46",
+          "query": "日向坂46",
+          "type": "youtube_search"
         }
       ]
     },
     {
-      "name": "カープ・野球",
-      "sources": [
-        {
-          "title": "広島カープニュース",
-          "url": "https://news.google.com/rss/search?q=広島東洋カープ&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "プロ野球ニュース",
-          "url": "https://news.google.com/rss/search?q=プロ野球&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "YouTube (@carpmatsuyann55)",
-          "url": "https://www.youtube.com/@carpmatsuyann55"
-        },
-        {
-          "title": "YouTube (@carp-news)",
-          "url": "https://www.youtube.com/@carp-news"
-        },
-        {
-          "title": "YouTube (UC8fTn4DsxlAlql3OXJ8syRA)",
-          "url": "https://www.youtube.com/channel/UC8fTn4DsxlAlql3OXJ8syRA"
-        },
-        {
-          "title": "野球いっかん！",
-          "url": "https://www.youtube.com/@yakyuikkan"
-        },
-        {
-          "title": "YouTube (UCGv1F8AMD7l2fFSOMoNkcaA)",
-          "url": "https://www.youtube.com/channel/UCGv1F8AMD7l2fFSOMoNkcaA"
-        }
-      ]
-    },
-    {
-      "name": "サッカー",
-      "sources": [
-        {
-          "title": "サンフレッチェ広島",
-          "url": "https://news.google.com/rss/search?q=サンフレッチェ広島&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "サッカー日本代表",
-          "url": "https://news.google.com/rss/search?q=サッカー日本代表&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "NO FOOTY NO LIFE",
-          "url": "https://nofootynolife.net/"
-        },
-        {
-          "title": "YouTube (@soccer-labo)",
-          "url": "https://www.youtube.com/@soccer-labo"
-        },
-        {
-          "title": "YouTube (@japan8357)",
-          "url": "https://www.youtube.com/@japan8357"
-        },
-        {
-          "title": "YouTube (UCgE9lrN1n1dVKoFKSlgortg)",
-          "url": "https://www.youtube.com/channel/UCgE9lrN1n1dVKoFKSlgortg"
-        },
-        {
-          "title": "YouTube (@football2ch-nx1cl)",
-          "url": "https://www.youtube.com/@football2ch-nx1cl"
-        },
-        {
-          "title": "サッカーダイジェストTV",
-          "url": "https://www.youtube.com/@socccerdigesttv"
-        },
-        {
-          "title": "YouTube (@nomukenchannel)",
-          "url": "https://www.youtube.com/@nomukenchannel"
-        }
-      ]
-    },
-    {
-      "name": "エンタメ",
-      "sources": [
-        {
-          "title": "NHKエンタメ",
-          "url": "https://news.web.nhk.or.jp/n-data/conf/na/rss/cat2.xml"
-        },
-        {
-          "title": "映画・音楽",
-          "url": "https://news.google.com/rss/search?q=映画+OR+音楽+エンタメ&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "YouTube (@shuzaityu)",
-          "url": "https://www.youtube.com/@shuzaityu"
-        }
-      ]
-    },
-    {
-      "name": "政治・経済",
-      "sources": [
-        {
-          "title": "NHK政治",
-          "url": "https://news.web.nhk.or.jp/n-data/conf/na/rss/cat4.xml"
-        },
-        {
-          "title": "NHK経済",
-          "url": "https://news.web.nhk.or.jp/n-data/conf/na/rss/cat5.xml"
-        },
-        {
-          "title": "虎ノ門ニュース",
-          "url": "https://www.youtube.com/@toranomonnews"
-        },
-        {
-          "title": "東洋経済オンライン",
-          "url": "https://www.youtube.com/@toyokeizaitv"
-        },
-        {
-          "title": "YouTube (@genchannelpolitics-lu2cf)",
-          "url": "https://www.youtube.com/@genchannelpolitics-lu2cf"
-        },
-        {
-          "title": "YouTube (@sakisiru)",
-          "url": "https://www.youtube.com/@sakisiru"
-        },
-        {
-          "title": "YouTube (@makabee7)",
-          "url": "https://www.youtube.com/@makabee7"
-        },
-        {
-          "title": "YouTube (@globalstream)",
-          "url": "https://www.youtube.com/@globalstream"
-        },
-        {
-          "title": "YouTube (@abc-gd9rx)",
-          "url": "https://www.youtube.com/@abc-gd9rx"
-        },
-        {
-          "title": "YouTube (@kou7015)",
-          "url": "https://www.youtube.com/@kou7015"
-        }
-      ]
-    },
-    {
-      "name": "海外の反応",
-      "sources": [
-        {
-          "title": "【海外の反応】パンドラの憂鬱",
-          "url": "http://kaigainohannoublog.blog55.fc2.com/"
-        },
-        {
-          "title": "海外反応！I LOVE JAPAN",
-          "url": "http://blog.livedoor.jp/zzcj/"
-        },
-        {
-          "title": "海外の万国反応記＠海外の反応",
-          "url": "https://www.all-nationz.com/"
-        },
-        {
-          "title": "すらるど - 海外の反応",
-          "url": "http://sow.blog.jp/"
-        },
-        {
-          "title": "どんぐりこ - 海外の反応",
-          "url": "http://dng65.com/"
-        },
-        {
-          "title": "海外のお前ら 海外の反応",
-          "url": "https://kaigainoomaera.com/"
-        },
-        {
-          "title": "じゃぽにか反応帳",
-          "url": "https://japohan.net/"
-        },
-        {
-          "title": "かいこれ！ 海外の反応 コレクション",
-          "url": "https://kaikore.blogspot.com/"
-        },
-        {
-          "title": "海外の反応ジャーナル",
-          "url": "https://overseasresponse.com/"
-        },
-        {
-          "title": "こんなニュースにでくわした",
-          "url": "https://konnanewsnidekuwashita.com/"
-        },
-        {
-          "title": "海外の反応 - ヤクテナ",
-          "url": "https://yakutena.com/"
-        },
-        {
-          "title": "ガラパゴスジャパン - 海外の反応",
-          "url": "https://galapagosjapan.jp/"
-        },
-        {
-          "title": "海外の反応アンテナ",
-          "url": "https://kaigai-antenna.com/"
-        },
-        {
-          "title": "海外の反応 お隣速報",
-          "url": "https://otonarisoku.com/"
-        },
-        {
-          "title": "QQQ(海外の反応)",
-          "url": "https://no-one-no.net/"
-        },
-        {
-          "title": "タイの反応 タイコエ",
-          "url": "https://thainokoe.com/"
-        },
-        {
-          "title": "にゅーやく - 海外の反応まとめ",
-          "url": "http://newyaku.blog.fc2.com/"
-        },
-        {
-          "title": "かいにぃちニュース【海外の反応】",
-          "url": "https://kai-nichi.com/"
-        },
-        {
-          "title": "海外さんいらっしゃい 海外の反応",
-          "url": "https://kaigaiwelcome.com/"
-        },
-        {
-          "title": "にゅーぷる - 海外の反応",
-          "url": "http://newpuru.doorblog.jp/"
-        },
-        {
-          "title": "ハナミズキの韓国ブログ[海外の反応]",
-          "url": "http://tam.tchal.net/"
-        }
-      ]
-    },
-    {
+      "id": "jp_stock",
       "name": "日本株",
       "sources": [
         {
-          "title": "FISCO",
-          "url": "https://news.google.com/rss/search?q=site:fisco.jp&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "日経CNBC",
-          "url": "https://news.google.com/rss/search?q=site:nikkei-cnbc.co.jp&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "株探",
-          "url": "https://news.google.com/rss/search?q=site:kabutan.jp&hl=ja&gl=JP&ceid=JP:ja"
-        },
-        {
-          "title": "日経CNBC YouTube",
-          "url": "https://www.youtube.com/@nikkeicnbc"
-        },
-        {
-          "title": "森口亮 YouTube",
-          "url": "https://www.youtube.com/@kabu.moriguchi"
-        },
-        {
-          "title": "松井証券サブチャンネル",
-          "url": "https://www.youtube.com/@matsuisecurities-sub"
-        },
-        {
-          "title": "YouTube (@harukami_inv)",
-          "url": "https://www.youtube.com/@harukami_inv"
-        },
-        {
-          "title": "YouTube (@investor-horie)",
-          "url": "https://www.youtube.com/@investor-horie"
-        },
-        {
-          "title": "YouTube (@toushitetteikaisetu)",
-          "url": "https://www.youtube.com/@toushitetteikaisetu"
-        },
-        {
-          "title": "ばっちゃまの米国株",
-          "url": "https://www.youtube.com/@bacchama"
+          "name": "Yahoo!ファイナンス（日本版）",
+          "url": "https://news.yahoo.co.jp/rss/categories/business.xml",
+          "type": "rss"
         }
       ]
     },
     {
+      "id": "us_stock",
       "name": "米国株",
+      "translate": true,
       "sources": [
         {
-          "title": "Reuters",
-          "url": "https://news.google.com/rss/search?q=US+stocks+site:reuters.com&hl=en-US&gl=US&ceid=US:en"
-        },
-        {
-          "title": "CNBC Markets",
-          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"
-        },
-        {
-          "title": "Yahoo! Finance US",
-          "url": "https://news.google.com/rss/search?q=stock+market+site:finance.yahoo.com&hl=en-US&gl=US&ceid=US:en"
-        },
-        {
-          "title": "Investing.com ニュース",
-          "url": "https://jp.investing.com/rss/news_285.rss"
-        },
-        {
-          "title": "PAN米国株投資",
-          "url": "https://www.youtube.com/@pan-invest"
-        },
-        {
-          "title": "YouTube (@watusinvestor)",
-          "url": "https://www.youtube.com/@watusinvestor"
-        },
-        {
-          "title": "YouTube (@deepcramerjp)",
-          "url": "https://www.youtube.com/@deepcramerjp"
-        },
-        {
-          "title": "YouTube (@soxl)",
-          "url": "https://www.youtube.com/@soxl"
-        }
-      ]
-    },
-    {
-      "name": "Yahoo!ニュース",
-      "sources": [
-        {
-          "title": "Yahoo!ニュース主要",
-          "url": "https://news.google.com/rss/topics/top-picks.xml"
-        },
-        {
-          "title": "Yahoo!ニュース国内",
-          "url": "https://news.google.com/rss/topics/domestic.xml"
-        },
-        {
-          "title": "Yahoo!ニュース経済",
-          "url": "https://news.google.com/rss/topics/business.xml"
+          "name": "Yahoo Finance (US)",
+          "url": "https://finance.yahoo.com/news/rssindex",
+          "type": "rss"
         }
       ]
     }
