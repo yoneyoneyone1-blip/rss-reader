@@ -164,7 +164,7 @@ def main():
             xml_text = fetch_url(url)
             items = parse_feed(xml_text, name, cat, is_yt)
             print(f"  -> {len(items)} 件取得成功")
-            all_items.extend(items[:15])
+            all_items.extend(items[:20])
         except Exception as e:
             print(f"  -> 取得エラー ({name}): {e}")
 
