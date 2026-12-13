@@ -2,26 +2,35 @@ name: Daily Fetch News
 
 on:
   schedule:
-    - cron: '0 0,2,4,6,8,10,12,14,16,18,20,22 * * *'
-  workflow_dispatch:
+    - cron: '0 */2 * * *'  # 2時間ごとに自動実行
+  workflow_dispatch:       # 手動実行ボタンも有効
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  fetch-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Pythonのセットアップ
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-      - name: Run script
+          python-version: '3.11'
+
+      - name: ニュースとYouTubeの取得実行
         run: python fetch_news.py
-      - name: Commit changes
+
+      - name: 更新されたJSONをコミット＆プッシュ
         run: |
-          git config user.name "GitHub Actions"
-          git config user.email "actions@github.com"
-          git add .
-          git commit -m "Update news" || exit 0
-          git push
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/news.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Update news data: $(date +'%Y-%m-%d %H:%M')"
+            git push
+          else
+            echo "新しい更新はありませんでした"
+          fi
