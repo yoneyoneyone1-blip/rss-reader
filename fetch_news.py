@@ -1,6 +1,5 @@
 import json
 import os
-import re
 from datetime import datetime, timezone, timedelta
 import urllib.request
 import urllib.parse
@@ -11,7 +10,6 @@ JST = timezone(timedelta(hours=9))
 NOW_JST = datetime.now(JST)
 TODAY_STR = NOW_JST.strftime("%Y-%m-%d")
 
-# YouTube検索用（今日0時JSTをUTC ISOフォーマットに変換）
 TODAY_START_JST = NOW_JST.replace(hour=0, minute=0, second=0, microsecond=0)
 PUBLISHED_AFTER_UTC = TODAY_START_JST.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -31,7 +29,7 @@ def translate_text(text):
 def fetch_youtube_search_today(query, source_name):
     items = []
     if not YOUTUBE_API_KEY:
-        print(f"Warning: YOUTUBE_API_KEY is not set. Skipping search for {query}")
+        print(f"Info: YOUTUBE_API_KEY is not set. Skipping API search for {query}")
         return items
 
     params = urllib.parse.urlencode({
@@ -76,10 +74,46 @@ def fetch_youtube_search_today(query, source_name):
     return items
 
 
-def fetch_rss(url, source_name, do_translate=False):
+def fetch_youtube_rss(url, source_name, today_only=True):
     items = []
     try:
         feed = feedparser.parse(url)
+        for entry in feed.entries[:15]:
+            pub_parsed = entry.get("published_parsed") or entry.get("updated_parsed")
+            if not pub_parsed:
+                continue
+            pub_dt = datetime(*pub_parsed[:6], tzinfo=timezone.utc).astimezone(JST)
+
+            # 当日投稿分のみに絞る場合
+            if today_only and pub_dt.strftime("%Y-%m-%d") != TODAY_STR:
+                continue
+
+            video_id = entry.get("yt_videoid", "")
+            thumb = f"https://i.ytimg.com/vi/{video_id}/mqdefault.jpg" if video_id else ""
+
+            items.append({
+                "title": entry.get("title", ""),
+                "link": entry.get("link", ""),
+                "published": pub_dt.strftime("%Y-%m-%d %H:%M"),
+                "timestamp": pub_dt.timestamp(),
+                "source": source_name,
+                "thumbnail": thumb,
+                "is_youtube": True
+            })
+    except Exception as e:
+        print(f"YouTube RSS error ({url}): {e}")
+
+    return items
+
+
+def fetch_rss(url, source_name, do_translate=False):
+    items = []
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as res:
+            raw_xml = res.read()
+        feed = feedparser.parse(raw_xml)
+
         for entry in feed.entries[:25]:
             pub_parsed = entry.get("published_parsed") or entry.get("updated_parsed")
             if pub_parsed:
@@ -87,7 +121,6 @@ def fetch_rss(url, source_name, do_translate=False):
             else:
                 pub_dt = NOW_JST
 
-            # 24時間以内の記事に限定
             if (NOW_JST - pub_dt).total_seconds() > 86400:
                 continue
 
@@ -110,7 +143,6 @@ def fetch_rss(url, source_name, do_translate=False):
 
 
 def fetch_index_quote(symbol, label):
-    """Yahoo Finance APIから主要指数の現在値・前日比を取得"""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&range=2d"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -133,12 +165,12 @@ def fetch_index_quote(symbol, label):
 
 
 def fetch_fear_and_greed():
-    """CNN Fear & Greed Index の最新値と履歴データを取得"""
     url = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
     try:
         req = urllib.request.Request(url, headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-            "Accept": "application/json"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json",
+            "Referer": "https://edition.cnn.com/"
         })
         with urllib.request.urlopen(req, timeout=10) as res:
             data = json.loads(res.read().decode("utf-8"))
@@ -185,10 +217,11 @@ def main():
             src_type = src.get("type", "rss")
             if src_type == "youtube_search":
                 cat_items.extend(fetch_youtube_search_today(src["query"], src["name"]))
+            elif src_type == "youtube_rss":
+                cat_items.extend(fetch_youtube_rss(src["url"], src["name"], today_only=True))
             elif src_type == "rss":
                 cat_items.extend(fetch_rss(src["url"], src["name"], do_translate=do_translate))
 
-        # 新しい順にソート＆重複URL除外
         seen = set()
         unique_items = []
         for item in sorted(cat_items, key=lambda x: x["timestamp"], reverse=True):
