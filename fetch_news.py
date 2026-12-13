@@ -54,12 +54,11 @@ def fetch_youtube_rss(item):
                 continue
                 
             results.append({
-                "source": f"YouTube ({item['category']})",
+                "category": item["category"],
+                "source": "YouTube",
                 "title": title.replace(" - YouTube", ""),
-                "link": link,
                 "url": link,
-                "published": format_pub_date(pub_date),
-                "date": format_pub_date(pub_date)
+                "published": format_pub_date(pub_date)
             })
     except Exception as e:
         print(f"YouTube fetch error ({item['category']}): {e}")
@@ -73,7 +72,7 @@ def fetch_rss_feed(item):
             xml_data = res.read()
         root = ET.fromstring(xml_data)
         
-        for entry in root.findall(".//item")[:20]:
+        for entry in root.findall(".//item")[:25]:
             title = entry.findtext("title", "").strip()
             link = entry.findtext("link", "").strip()
             pub_date = entry.findtext("pubDate", "").strip()
@@ -84,14 +83,12 @@ def fetch_rss_feed(item):
                 except Exception:
                     pass
                     
-            formatted_date = format_pub_date(pub_date)
             results.append({
+                "category": item["category"],
                 "source": item["name"],
                 "title": title,
-                "link": link,
                 "url": link,
-                "published": formatted_date,
-                "date": formatted_date
+                "published": format_pub_date(pub_date)
             })
     except Exception as e:
         print(f"RSS fetch error ({item['name']}): {e}")
@@ -101,21 +98,16 @@ def main():
     with open("sources.json", "r", encoding="utf-8") as f:
         sources = json.load(f)
         
-    categories = {}
-    
+    items = []
     for yt in sources.get("youtube", []):
-        cat = yt["category"]
-        categories.setdefault(cat, [])
-        categories[cat].extend(fetch_youtube_rss(yt))
+        items.extend(fetch_youtube_rss(yt))
         
     for rss in sources.get("rss", []):
-        cat = rss["category"]
-        categories.setdefault(cat, [])
-        categories[cat].extend(fetch_rss_feed(rss))
+        items.extend(fetch_rss_feed(rss))
         
     output = {
         "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S JST"),
-        "categories": categories
+        "items": items
     }
     
     with open("news.json", "w", encoding="utf-8") as f:
