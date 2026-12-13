@@ -1,36 +1,138 @@
-name: Daily Fetch News
+name: Fetch Daily News & YouTube
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
+    - cron: '0 21 * * *' # 毎日朝6時(JST)
+    - cron: '0 3 * * *'  # 毎日昼12時(JST)
+    - cron: '0 9 * * *'  # 毎日夕方18時(JST)
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  fetch-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: リポジトリのチェックアウト
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Pythonのセットアップ
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: ライブラリのインストール
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+      - name: Install dependencies
+        run: pip install feedparser requests deep-translator python-dateutil
 
-      - name: ニュースとYouTubeの取得実行
-        run: python fetch_news.py
-
-      - name: 更新されたJSONをコミット＆プッシュ
+      - name: Fetch and Translate Feeds
         run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
+          python - << 'EOF'
+          import json
+          import urllib.parse
+          from datetime import datetime, timezone, timedelta
+          import feedparser
+          from dateutil import parser as date_parser
+          from deep_translator import GoogleTranslator
+
+          with open('sources.json', 'r', encoding='utf-8') as f:
+              config = json.load(f)
+
+          jst = timezone(timedelta(hours=9))
+          now = datetime.now(jst)
+          cutoff = now - timedelta(hours=24)
+          translator = GoogleTranslator(source='auto', target='ja')
+
+          output = {
+              "updated_at": now.strftime("%Y-%m-%d %H:%M:%S JST"),
+              "categories": {}
+          }
+
+          for cat_key, cat_data in config["categories"].items():
+              items = []
+              seen_links = set()
+
+              # 1. RSSフィード取得
+              for feed_info in cat_data.get("rss", []):
+                  parsed = feedparser.parse(feed_info["url"])
+                  for entry in parsed.entries:
+                      link = entry.get("link", "")
+                      if not link or link in seen_links:
+                          continue
+                      seen_links.add(link)
+
+                      title = entry.get("title", "").strip()
+                      # LIMOなど不要な雑学系を除外
+                      if "LIMO" in title or "ちびまる子" in title:
+                          continue
+
+                      if cat_data.get("translate_to_ja") and title:
+                          try:
+                              title = translator.translate(title)
+                          except Exception:
+                              pass
+
+                      pub_str = entry.get("published", entry.get("updated", ""))
+                      try:
+                          dt = date_parser.parse(pub_str).astimezone(jst)
+                          pub_formatted = dt.strftime("%Y-%m-%d %H:%M")
+                          ts = dt.timestamp()
+                      except Exception:
+                          pub_formatted = now.strftime("%Y-%m-%d %H:%M")
+                          ts = now.timestamp()
+
+                      items.append({
+                          "title": title,
+                          "link": link,
+                          "source": feed_info["name"],
+                          "published": pub_formatted,
+                          "timestamp": ts,
+                          "type": "news"
+                      })
+
+              # 2. YouTube検索（当日分・24時間以内のみ）
+              for query in cat_data.get("youtube_queries", []):
+                  encoded_q = urllib.parse.quote(query)
+                  yt_url = f"https://www.youtube.com/feeds/videos.xml?search_query={encoded_q}"
+                  parsed_yt = feedparser.parse(yt_url)
+                  for entry in parsed_yt.entries:
+                      link = entry.get("link", "")
+                      if not link or link in seen_links:
+                          continue
+                      pub_str = entry.get("published", "")
+                      try:
+                          dt = date_parser.parse(pub_str).astimezone(jst)
+                          if dt < cutoff:
+                              continue
+                          pub_formatted = dt.strftime("%Y-%m-%d %H:%M")
+                          ts = dt.timestamp()
+                      except Exception:
+                          continue
+
+                      seen_links.add(link)
+                      items.append({
+                          "title": f"【YouTube】{entry.get('title', '').strip()}",
+                          "link": link,
+                          "source": f"YouTube ({query})",
+                          "published": pub_formatted,
+                          "timestamp": ts,
+                          "type": "youtube"
+                      })
+
+              items.sort(key=lambda x: x["timestamp"], reverse=True)
+              limit = cat_data.get("limit", 40)
+              output["categories"][cat_key] = {
+                  "label": cat_data["label"],
+                  "items": items[:limit]
+              }
+
+          with open('news.json', 'w', encoding='utf-8') as f:
+              json.dump(output, f, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit and Push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add news.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update news.json" && git push)
+          git commit -m "Update news.json" || exit 0
+          git push
