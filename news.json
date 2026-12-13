@@ -1,9 +1,17 @@
 {
-  "updated_at": "2026-12-13 21:34:42 JST",
+  "updated_at": "2026-12-13 22:11:37 JST",
   "categories": {
     "general": {
       "label": "総合・国内ニュース",
       "items": [
+        {
+          "title": "モーニングサージ 血圧上昇に注意",
+          "link": "https://news.yahoo.co.jp/pickup/6606121?source=rss",
+          "source": "Yahoo!ニュース 主要",
+          "published": "2026-12-13 21:26",
+          "timestamp": 1797164773.0,
+          "type": "news"
+        },
         {
           "title": "関原翔さん死去 対戦相手に父言及",
           "link": "https://news.yahoo.co.jp/pickup/6606123?source=rss",
@@ -71,7 +79,7 @@
         {
           "title": "臨時国会延長 高市政権の先行きは",
           "link": "https://news.yahoo.co.jp/pickup/6606111?source=rss",
-          "source": "Yahoo!ニュース 主要",
+          "source": "Yahoo!ニュース 国内",
           "published": "2026-12-13 19:08",
           "timestamp": 1797156494.0,
           "type": "news"
@@ -176,15 +184,738 @@
     },
     "carp": {
       "label": "野球（カープ）",
-      "items": []
+      "items": [
+        {
+          "title": "【YouTube】森下暢仁「まさかプロの世界で一緒にプレーできるとは」12年ぶり同級生・川瀬晃との共闘と背番号18の決意とは",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBnMWNkT3BVbDdQdWRucHZjWFJFNGZZLXdHSTBDMFppSkpRbmVQR2I4Slp1QlBUOFkweWk4X2t3bk1yRmk0ZUx6dmd6SllrYkhsYUMxTWFn?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 20:03",
+          "timestamp": 1797159824.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】「歩きながら観る球場」｜MAZDA Zoom-Zoom スタジアム広島 ― 1周600メートルのコンコースと日本初のボールパーク",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA5RUY1X2liNUtEbllZQWgxMW1YWlJNUEJJS1hKUXNtV3VRMmRfMEZORnB1OXpEVXlnRnpmT3JaY3UtLXZVd19wRml5bHktekoySDBCenNB?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 20:00",
+          "timestamp": 1797159627.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【CREW DAY 2026】4/19：増居翔太／ヒーローインタビュー②【字幕推奨】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5UaFZ3LUZRVVZjNVkwdGczU3V4cFFEVUxNUE1PTm10MWxGMFVlSm5UUGF1S0ExWWpJdkxhQWtuVVpwSHdqR3JtTk9KX3I4WFJDRHNUMzlB?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 20:00",
+          "timestamp": 1797159606.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【神回・爆笑トーク】佐久間宣行のオールナイトニッポン0｜有田哲平（くりぃむしちゅー）で最強トーク炸裂SP｜2026.12.13",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9memw0Sk9VbTdnUTJlN2NwUGZCMXJORW9BdU9IMW1OUGFqNGZRcW9iU1BCcjJ4NUpxU0xqanB4MjIwTGFUV0VzYW5NWWFuOTFsR3BNRXNR?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:30",
+          "timestamp": 1797157827.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【東京ヤクルトスワローズ】 チャンステーマ3 応援歌 AI Cover Song",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5oY3l5V1kwbmJmYXRtUUpReHctRGxubnRDc3AtM1A1c2JacUQ2eld3eGtzdWZMell1SnIzSnNKa2IzUzJQalpzZWRBSUltSVQwNHV4M19n?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:30",
+          "timestamp": 1797157801.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【カープ激震】まさかの新事実が発覚…またしても球団に大問題！ファン騒然の異常事態へ…何が起きたのか！？",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBBVUZkblhqd1RiSjJfZ1JOZUlYX091SkJsWlZENnJ6V2lvZW1zV3dzZjJNaGdtTjRBRmFzNEJId2JuN0dLaFlRcHU5YzlZSE9iXzhUTXV3?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:25",
+          "timestamp": 1797157533.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】太田光選手に対して温かい楽天ファン、それに比べてカープファンはさぁ…",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE91THgySTJxcERLbmZqSGFUb1FMSGNRN3d1REVWaDFOWWdqS0pVaE9td3lRdWVSVFE5Y2h3cE5HUDhCYVpIaUN3R0psdmwzd1hWbVJaMlNn?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:17",
+          "timestamp": 1797157037.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【朗報】森下暢仁、背番号18で入団会見！地元九州へ帰還…広島への人的補償は誰になる？",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1TajlOZEd0TXFSX19Fc2RuNjhLeDBYelpCN1VxdlhHcDc2VXlQMHhqV0FWM3JaQ2NWaEFySGJBWF9oaDc4T09ib3JCWll4bHVkMEdYR0FR?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:05",
+          "timestamp": 1797156338.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【衝撃】慶應甲子園V組も最終学年…復活期待の主砲満塁HR＆修行時代㊙︎映像 #慶應 #渡辺憩 #プロ野球 #ドラフト #小島大河 #渡部海 #前嶋藍 #大学日本代表 #駿河台大学 #青森大学",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5HMG95Rlk4STZMSXlVbHdWNmdyZmtCUUgwNDZyQ2IwaHRRMnFtRVhYLS1GeHEwdkdVcTVxeUtadlpJNnJtZHJoZWRzSTlSaE5rQnR5MTZR?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:02",
+          "timestamp": 1797156155.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【パワプロ2026-2027】ヨンの野手能力が覚醒！🔥マジックスvs横浜DeNA 3連戦",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5pcUQtSldWMUtadzhBX3MxT1Nvb0puY2dyX1lZQXBFLVRCdFZXYURSa202VHpCX3MyWHJjVU02T2dZbkQySHRaQjdSekU1aFJOamlFLXRR?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:01",
+          "timestamp": 1797156083.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】2026年の振り返りします！！│石嶺和彦【公式】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9qMC1idlpMSHE5UUFMUEd1bGdMOERtRGVLQ1VqRE92VU8xMDVQZjBCYXV1dlJ4ZU5rekZvTEFYeVBzNmlmMVVsUmFWcXhPU3RyQmoxd013?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:01",
+          "timestamp": 1797156063.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】立石正広か山村崇嘉か。阪神の開幕三塁、広島3連戦をどう分ける？",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5DYWRRRV9CcUQxOGI4NV9iWDNoazlpQjBXUVR5NkxKWmV1M2I4VmNLbmY4Z1VDY0hldlpDMDYzemo3U1VsUHVVZTV4cFBNdXBPSVU3VGtn?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156039.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【最強純正へ】2026日ハム純正ガチオーダー紹介！新たにガチオーダー入りに加入した選手は誰だ！？【プロスピA】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02Z3RQWkRjQ29HUzI5RzJmZXFzaHYwVlNvYmFYUGF6Y29RU2lNeVV3N0ZGTkRDbEVNMHhDdnA1cG9NN2NncHZRZkNpOXE3eWYtMk9jcmVR?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156016.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【父は川相昌弘】バント失敗で「親父に教えてもらえ」とヤジ…/エイジェック高等学院 女子硬式野球部 川相拓也監督①",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1wVERwaldoeEhtMGtLbHRLNEZsVlp2OFJhX3R6T1NyYkEwekl3UjV6R3d0Q3ViS2NtZGZnekxIMjMxUW5tWS1EN2xORWdGeHRPTy0xOE9n?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156009.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【プロスピA】ブロンズランク４総集編",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9yMHBSUFZheVdIN2tmeGhWTXR1NDloTDRVZTM3UUJKLXdXd3lWNElKdUNLeDY3WG5DUzhjM2JYc2ZjNnZRbm9LS3RyRW1aSE80cGpzaDBR?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156009.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】縦型📱【パワプロ2026-2027】ヨンの野手能力が覚醒！🔥マジックスvs横浜DeNA 3連戦",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9SQUhNN0pyMmVoc0o5VXcxT1VldWZkRzVDYTFlNHhkX3dpd0hpTlBVRmVYdk0yR1hwU0tmVEoxZGw2bDJTRnVCQnk4QU0yMkFYODZCOEdR?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156007.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【ジャンクSPORTS】『浜田雅功ｘ上原浩治』ジャンクスポーツ プロ野球２軍はつらいよ FULL SHOW",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5yVV9nTVA5aThOeV9rTnpyUWk2bVIzaFJEY3RGc1dveE8xS0VNSjFCU3hKSXBvSktFaWtUdFRPZlBFNUVCUTNyaGpRX2VvbmZXeHN6cHdn?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156006.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】広島はなぜ泉圭輔を獲ったのか 救援の柱が3人でも必要なもう一つの役割【ずんだもん解説】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9xUFFiVUVlWmNUMHpyN2NkbzNEalFLUXdSc1lXRXVwVTJpbF9sdkhIckxndFZwdG5yOEo1Q2NjWE1uU0JQMFdVZE1RUHNnRnhvZjV3LWpn?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156002.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】ファイターズの郡司裕也選手による野球教室開催 小学生が目を輝かせて参加",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4ycl8xOHcyazBKOWlqQ2hWeTVMTm1ZdHR5UTM3cnc3WmhXRFRTTVkyaUpiMkxyXzUycEFEN1BnclpuUjYxNGxuQjJsZHhfUjZndlBtZU93?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:48",
+          "timestamp": 1797155294.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】チーム魂杯で奇跡の打ち直しホームランｗｗｗなお・・【プロスピA】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92bHAwaHRwQmZhb2NETmFuSlZXMVZHWFBSYWNET0VLaEl5ZWswekNxbXhFOFk1TGc4eFlVYl9VOVdfb1JuZlZPckJtYzdTMFlBUTRERmd3?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:46",
+          "timestamp": 1797155165.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【人的補償】広島FA坂倉の人的補償は誰？ロッテのプロテクト28人を大胆予想!!「このドラ1は外した…」高木豊の人的予想を発表します",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFByTGVERXFTT2tHZDk0TnpyTkFtMXRCaU1LRFl6UVNzWDJTbFdYLTA5c2lDV3RjM2lidnJlX1FKQ2tJYnM3TkNxelJzLXBNVGozWjd6QWVR?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:45",
+          "timestamp": 1797155126.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】森下暢仁、ソフトバンク入団会見の翌日に呉へ カープファン約400人に感謝 広島7年で60勝",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE53emRiNTRfdzVickd3WGZ5WHVva0NFaVZqM0ZpVTVGcGhqUW9KQnZwNzhkVmRYQ1pQWEZwdmtCZjAwSzNaNXpfOEF3Y1QzQS1RNDFyT1hn?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:45",
+          "timestamp": 1797155111.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【カープ速報】今週のカープ速報【こいそく】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1tYXNaYjg0NjNkbTRSa2c3TjZfYWYxbnNYeHJTc0V1bGJUSFpZZmlobFhKV1dfQmVCblZLX2REekR0ZVozc180QW1pVklQT1dsRFZwRE9n?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:34",
+          "timestamp": 1797154474.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】“ツバメ”縁に東京ヤクルトスワローズ選手が燕市に！25年の現役生活を終え石川雅規さん「感謝の気持ち持って」新潟 (26/12/13 17:02)",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8wMEZJRkR6UzEtZlRWOFNpVF9Db1FrQjRWN3A2ZUQxeldBbjYzeGZ6N0lBSTVpVC01cXlsZzV5cEQxUG1wRXZuMTZyR2NRR293eXgySTBn?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:21",
+          "timestamp": 1797153703.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】12月16日(水)プロ野球ニュース年末大反省会SPを視聴しながら",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8yREpRNmgyWHJnREc1YW1pNHdJSkRuTVRvOTNiM2FfbmQ2N2hNVEZuTzdaUzl1am1fTGNWMy0wLV94LXk3SndIalNFYWZmdy1qQUZXSm9B?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:14",
+          "timestamp": 1797153274.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【森下暢仁・ソフトバンク】人的補償のプロテクト予想は「投手だけで、十三名」…広島の選択肢は金銭か人的か【伊藤優輔】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1qSGE5RC0yLUFUT1lVMjU5ejM4WUxDTHRFVlJwVzZXWlYxcDYtc1dsWjBEaExCa2ZDWndhWnFGcURka2NxcWRQWmRLRElrelB6ZXk0TVln?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:01",
+          "timestamp": 1797152461.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【参加型生配信】リアタイ楽しみたい人集合！ルーム戦やっていくよ！【プロスピA】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB1ZWQ3MVdOU05JZEVvWnJLUVJBUl9rQWNwMjdOeUdnbVJjTWhJZnpJTnBWNWRDbGZLT3BGRGJ6ZDk2cnQ2a2JWSnRER1BwVnBGQmtzT3Fn?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:00",
+          "timestamp": 1797152445.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【ＡＹＡリーグ】優勝した2015年シーズンについて話す！＃４６【パワプロ2026-2027】#ヤクルト#プロ野球",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE13UEF0aUpkMGwwWXlIbUtGRkNwNUdsbjFJc2xOSXBPcUtxa3VrWE9MN2ZTdmFTOUpDSWZ3Q01vU3d6dVg0SmFpa3daTjBpbWhLY1ZxbEZ3?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:00",
+          "timestamp": 1797152439.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【めちゃくちゃ難しい】横浜高校には守備職人が豊富🔥ランキングに頭を悩ませ...",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBlUlljekhkQ0p6VjNyNU04aFRJVFVhZGRYa2RVY192WENHczBZc1pWbXhmTDhHTG1nM0VvWDBXNEhUaWJ5ZGpsN3d1S2xBMFpWVEtLYjl3?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:00",
+          "timestamp": 1797152433.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【侍ジャパン大学代表候補選手強化合宿2026】渡邉走（亜細亜大3年）投手が紅白戦2日分の投球！（全投球・投球フォーム・キャッチボール）",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBtRWl1c2FYQ05KUEdlQVY1c3lfWUFqamlvM01GT09uWmwzY1JDREdySVc0ZWVibWhhS1N6Y20xY0w1Zlp4am5EV3NZamR2azRNcmtvaDh3?oc=5",
+          "source": "YouTube (広島カープ)",
+          "published": "2026-12-13 18:00",
+          "timestamp": 1797152423.0,
+          "type": "youtube"
+        }
+      ]
     },
     "sanfrecce": {
       "label": "サッカー（サンフレッチェ）",
-      "items": []
+      "items": [
+        {
+          "title": "【YouTube】【第19節】京都サンガ vs ジェフユナイテッド千葉【26-27シーズン】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5YN2F5LUJ0Q0VTOWVKaXI3WnY4ZTQ2NFFHN2Q0N2RhV3NGdE5MTnVJRmVMeWtKaldxNW9qdUt3MzExbEt6LUlmYXhpYTlxU2RNeWNaejR3?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 20:09",
+          "timestamp": 1797160163.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【悲報】アビスパ福岡が5連敗で最下位独走 城福監督就任も勝ち点ゼロの苦境【アビスパ福岡】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9fc1ZNTEpEejNZWElSZzZRVkNFY0NzV2FielVIcWc1b0s5SldGamdqcVduVnNvb05rLTA5aThzeFZiMlNXamI3STdkQWZRcUdQY2VGRE1n?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 20:01",
+          "timestamp": 1797159684.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】Jリーグ クラブ名の由来クイズ20問｜全問正解できたら由来マスター",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9XQk5ILXFtUXlSSHQ1aG5nYkItVGdYQTRBUUtuZzA3OHdiQkJDZWlINHJVVW92V1ZkYXNzYjJxUGdaeHVGTDJqZ0Rob1doUUFNdmZSallB?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 20:00",
+          "timestamp": 1797159602.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【後半】３ゴール後の歓喜集⚽⚽",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5kVWwyZXlodVB0bEkybmZ6RDRUTkNuZHBWWGNITWd6ZGVKTU0yMTRreC1nSGx1VGNvYVVlUXZpNEVZWlJnWWdiMnJRR0t3Z2RlNF95eEhB?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 19:59",
+          "timestamp": 1797159597.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】浦和レッズ屈辱の０―３完敗！川崎に敗れ７試合未勝利、サポーターから怒りのブーイング！",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBiS3FOQU5MOXlWUVdtNjJOZnNEQ2lHM3lDYU9rUWNlQi1hdEZzMDJ0eXBiQnlhZFRSajZwMUVlQkFMcTF4S0dNc2FBWVBMSll3OWpOZUhn?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 19:35",
+          "timestamp": 1797158137.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】110分超えの死闘に決着！長崎U-18がついにプレミアリーグ初昇格！#長崎U18 #長崎U18サッカー #プレミアリーグ初昇格 #高円宮杯 #高校サッカー #立石珠子 #PK戦",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2TG9SNi1DeWNhRVZIRDhsOWpYRjdMcFViX0JkY3pvdlZEZWE2RHltTzlKS0ZmbHRqM3V0OUNmQndvTkF3WlRMTUdHSUJVUEdyWUZ0cy1B?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 19:30",
+          "timestamp": 1797157828.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【5戦負けなし】名古屋vs水戸振り返り CBの補強はマスト 山岸のゴールは流石 中山&マテウス&小屋松ベストな共存方法は？",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92OVRaWWxTTi1EXzBsbGVrSWFPc3lDSnliOW1YaHBfWGE2SnpwbUhiTE1IWlZRSHZNaFRRUGxnUG5NUzJ3MlotdHRvRkY5QWlsaDA4X1NR?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 19:27",
+          "timestamp": 1797157622.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】2026年12月13日 J1第19節 サンフレッチェ広島 vs 鹿島アントラーズ『STARTING LINE-UP』 #sanfrecce #エディオンピースウィング広島",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9KQWtEQmdUUXVBS1FGMU5EMC00dE5vbm9tRG90WU1XZ0hnX3lPZ3lTRXVNV2d0eFdsdG5vcjUwT2xlVlFUR0hYN1lEdmxVRUc2QVNscHln?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 19:18",
+          "timestamp": 1797157090.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】#GOAL 1930 吉田安孝 【ループヘッドでフィニッシュ】 J League Excite Stage '94",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Bei03ODNqSmphYnpvaE01cWtZLS1HUUhNNWtIRjFWZVFYbm92NWMzNENCemR0RUpDY29QVDVOUXB4Rmo4dmgyeURGb3R4NUFEUHZ1T2h3?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 19:15",
+          "timestamp": 1797156926.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【決定戦】市立船橋vs北海道コンサドーレ札幌U-18 プレミアプレーオフ2026",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB3cFMtQ05GN0dLSTdWLUdmMlFMejlTRFNQR1d3c0MzaXBNWklvWFFqSUhObXhSUGIyR1dqRXRtRmtxQ1pla2pPOFYyQTNyaG1CSXprQm9R?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156030.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【愛媛FC Uー18】高円宮杯 JFA U-18サッカープレミアリーグ 2026 プレーオフ 1回戦 vs尚志高校",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRLThCX0lPQlhTU0ktWHRGN0xwSHFSS0RPdm5CVlBvOWJiZnRpazJRUTdtYXJCX3FkREZ1X3JBSDJZT1hiRHFXRm1GaG93NmFRd19CMERn?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156007.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【J1】広島vs鹿島、前半ラストに先制した鹿島…あの後半を見た鹿サポが・・・",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1ZMlZ1MHJaTTlhUGhZRnFOemN6M19weXZ2RHdzcFB6WlVkNGt5SlloQmFLZ0l1eUs4TFFSZ1VuUVdWU3lsazcySTB2Qkl3Nl91SW1fRkhR?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 18:50",
+          "timestamp": 1797155456.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】J1リーグの最新順位表 19試合を終えて今季も折り返し…中位で大混戦、勝ち点4差に7チーム",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE04cWdxRjY5N1J1N08zMGdod0dqNi1yMzNjZk5EQVpCVmJEOTJJU2p2WksyWE9NUE04Rm9lWGMycFU0Z1VHNXFkWERhU3dpbjU2aFd6aU9n?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 18:41",
+          "timestamp": 1797154889.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】鹿島が広島に1-3で逆転負け！鬼木監督の戦術に批判殺到！",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1nM0RTdG5QWnpzVS10NUphRXpGWTNNMlZBczJXLW15di1JRXM5ZmFLVWNoM0tPY1BTR0ZraGtkd2lnMUQ3UlBpSTBzZ0VEelF3NUc1R1Jn?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 18:30",
+          "timestamp": 1797154248.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【J1第19節・結果】FC東京が首位ターン！広島は後半3発逆転、川崎Fは浦和に3発快勝",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9qODd6M01FR3hnNDJvWnZCUGlHbmYyZ2hjbWxLY1J2RE9rS01wYWNNZDA3RlNBV3RabGVMVmQzRjRkb3k1QV9uelZibWRMb1ZZaGFSSzl3?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 18:10",
+          "timestamp": 1797153020.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【海外挑戦】シーズン最終節で1ゴール！/試合の振り返り",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9lUmpLcWo3MVlzcnVXY2RFd0lGSkI0VXVYSHhZdDdLeVRPLXdTMFJMMDhxMnNJRHBIcG1FZnJPSmw3YjdpVmVxbG1RdTNuQVpMMlRnQWpB?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 18:00",
+          "timestamp": 1797152413.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【J1】第19節 京都サンガFCvsジェフユナイテッド千葉 試合結果＆サポーター反応まとめ",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1lZEhrdnFUcjhmSEIxOGVKUUw1UE1GN3BNWV95TlJuZFBwWXhmVGp6VkdiZnhneWFTRC1wR00xaEtFQzl1emEwMVIzS0NEUzZORFBfWk9n?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:57",
+          "timestamp": 1797152244.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【またしても逆転負け】サンフレッチェ広島vs鹿島アントラーズ 現地に行って観戦して見た",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8zVV84d0oydzFvNFZIUndXbVVUZ3J6TVRHVllPU1hWY2YxcjRaNFZuLVhPN2d1OGdpUnl4ZDMxcC1RZkNoYWR0b0RfTTk3X1FWUVV1NG5B?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:53",
+          "timestamp": 1797152026.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】2026/12/13 サンフレッチェ広島VS鹿島アントラーズ",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Hb3lzUFBEcWV3NVlIU0xxMlgtNGsyS2pDMnZsRE9keFl5a3JQZVNtc1g3Y1pGWGRPemhNRHZNU0p1S2RtRTVUNTl6MGFUTmhMbEl5ZEl3?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:48",
+          "timestamp": 1797151684.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】［現地映像］好セーブ連発‼️なでしこジャパン⚽️平尾知佳👐皇后杯🏆準々決勝【NO.43】アルビレックス新潟レディース🆚サンフレッチェ広島レジーナは延長の末、PK勝負に",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE96MEk1QzlsTWR0RG9GZm9uSFU5Rk9EbVhaaDd5U0hGeEhCZ0d1WW5xSlpQTnpDVlBBbXdtMXhTTHVabzFzeVh6NzJxbWlxSEgwUDVxVWRn?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:40",
+          "timestamp": 1797151255.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【サンフレッチェ広島✕鹿島アントラーズ】⚽ 2026.12.13 エディオンピースウイング広島",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9QZVE4VUFoMm0zWUhGUUZCQ2hkaTh0WkVQWkstSWczY084aEVfRGZLbjkwQzVjdGpSbjIxemFyekdPSHAzNVNxVGxVZGllLXNjNGh0UDJR?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:39",
+          "timestamp": 1797151176.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【決定戦】聖和学園vs静岡学園【参入戦】プレミアリーグ2026【プレーオフ】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DQVdrQ3k0TTBadUV4bDZlZGhTa2trVnV4a2pFcy1WcVF5cmZ0VGxRMkVzVlRQZjNucTJUVGViS1BZX01rSHNFSDhQR0tYcUNLRElYaTlB?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:35",
+          "timestamp": 1797150936.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【広島サポの反応】鹿島に3-1逆転勝利！後半3バックで流れ一変、鈴木章斗キャリアハイ＆川辺の逆転弾&鮎川鬼プレス",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9pWklqWnM4Y3F3WGN3R3hHTk5lbjZIVFZ5bHRZMTBKZXo5Mm9xY2RicklnMEQtdy0xT0ViYVZvNWdENWFyRGN4aDJDTV9fQndHWVdGQkhB?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:33",
+          "timestamp": 1797150784.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【速報】浦和、4万人の大観衆の前で3失点でド派手に逝くｗｗｗｗｗ",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02R3pydHdmWHBWQk5LMTBJSXhCTE9fLVF4dm9ubEVqRzk3SjBlQlJ4Mmx5d0pEMkt4Rkt0LTJlaU9vY2Jfd3pFWWhFR3FzaGpjeGxFQWNR?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:32",
+          "timestamp": 1797150735.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】最終節川崎フロンターレ残留へ青森山田戦 ハイライト動画 川崎フロンターレU-18VS青森山田【2026高円宮杯 JFA U-18サッカ-プレミアリーグイースト第22節】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5xeVJRdXVpanRncEtkRVExUHF2NjZ2X044NWVtYVQtdXR1Wm9FRE5EcjlxQkpoWUo4UnFxbHZxRmdqZHFubW1yaDRpVW5fRmhRLURtaFJB?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:26",
+          "timestamp": 1797150402.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】スタジアム全方位から強烈なブーイング。0-3完敗、試合後の様子 2026年12月13日(土) J1 浦和レッズ vs 川崎フロンターレ @ 埼玉スタジアム2002",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5wM0FzazZ6WkZldXMxWXowLWpVdElLRExlbTNWZVpWWkx1YUNONWJodk1RbGdrMjRadDJFS0hDVEhXMER4VWtFSW9oYUdfVXdVLVhPWkhB?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:20",
+          "timestamp": 1797150000.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】名古屋グランパス vs 水戸ホーリーホック 1 - 1 — ハイライト（拡大版）＆全ゴール集 2026年",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9RMV91TzNVOG5zZW1GaDVmdVpENTBLdFJtbGttYnZucW9Td1NWZk5PRE1iemRjcTI1amVSbV9mcm9meEhMRERCTVA3dnk2bGZrOTNsSFd3?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:19",
+          "timestamp": 1797149995.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【J1】第19節 サンフレッチェ広島vs鹿島アントラーズ 試合結果＆サポーター反応まとめ",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CTldZYnlRcC1GYWt2NS1oY3NSdV91eUhYYTJfRHZvVklyVFlSeVpWU1Rtc0d5YUNvNXFBVkRzTEdtN0wwRXFKVzNSb0dlVkVKWXhJWHdB?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:15",
+          "timestamp": 1797149755.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】2026年Ｊ1リーグ第19節、京都サンガF.C.対ジェフユナイテッド千葉の試合終了後の様子です！",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5EZnJRVVl0T2xNVDJGS25sakZrN1AwaWk2N0VXRWdLS1FDWjRuYlN2OWN3RGFydEJGdHQwbjlVQnBXdlNyWEZCbjlhRVZGS0ttV1I5eERR?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:14",
+          "timestamp": 1797149696.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【気持ち良い】サンフレッチェ広島vs鹿島アントラーズ〜今季は一味違う〜",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1mVzZ0Qk55dHpkN0xmanYzWExfbnRlS1k1SERhSlZ3U0ZoSWxZck1FZ2x0M1Z0NHdJZER3ZTdPWUd4Ykl4UnRsR3lZNHFjUW9NcjRJUFRR?oc=5",
+          "source": "YouTube (サンフレッチェ広島)",
+          "published": "2026-12-13 17:12",
+          "timestamp": 1797149528.0,
+          "type": "youtube"
+        }
+      ]
     },
     "hinatazaka": {
       "label": "日向坂46",
-      "items": []
+      "items": [
+        {
+          "title": "【YouTube】【乃木坂工事中】相手の作品に続きを足そう！予想外の展開を作者は受け入れられる！？",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9CUkh5MFItUkZjU21sU1didWN6UUJndEEzTUVmZ0ZMUHhPWG1xMzItLWNXU2RhSFZGZ2ZKLW81aGdRS05OSzFTaTNVMHdDRjR2dm84ZGdB?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 20:45",
+          "timestamp": 1797162332.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【】SuperYabaiSungoiHaishin",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE00bXRtd0g5RVpPQ3RINU44UXhRbFRWQTJkbFRlWktHbFJkTzB1YmRZdmRiUVZ0MVluWHdibEIxazVMMFotRTljMWZkUDNid045RTl4NUdn?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 20:18",
+          "timestamp": 1797160719.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】🍛 山田花子、カレー肉じゃが＆彩り豊かな副菜を公開！家庭的な食卓に注目✨",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5wYnFHUlotTEUyNG1OSTRXR0lPS2w1cFM5VHBraEV6RlJBS3BLMDBRamFMRldHU1ZVUUcwbm05cTJrbkNBQ3N6a3Z4WmdZLW90YWxYZ1lR?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:58",
+          "timestamp": 1797159531.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】櫻坂46の「さ」 2026.12.13 番組MCの #的野美青 に加え、ゲストで #松田里奈 #浅井恋乃未 の",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1wYmpqVEF5Y1pUX2N2bl9UOXZUS2xUMHRMRVZHVFBPZW81X25mQ0JNRGZMcm94cEZhRmxSanBwWlNET0Z6dUUxdk95OGRweExRczZIR2dn?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:50",
+          "timestamp": 1797159006.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】日向坂46の『ひ』 上村ひなの 髙橋未来虹 平岡海月 片山紗希 2026.12.13",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9WdU9yZlRpTW02NjhCUEtTWkxoV3NXcVN2M2EtdER2RUFfdTBHYkctQUEzc2hOaWUwOVd0cVBOS1VkRHFlTi12TUlVejZtQ1hOSzJCb293?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:45",
+          "timestamp": 1797158703.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】乃木坂46の「の」 乃木のの 大越ひなの 伊藤理々杏 2026.12.13",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9YNjBmay1HUjBFd2xVUS1kNl9neFFuN2p0SUoxN09pbkFQNXI1Yk8wcmF4LTZRa21TcmM5aE5FclRuRVQyM1pnRm5aa20tVTN2QnVDbTJB?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:43",
+          "timestamp": 1797158639.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】Live Showroom 石川 歩実優 (HKT48) - 12 December 2026 | 18:51 JST",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tWXVTNi1FR2psam80S3ZXSmFMVGlqbUNBZjJBZ1hrQnFLd1NfLXRuaEQweDhDbW5rRlRMZG1pdW1ONDZfbm1LRzE1ZGdmb2VPU183T0t3?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:38",
+          "timestamp": 1797158286.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【ひなこい】初心者必見！無期限ボトルストックの仕方公開！小技を紹介していきましょう！",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE40VHFTbFhOdkNodjZTb3FmbWRINXRaR1ozWW5LdEFDVk1STENib3d4WnphTkhQSUdEY3h2WFUwMDBFcW03TnROZE4yZ2tMV1RNWjRJcVhB?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:36",
+          "timestamp": 1797158185.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】櫻坂46の「さ」【的野美青,松田里奈 ,浅井恋乃未 】【2026.12.13】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBVaXNsUmM2aEhYUU1aWmI3NDh0THVIb1hjS0taMHQ0d1k1YXE1Uy10ZDhoaHl4QWVjUVVGemhqUHBvcmZrX18yOWFYZnlqelBmZFU1RnVR?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:35",
+          "timestamp": 1797158136.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】2連敗でやめ‼️腹立つけど面白いからやる30代の奮闘配信‼️ #eFootball",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9GYjlqM1NDbVdhWDZXOFN0N2dsRHBza1U3UXYzNHNQcFJCRkI5M1FXa0lGS1N6Snkzb3lIMXFZUlJUZXhydkZ4cmo1Wk4tZC1neE05dFhn?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:30",
+          "timestamp": 1797157825.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【放置OK】一度植えたら30年草むしり不要！雑草が消えて毎年花が咲く最強グランドカバーTOP8｜芝桜はまさかの5位!",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1yTURKRS0xU0s3OV9YSU5ucWxBeWFUaWx0VUR1blFRMXg0TEZBNlJjd1BCb3psRFY2Z0R6ZFZFcHNKM3A0dEJlR1pnMTdyYjF3VHlOdTNB?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:30",
+          "timestamp": 1797157823.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】櫻坂46の「さ」【的野美青,松田里奈,浅井恋乃未】2026.12.13",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAwTVNKR2RUdmk5dTBzTjBhR0RuZVZrZ3h4Yi1iN2x1TTB4ZmowQVdOMS1FcXlhS3JzeTllXzZFWDNqbE9XSjN0UkRNTGNCT3g2TXk2ckpR?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:24",
+          "timestamp": 1797157491.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【ひなくり2026】原宿駅に着いた瞬間からおひさま歓迎ムードが最高すぎた…！",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE80Yk8wS2Z0WHFVNzBnRWp0LVo3NGU1QmIxc3pQbXloUjVqNTMweEZmdUFSN0tPdVBPSVNxcldqMmN2b1VacUlEU3JBZVp1MnkyOEktdi1R?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:15",
+          "timestamp": 1797156908.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】史上初の「応援ビジョン」解禁！ラブライブ！フェス東京ドーム公演の新企画が衝撃すぎる",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9vWTk5UDlBbEZEWlc3c2hHQ2hFNlp2ZWJHVk9HTUhQblJtelN4WTVvNUN6Z0kySmZsWnQyODZTVS1JeGJVLUItMmNuU3lhbzFTMktNR2ZB?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:08",
+          "timestamp": 1797156495.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】日向坂46の「ひ」上村ひなの, 髙橋未来虹, 平岡海月, 片山紗希 2026年12月13日 .",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE01cnhPTHhzUlpiZmh1bGZ0ODVJeGFXaXplckFyUDRHY0c4Z0M2a1BwX3lJLXYyT1dDOUVxbnJnNDZjdWh3OHJCMnIyVXNHMXlzVkNwU01R?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:06",
+          "timestamp": 1797156390.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】日向坂46の「ひ」#上村ひなの さん (※オープニングのみ登場)#髙橋未来虹 さん・ #平岡海月 さん#片山紗希 さんが担当します！ 2026年12月13日",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9SUjFMZmt5dEVON1Zyd09pZ2Y3cG8yZUJ2eFFWWl95WlhWaDllX0RibFoxX3NEQzhqV0RmUERXc2IxS01oTVZVOWprODVHOF9KcG5aNFR3?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:02",
+          "timestamp": 1797156154.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】#5 影から影へ飛び移る影渡りアクション【SCHiM - スキム -】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE56YzFkbkhWT3FaQ3BhVzk5SWQwMWExcTRrc01VR3lIVWZzVjlNZWREZTh3N3cxQlotMEItZUQ1R0VkNGktcGlsakh3TFhmTWtKME1yQ193?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156029.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】#日向坂46 #森本茉莉 「弾けろLOVE＆PON！～ラスト・ポップコーン～」",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1HZm5GOWY2ckZVdUdQT1VYZlhvc2JvYVRvUzRYWmNYZ01lVy1xcmhBS1dsVUM3M0loZ1o2MVBiTVY0bUxEVHdRY2x0LUVEb3htamNzcEJ3?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156025.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【海外の反応】王様の帰還！影山と烏野の変化に注目するオーストラリアニキ【ハイキュー4期7話】",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1SNkpwN1d2Ui15dVlaRmF0cDNLc0l3aW5oQTR0MGJBc3JlaEVZUjBmSENiTDZUTmNEX1lfN05wWHBoaVZ2bjVEbUxhQnNyb054cTlMUGFB?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156024.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】櫻坂46の「さくみみ」🥑 大沼晶保&稲熊ひな&勝又春",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1hSTRoUndDanJlckJjTm5xSE1YeEpaSG0zZ3ItYnBrTm05a2U4cUVZRHhPWEcwcHNtZDdNUzFvZjVlNkdtRHpDYmMwRTU3TXJoTnp6QjB3?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156023.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【薬屋のひとりごと59話】なぜ陸遜は「第三者ではない」と告げたのか？ 簪の意味と宴で交錯した思惑を整理する",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5nUlRMcXpLOXVmbEpxVVgyRlpvQWozbG13R3pnVGdpZlcydEVady01UHJwYU56WGlqZGFPSkpwamY2NHpfZ0YwSlYtVGl2WWRjeHZlZXNn?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156016.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【大荒れ】平和なフルーツバスケットのはずが…禁断のタレコミにバトル勃発！？",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBLdnlDcUZhZkVnQldxT0ZST1F4Q2dCVHRqbGY3SDN5QUFuaE0wZGxwdWpWeVlxYXNrLW03aXAyN1pHd1NBa2hlcXFidElSbi1lWU8wU3FR?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156002.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】日向坂46の「ひ」上村ひなの, 髙橋未来虹, 平岡海月,片山紗希 2026.12.13",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE56bmdzT2tSYTJJYzAtb0liV0NYdWNUUEJNTkZ2MUE2MmdkR1lGWF9qWkEyMExLRDVKY2pwU05kem5DMFZSRVdqS29xUFBNdHBxOHRBRnRn?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 18:56",
+          "timestamp": 1797155817.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】日向坂46上村ひなの 森本茉莉 髙橋未来虹 本日12月13日19:00『ひなくり東京公演DAY3 森本茉莉卒業セレモニー』のリピート配信です！",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EcGw4WFJuRmZJendpaEdFTS1ucS1meVhwWGV2T01nNUxDRWlFOGhGaEw0MEhnSjkxRW40S1NERkRzMnktYWVZZFdmaWJCbzBfWmdJc2Vn?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 18:40",
+          "timestamp": 1797154821.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】まりぃが卒セレで懺悔！？シブツタのパネルでやらかした中身とは",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1jbVhPVXM0dXdlLVZBRWU0NG9XMi1Wb194cVpjLVhfb0RrSzZic1Q4ZUxkajFTTVdfOFlKMmJ1ajQySWVmR1RuUFVnNTQ1RkFERWtWT0Zn?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 18:30",
+          "timestamp": 1797154230.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】永野芽郁さん最高や！！！！『僕の狂ったフェミ彼女』感想・レビュー（ネタバレあり）",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBva0hvOGZnUFR5UXBRMVJfLTJJbmtVZFBBUnBjaUVnekp3eFNPZ0VkYlppZlJRSkRUU01jRFFETDRVT09IRjJKWXpqWDJqVGFMV2kwOWZB?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 18:28",
+          "timestamp": 1797154139.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】乃木坂46の「の」（乃木のの）大越ひなの、伊藤理々杏 2026.12.13",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5RZnVYMFE0cDRsY1ZjdGdWWXUxSzRKYUJSbjNPc05iZU1PSWJfaWVJandCWHZCYWhWWlh1cDVKb2IwQU9HOG40cG5rMkZHYXNydnhkYml3?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 18:27",
+          "timestamp": 1797154026.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】面白すぎるアイドル3選。特に最後に注目 最後は WHITE SCORPION の「【ホワスピのトゲチュー！】 itoにチャレンジ中、岡山県民し」 #Shorts #乃木坂46 #日向坂46",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBGQmlJSXFPR19QT0NFMS0xM0NHdEFlMlRuenFaV3MwY18td2JXRUVOaVVEVENVRXBOT1F0UjZIbVJVeUc1ZVZRNmEwdDI2ZlBnVkxJUmN3?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 18:25",
+          "timestamp": 1797153933.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】上村ひなのと髙橋未来虹と森本茉莉よりリピート配信のお知らせ",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE04Z2VTVVVTakpYa2pXbXd2MlczUlhGVnNEczVVYnBPWnNTb2tBMk9xOXplc0QzNU1ReXp1Y2c4QW04UDNwdjhoSU16b3QxSzhBM0pWMU5n?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 18:05",
+          "timestamp": 1797152738.0,
+          "type": "youtube"
+        },
+        {
+          "title": "【YouTube】【イベント直後!】2026年もありがとうございました！21歳誕生日配信🎂",
+          "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBjT0o3cW41QlpYQ0p6YWNzVDFLbjNQZFJmWVdyTTJiX3hFMzQ3S1RKMnpuWWpaUjhHaTl2TENrRFhldTQ0TS0xR3dKbk1pTHFHeDE2NEJB?oc=5",
+          "source": "YouTube (日向坂46)",
+          "published": "2026-12-13 18:01",
+          "timestamp": 1797152505.0,
+          "type": "youtube"
+        }
+      ]
     },
     "jp_stocks": {
       "label": "日本株",
@@ -194,243 +925,27 @@
       "label": "米国株",
       "items": [
         {
-          "title": "XAUUSD Update 3890 WARNING LEVEL !",
-          "link": "https://www.tradingview.com/chart/XAUUSD/nuGUTdYR-XAUUSD-Update-3890-WARNING-LEVEL/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:33",
-          "timestamp": 1797165215.0,
+          "title": "Saudi Arabia stocks lower at close of trade; Tadawul All Share down 0.35%",
+          "link": "https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-lower-at-close-of-trade-tadawul-all-share-down-035-5083957",
+          "source": "Investing.com",
+          "published": "2026-12-13 21:45",
+          "timestamp": 1797165904.0,
           "type": "news"
         },
         {
-          "title": "ARK/USDT (Ark) — +120% Post-Flush Mean-Reversion Setup",
-          "link": "https://www.tradingview.com/chart/ARKUSDT.P/NqnzLAKF-ARK-USDT-Ark-120-Post-Flush-Mean-Reversion-Setup/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:29",
-          "timestamp": 1797164993.0,
+          "title": "Serbian rescuers find more bodies after explosives factory blast, raising death toll to 13",
+          "link": "https://www.cnbc.com/2026/12/12/around-700-injured-others-killed-in-serbian-defense-facility-blast.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 21:38",
+          "timestamp": 1797165501.0,
           "type": "news"
         },
         {
-          "title": "GBPAUD will Fall from Trendline",
-          "link": "https://www.tradingview.com/chart/GBPAUD/TLuM9O2F-GBPAUD-will-Fall-from-Trendline/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:27",
-          "timestamp": 1797164873.0,
-          "type": "news"
-        },
-        {
-          "title": "NAS100",
-          "link": "https://www.tradingview.com/chart/NAS100/IaQqpbAA-NAS100/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:26",
-          "timestamp": 1797164761.0,
-          "type": "news"
-        },
-        {
-          "title": "USDCHF Selling Idea",
-          "link": "https://www.tradingview.com/chart/USDCHF/huVsa2mz-USDCHF-Selling-Idea/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:25",
-          "timestamp": 1797164720.0,
-          "type": "news"
-        },
-        {
-          "title": "kmno 4h",
-          "link": "https://www.tradingview.com/chart/KMNOUSDT.P/rO8RSNCP-kmno-4h/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:23",
-          "timestamp": 1797164625.0,
-          "type": "news"
-        },
-        {
-          "title": "HOW-TO: size a target from Nvidia's past: 3x came first 47%",
-          "link": "https://www.tradingview.com/chart/NVDA/kmzbaRbc-HOW-TO-size-a-target-from-Nvidia-s-past-3x-came-first-47/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:21",
-          "timestamp": 1797164475.0,
-          "type": "news"
-        },
-        {
-          "title": "GBPUSD is in the Selling Direction",
-          "link": "https://www.tradingview.com/chart/GBPUSD/jeg2V3Tu-GBPUSD-is-in-the-Selling-Direction/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:18",
-          "timestamp": 1797164325.0,
-          "type": "news"
-        },
-        {
-          "title": "DXY Still need 107 ?",
-          "link": "https://www.tradingview.com/chart/DXY/aX9QYERh-DXY-Still-need-107/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:18",
-          "timestamp": 1797164296.0,
-          "type": "news"
-        },
-        {
-          "title": "BTCUSD Major Breakdown Fibonacci Levels & ICT Market Structure",
-          "link": "https://www.tradingview.com/chart/BTCUSD/Yf4rCF45-BTCUSD-Major-Breakdown-Fibonacci-Levels-ICT-Market-Structure/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:18",
-          "timestamp": 1797164285.0,
-          "type": "news"
-        },
-        {
-          "title": "EURUSD 1D: 1.0754 low holds, sellers wait at 1.0850-1.0880",
-          "link": "https://www.tradingview.com/chart/EURUSD/4azHcjaj-EURUSD-1D-1-0754-low-holds-sellers-wait-at-1-0850-1-0880/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:17",
-          "timestamp": 1797164237.0,
-          "type": "news"
-        },
-        {
-          "title": "DYNO | High-Risk Countertrend Setup – Bullish Divergence",
-          "link": "https://www.tradingview.com/chart/DYNO/oZBZKMJw-DYNO-High-Risk-Countertrend-Setup-Bullish-Divergence/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:16",
-          "timestamp": 1797164215.0,
-          "type": "news"
-        },
-        {
-          "title": "Best Crypto Exchange? Here Are 10 Platforms Worth Comparing",
-          "link": "https://www.tradingview.com/chart/TOTAL/JyX6OE83-Best-Crypto-Exchange-Here-Are-10-Platforms-Worth-Comparing/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:13",
-          "timestamp": 1797164021.0,
-          "type": "news"
-        },
-        {
-          "title": "BTCUSD – Bullish Continuation Setup | Uptrend Channel Support",
-          "link": "https://www.tradingview.com/chart/BTCUSD/aag8gqOV-BTCUSD-Bullish-Continuation-Setup-Uptrend-Channel-Support/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:12",
-          "timestamp": 1797163929.0,
-          "type": "news"
-        },
-        {
-          "title": "FLOKI/USDT - Short-Term Analysis",
-          "link": "https://www.tradingview.com/chart/FLOKIUSDT.P/hW217Hhe-FLOKI-USDT-Short-Term-Analysis/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:09",
-          "timestamp": 1797163788.0,
-          "type": "news"
-        },
-        {
-          "title": "ETH highest close since 9 Dec: 1,510.15 lid, 1,402.65 floor",
-          "link": "https://www.tradingview.com/chart/ETHUSD/88KMzxPA-ETH-highest-close-since-9-Dec-1-510-15-lid-1-402-65-floor/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:08",
-          "timestamp": 1797163721.0,
-          "type": "news"
-        },
-        {
-          "title": "ETHUSD (M30): Asian Low Sweep and Pullback Structure During Lond",
-          "link": "https://www.tradingview.com/chart/ETHUSD/sEPrZXRo-ETHUSD-M30-Asian-Low-Sweep-and-Pullback-Structure-During-Lond/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:08",
-          "timestamp": 1797163710.0,
-          "type": "news"
-        },
-        {
-          "title": "link Price Prediction: Can LINK Reclaim $20 Before a $75 Rally?",
-          "link": "https://www.tradingview.com/chart/LINKUSD/nUU1wRyr-link-Price-Prediction-Can-LINK-Reclaim-20-Before-a-75-Rally/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:08",
-          "timestamp": 1797163699.0,
-          "type": "news"
-        },
-        {
-          "title": "GOLD ( XAUUSD ) Will Fall",
-          "link": "https://www.tradingview.com/chart/XAUUSD/lOlwYURa-GOLD-XAUUSD-Will-Fall/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:08",
-          "timestamp": 1797163684.0,
-          "type": "news"
-        },
-        {
-          "title": "INTRADAY: BTC slipped under value at 47,790, wedge still forming",
-          "link": "https://www.tradingview.com/chart/BTCUSD/4l5hLKPz-INTRADAY-BTC-slipped-under-value-at-47-790-wedge-still-forming/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:05",
-          "timestamp": 1797163507.0,
-          "type": "news"
-        },
-        {
-          "title": "Silver is in the Bearish direction",
-          "link": "https://www.tradingview.com/chart/SILVER/ruqPZ1wW-Silver-is-in-the-Bearish-direction/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:04",
-          "timestamp": 1797163477.0,
-          "type": "news"
-        },
-        {
-          "title": "Rubicon Research",
-          "link": "https://www.tradingview.com/chart/RUBICON/e3zuI9Oj-Rubicon-Research/",
-          "source": "TradingView News",
-          "published": "2026-12-13 21:03",
-          "timestamp": 1797163386.0,
-          "type": "news"
-        },
-        {
-          "title": "Lower Low or Breakout",
-          "link": "https://www.tradingview.com/chart/SOLUSD/6F7ZXUBq-Lower-Low-or-Breakout/",
-          "source": "TradingView News",
-          "published": "2026-12-13 20:59",
-          "timestamp": 1797163159.0,
-          "type": "news"
-        },
-        {
-          "title": "GOLD: WILL MAJOR RESISTANCE TRIGGER A REVERSAL?",
-          "link": "https://www.tradingview.com/chart/XAUUSD/KfLdMtuL-GOLD-WILL-MAJOR-RESISTANCE-TRIGGER-A-REVERSAL/",
-          "source": "TradingView News",
-          "published": "2026-12-13 20:58",
-          "timestamp": 1797163080.0,
-          "type": "news"
-        },
-        {
-          "title": "kvmev - GBPCAD outlook",
-          "link": "https://www.tradingview.com/chart/GBPCAD/dZHIxI2s-kvmev-GBPCAD-outlook/",
-          "source": "TradingView News",
-          "published": "2026-12-13 20:56",
-          "timestamp": 1797162980.0,
-          "type": "news"
-        },
-        {
-          "title": "USDJPY Bearish Setup|Decision Zone Rejection & Trendline Support",
-          "link": "https://www.tradingview.com/chart/USDJPY/d5hNASlw-USDJPY-Bearish-Setup-Decision-Zone-Rejection-Trendline-Support/",
-          "source": "TradingView News",
-          "published": "2026-12-13 20:54",
-          "timestamp": 1797162873.0,
-          "type": "news"
-        },
-        {
-          "title": "Oil Analysis",
-          "link": "https://www.tradingview.com/chart/USOIL/CbHFarlX-Oil-Analysis/",
-          "source": "TradingView News",
-          "published": "2026-12-13 20:51",
-          "timestamp": 1797162705.0,
-          "type": "news"
-        },
-        {
-          "title": "Dow Jones Analysis",
-          "link": "https://www.tradingview.com/chart/US30/irdsNT1h-Dow-Jones-Analysis/",
-          "source": "TradingView News",
-          "published": "2026-12-13 20:51",
-          "timestamp": 1797162671.0,
-          "type": "news"
-        },
-        {
-          "title": "Gold Analysis",
-          "link": "https://www.tradingview.com/chart/XAUUSD/vbQuxuTJ-Gold-Analysis/",
-          "source": "TradingView News",
-          "published": "2026-12-13 20:50",
-          "timestamp": 1797162632.0,
-          "type": "news"
-        },
-        {
-          "title": "GBP/JPY Analysis",
-          "link": "https://www.tradingview.com/chart/GBPJPY/Mp58TtRj-GBP-JPY-Analysis/",
-          "source": "TradingView News",
-          "published": "2026-12-13 20:50",
-          "timestamp": 1797162600.0,
+          "title": "BofA says buy this market given concerns about the AI capex cycle",
+          "link": "https://www.investing.com/news/stock-market-news/bofa-says-buy-this-market-given-concerns-about-the-ai-capex-cycle-5083956",
+          "source": "Investing.com",
+          "published": "2026-12-13 21:35",
+          "timestamp": 1797165335.0,
           "type": "news"
         },
         {
@@ -511,6 +1026,222 @@
           "source": "Investing.com",
           "published": "2026-12-13 09:56",
           "timestamp": 1797123417.0,
+          "type": "news"
+        },
+        {
+          "title": "What can the ‘Dot-com’ dollar teach us about the ‘AI Dollar’?",
+          "link": "https://www.investing.com/news/stock-market-news/what-can-the-dotcom-dollar-teach-us-about-the-ai-dollar-5083736",
+          "source": "Investing.com",
+          "published": "2026-12-13 08:56",
+          "timestamp": 1797119779.0,
+          "type": "news"
+        },
+        {
+          "title": "Vance tells Fortune 100 CEOs that Trump 'won the argument' on immigration",
+          "link": "https://www.cnbc.com/2026/12/12/trump-vance-g20-leaders-summit.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 08:51",
+          "timestamp": 1797119511.0,
+          "type": "news"
+        },
+        {
+          "title": "PepsiCo board to consider candidates to replace CEO Laguarta, WSJ reports",
+          "link": "https://www.cnbc.com/2026/12/12/pepsico-board-ceo-laguarta.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 08:34",
+          "timestamp": 1797118492.0,
+          "type": "news"
+        },
+        {
+          "title": "Trump signs funding bill to avoid government shutdown",
+          "link": "https://www.cnbc.com/2026/12/12/trump-signs-funding-bill-to-avoid-government-shutdown.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 07:01",
+          "timestamp": 1797112913.0,
+          "type": "news"
+        },
+        {
+          "title": "Soccer-Netflix’s reported World Cup deal latest test of sport’s love affair with streaming",
+          "link": "https://www.investing.com/news/stock-market-news/soccernetflixs-reported-world-cup-deal-latest-test-of-sports-love-affair-with-streaming-5083649",
+          "source": "Investing.com",
+          "published": "2026-12-13 06:42",
+          "timestamp": 1797111743.0,
+          "type": "news"
+        },
+        {
+          "title": "Russia stocks lower at close of trade; MOEX Russia Index unchanged",
+          "link": "https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-5083691",
+          "source": "Investing.com",
+          "published": "2026-12-13 06:20",
+          "timestamp": 1797110403.0,
+          "type": "news"
+        },
+        {
+          "title": "Social Security Administration cuts off some computer connections from states amid cyberattacks",
+          "link": "https://www.cnbc.com/2026/12/12/social-security-cuts-off-some-state-connections-amid-cyberattacks.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 05:42",
+          "timestamp": 1797108139.0,
+          "type": "news"
+        },
+        {
+          "title": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit",
+          "link": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 05:28",
+          "timestamp": 1797107294.0,
+          "type": "news"
+        },
+        {
+          "title": "Principal customer: I haven’t been able to see my 401(k) for days. How the late Norm Macdonald is helping me make sense of it all",
+          "link": "https://www.cnbc.com/make-it/2026/12/12/principal-outage-401k-access-industry-regulations-concerns.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 03:20",
+          "timestamp": 1797099623.0,
+          "type": "news"
+        },
+        {
+          "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
+          "link": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 03:00",
+          "timestamp": 1797098401.0,
+          "type": "news"
+        },
+        {
+          "title": "From sports combos to election contracts, here’s where Kalshi’s big block trades happen",
+          "link": "https://www.cnbc.com/2026/12/12/kalshi-block-trades-sports-contracts.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 01:28",
+          "timestamp": 1797092925.0,
+          "type": "news"
+        },
+        {
+          "title": "'Not a glass-half-empty market': Pimco sees fixed income ETFs as key tool for fighting volatility",
+          "link": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 01:00",
+          "timestamp": 1797091201.0,
+          "type": "news"
+        },
+        {
+          "title": "AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling",
+          "link": "https://www.cnbc.com/investingclub/2026/12/12/ai-financing-fears-and-a-hawkish-fed-hammer-stocks-heres-what-were-buying-and-selling.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-13 00:33",
+          "timestamp": 1797089594.0,
+          "type": "news"
+        },
+        {
+          "title": "New Medicaid work rules arrive in 2027. Here's who is affected and who may be exempt",
+          "link": "https://www.cnbc.com/2026/12/12/new-medicaid-work-rules-arrive-in-2027-whos-affected-who-may-be-exempt-.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 23:30",
+          "timestamp": 1797085801.0,
+          "type": "news"
+        },
+        {
+          "title": "Buffett's death may leave Berkshire Hathaway more vulnerable to activists, WSJ reports",
+          "link": "https://www.cnbc.com/2026/12/12/buffetts-death-may-leave-berkshire-more-vulnerable-to-activists.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 23:07",
+          "timestamp": 1797084436.0,
+          "type": "news"
+        },
+        {
+          "title": "The sell-off in these stocks may have gone too far after market’s steep pullback",
+          "link": "https://www.cnbc.com/2026/12/12/the-sell-off-in-these-stocks-may-have-gone-too-far.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 22:35",
+          "timestamp": 1797082511.0,
+          "type": "news"
+        },
+        {
+          "title": "Amazon’s Fauna wants to build ‘robots for everyone.’ Its humanoids still have a way to go",
+          "link": "https://www.cnbc.com/2026/12/12/amazons-fauna-is-building-robots-for-everyone-its-still-early.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 22:00",
+          "timestamp": 1797080401.0,
+          "type": "news"
+        },
+        {
+          "title": "Why the largest used car auction in the U.S. isn't worried about Carvana",
+          "link": "https://www.cnbc.com/2026/12/12/manheim-used-car-auctions-carvana.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 21:00",
+          "timestamp": 1797076801.0,
+          "type": "news"
+        },
+        {
+          "title": "'Dunesday' tickets for $300? Movie resale listings surge ahead of 'Avengers' and 'Dune' premieres",
+          "link": "https://www.cnbc.com/2026/12/12/avengers-doomsday-dune-resale-tickets.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 21:00",
+          "timestamp": 1797076801.0,
+          "type": "news"
+        },
+        {
+          "title": "Cyberattack onslaught has companies shuffling staff and racing to hire",
+          "link": "https://www.cnbc.com/2026/12/12/cyberattack-onslaught-has-companies-shuffling-staff-and-racing-to-hire.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 21:00",
+          "timestamp": 1797076801.0,
+          "type": "news"
+        },
+        {
+          "title": "Trump’s role in Huang return draws increased scrutiny as Nvidia crisis deepens",
+          "link": "https://www.cnbc.com/2026/12/11/nvidia-10-q-jensen-huang-reinstatement-trump-sec.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 07:29",
+          "timestamp": 1797028158.0,
+          "type": "news"
+        },
+        {
+          "title": "Principal outage: American Express, McCormick warn of ongoing disruptions from 401(k) provider",
+          "link": "https://www.cnbc.com/2026/12/11/principal-401k-outage-company-notices.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 06:41",
+          "timestamp": 1797025301.0,
+          "type": "news"
+        },
+        {
+          "title": "Nasdaq jumps 1% Friday as tech stocks rally, but index notches losing week",
+          "link": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 06:20",
+          "timestamp": 1797024043.0,
+          "type": "news"
+        },
+        {
+          "title": "More inflation data, AI earnings next week as hopes of a year-end rally dim",
+          "link": "https://www.cnbc.com/2026/12/11/stock-market-next-week-outlook-for-dec-14-18-2026-.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 05:26",
+          "timestamp": 1797020768.0,
+          "type": "news"
+        },
+        {
+          "title": "Bill Gates says cyberattacks will be ‘happening every week’ as AI proliferates",
+          "link": "https://www.cnbc.com/2026/12/11/bill-gates-cyberattacks-warning.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-12 00:29",
+          "timestamp": 1797002947.0,
+          "type": "news"
+        },
+        {
+          "title": "Ending soon: Earn up to 90,000 points toward a Southwest Companion Pass",
+          "link": "https://www.cnbc.com/select/southwest-companion-pass-credit-card-deadline/",
+          "source": "CNBC Top News",
+          "published": "2026-12-11 17:00",
+          "timestamp": 1796976001.0,
+          "type": "news"
+        },
+        {
+          "title": "Nvidia’s China problem: A map through the indictments",
+          "link": "https://www.cnbc.com/2026/12/10/nvidias-china-problem.html",
+          "source": "CNBC Top News",
+          "published": "2026-12-11 02:31",
+          "timestamp": 1796923892.0,
           "type": "news"
         }
       ]
