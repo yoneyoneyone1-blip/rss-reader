@@ -76,8 +76,6 @@ def parse_feed(xml_text, source_name, category, is_youtube):
         print(f"XMLパースエラー ({source_name}): {e}")
         return items
 
-    feed_type = "YouTube" if is_youtube else "ブログ・記事"
-
     for elem in root.iter():
         tag = local_name(elem.tag)
         if tag in ("item", "entry"):
@@ -107,8 +105,7 @@ def parse_feed(xml_text, source_name, category, is_youtube):
                     "title": title,
                     "link": link,
                     "source": source_name,
-                    "category": category if category else feed_type,
-                    "type": feed_type,
+                    "category": category if category else "その他",
                     "published": dt.strftime("%Y-%m-%d %H:%M"),
                     "timestamp": int(dt.timestamp())
                 })
