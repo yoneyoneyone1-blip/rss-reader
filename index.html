@@ -204,7 +204,7 @@
           "📊 日本ヒートマップ（JPX）",
           "https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js",
           {
-            exchanges: [],
+            exchanges: ["TSE"],
             dataSource: "TSE",
             grouping: "sector",
             blockSize: "market_cap_basic",
@@ -220,6 +220,19 @@
           }
         );
       } else if (currentCategory === "米国株") {
+        // Fear & Greed Index 表示エリア
+        const fgBox = document.createElement("div");
+        fgBox.className = "widget-box";
+        fgBox.innerHTML = `
+          <div class="widget-title">�� CNN Fear & Greed Index</div>
+          <div style="padding:10px 0; text-align:center;">
+            <a href="https://edition.cnn.com/markets/fear-and-greed" target="_blank" style="color:#2962ff; text-decoration:none; font-weight:bold;">
+              CNN Fear & Greed Index を確認する ↗
+            </a>
+          </div>
+        `;
+        box.appendChild(fgBox);
+
         createTradingViewWidget(
           box,
           "📈 米国市場 主要インデックス（3ヶ月推移）",
@@ -227,7 +240,7 @@
           {
             symbols: [
               ["S&P 500", "FOREXCOM:SPXUSD|3M"],
-              ["NASDAQ 100", "FOREXCOM:NSXUSD|3M"],
+              ["NASDAQ 100", "NASDAQ:NDX|3M"],
               ["NYダウ平均", "FOREXCOM:DJI|3M"]
             ],
             chartOnly: false,
