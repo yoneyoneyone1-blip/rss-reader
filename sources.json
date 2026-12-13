@@ -140,7 +140,7 @@
       "sources": [
         {
           "title": "NHKエンタメ",
-          "url": "https://news.web.nhk/n-data/conf/na/rss/cat2.xml"
+          "url": "https://news.web.nhk.or.jp/n-data/conf/na/rss/cat2.xml"
         },
         {
           "title": "映画・音楽",
@@ -157,11 +157,11 @@
       "sources": [
         {
           "title": "NHK政治",
-          "url": "https://news.web.nhk/n-data/conf/na/rss/cat4.xml"
+          "url": "https://news.web.nhk.or.jp/n-data/conf/na/rss/cat4.xml"
         },
         {
           "title": "NHK経済",
-          "url": "https://news.web.nhk/n-data/conf/na/rss/cat5.xml"
+          "url": "https://news.web.nhk.or.jp/n-data/conf/na/rss/cat5.xml"
         },
         {
           "title": "虎ノ門ニュース",
@@ -200,18 +200,6 @@
     {
       "name": "海外の反応",
       "sources": [
-        {
-          "title": "Reuters World",
-          "url": "https://news.google.com/rss/search?q=site:reuters.com&hl=en-US&gl=US&ceid=US:en"
-        },
-        {
-          "title": "BBC Japan",
-          "url": "https://news.google.com/rss/search?q=Japan+site:bbc.com&hl=en-US&gl=US&ceid=US:en"
-        },
-        {
-          "title": "CNBC Asia",
-          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19832390"
-        },
         {
           "title": "【海外の反応】パンドラの憂鬱",
           "url": "http://kaigainohannoublog.blog55.fc2.com/"
@@ -359,6 +347,10 @@
           "url": "https://news.google.com/rss/search?q=stock+market+site:finance.yahoo.com&hl=en-US&gl=US&ceid=US:en"
         },
         {
+          "title": "Investing.com ニュース",
+          "url": "https://jp.investing.com/rss/news_285.rss"
+        },
+        {
           "title": "PAN米国株投資",
           "url": "https://www.youtube.com/@pan-invest"
         },
@@ -381,15 +373,15 @@
       "sources": [
         {
           "title": "Yahoo!ニュース主要",
-          "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml"
+          "url": "https://news.google.com/rss/topics/top-picks.xml"
         },
         {
           "title": "Yahoo!ニュース国内",
-          "url": "https://news.yahoo.co.jp/rss/topics/domestic.xml"
+          "url": "https://news.google.com/rss/topics/domestic.xml"
         },
         {
           "title": "Yahoo!ニュース経済",
-          "url": "https://news.yahoo.co.jp/rss/topics/business.xml"
+          "url": "https://news.google.com/rss/topics/business.xml"
         }
       ]
     }
