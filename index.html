@@ -3,297 +3,345 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Feed</title>
+  <title>個人用モバイルニュースリーダー</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg-dark: #0f172a;
-      --text-main: #f8fafc;
-      --text-sub: #cbd5e1;
-      --theme-color: #38bdf8;
-      --theme-bg: rgba(56, 189, 248, 0.14);
-      --theme-border: rgba(56, 189, 248, 0.55);
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --up: #ef4444;
+      --down: #22c55e;
+      --border: #334155;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-      padding: 16px;
-      line-height: 1.5;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
     }
-
-    .header {
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px 0;
+    }
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
-
-    .header h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .updated-at {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-    }
-
+    h1 { font-size: 16px; margin: 0; }
+    .updated { font-size: 11px; color: var(--muted); }
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
       scrollbar-width: none;
+      padding-bottom: 8px;
     }
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
-      flex: 0 0 auto;
-      padding: 8px 14px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      border: 1.5px solid var(--tab-color, #475569);
-      background: rgba(30, 41, 59, 0.7);
-      color: var(--text-main);
-      font-size: 0.85rem;
-      font-weight: 600;
+      padding: 6px 14px;
+      font-size: 13px;
+      white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
-
     .tab-btn.active {
-      background: var(--tab-color, #38bdf8);
+      background: var(--accent);
       color: #0f172a;
-      box-shadow: 0 0 12px var(--tab-glow, rgba(56, 189, 248, 0.5));
-      transform: translateY(-1px);
-    }
-
-    .board-container {
-      background: var(--theme-bg);
-      border: 2px solid var(--theme-border);
-      border-radius: 16px;
-      padding: 16px;
-      transition: background-color 0.3s ease, border-color 0.3s ease;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    .category-badge {
-      display: inline-block;
-      font-size: 0.8rem;
       font-weight: 700;
-      color: #0f172a;
-      background: var(--theme-color);
-      padding: 3px 10px;
-      border-radius: 6px;
+      border-color: var(--accent);
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 12px; }
+    .market-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
       margin-bottom: 12px;
     }
-
-    .card-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 12px;
-      animation: slideIn 0.25s ease-out;
+    .index-card {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
     }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateX(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    .article-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--theme-border);
-      border-left: 4px solid var(--theme-color);
-      border-radius: 12px;
-      padding: 14px;
-      text-decoration: none;
-      color: var(--text-main);
-      transition: transform 0.15s ease, background-color 0.15s ease;
-    }
-
-    .article-card:hover {
-      transform: translateY(-2px);
-      background: rgba(30, 41, 59, 0.85);
-    }
-
-    .article-title {
-      font-size: 0.95rem;
+    .index-label { font-size: 11px; color: var(--muted); }
+    .index-price { font-size: 16px; font-weight: 700; margin: 2px 0; }
+    .index-diff { font-size: 12px; font-weight: 600; }
+    .plus { color: var(--up); }
+    .minus { color: var(--down); }
+    .section-title {
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 10px;
-      color: #ffffff;
+      color: var(--accent);
+      margin: 10px 0 6px;
     }
-
-    .article-meta {
+    .heatmap-box {
+      width: 100%;
+      height: 360px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+      margin-bottom: 10px;
+    }
+    .fg-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-sub);
+      align-items: baseline;
+      margin-bottom: 6px;
     }
-
-    .article-source {
-      color: var(--theme-color);
+    .fg-score { font-size: 20px; font-weight: 800; color: #facc15; }
+    .news-list { display: flex; flex-direction: column; gap: 10px; }
+    .news-card {
+      display: flex;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .news-card img {
+      width: 110px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .news-title {
+      font-size: 14px;
+      line-height: 1.45;
       font-weight: 600;
-      max-width: 72%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      margin-bottom: 6px;
     }
-
-    .empty-msg {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--text-sub);
-      font-size: 0.95rem;
+    .news-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h1>My Feed</h1>
-    <div class="updated-at" id="updatedAt">更新: --/-- --:--</div>
-  </div>
+  <header>
+    <div class="header-top">
+      <h1>📰 モバイルニュースリーダー</h1>
+      <span class="updated" id="updatedAt">読込中...</span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+  </header>
 
-  <div class="tabs" id="tabBar"></div>
-
-  <div class="board-container" id="boardContainer">
-    <div class="category-badge" id="categoryBadge">読み込み中...</div>
-    <div id="contentArea"></div>
-  </div>
+  <main>
+    <div id="marketContainer"></div>
+    <div class="news-list" id="newsList"></div>
+  </main>
 
   <script>
-    const RAINBOW_THEMES = [
-      { color: "#38bdf8", bg: "rgba(56, 189, 248, 0.15)", border: "rgba(56, 189, 248, 0.6)" },
-      { color: "#f43f5e", bg: "rgba(244, 63, 94, 0.16)", border: "rgba(244, 63, 94, 0.6)" },
-      { color: "#22c55e", bg: "rgba(34, 197, 94, 0.15)", border: "rgba(34, 197, 94, 0.6)" },
-      { color: "#a855f7", bg: "rgba(168, 85, 247, 0.16)", border: "rgba(168, 85, 247, 0.6)" },
-      { color: "#06b6d4", bg: "rgba(6, 182, 212, 0.15)", border: "rgba(6, 182, 212, 0.6)" },
-      { color: "#fb7185", bg: "rgba(251, 113, 133, 0.18)", border: "rgba(251, 113, 133, 0.65)" },
-      { color: "#facc15", bg: "rgba(250, 204, 21, 0.15)", border: "rgba(250, 204, 21, 0.6)" },
-      { color: "#fb923c", bg: "rgba(251, 146, 60, 0.15)", border: "rgba(251, 146, 60, 0.6)" },
-      { color: "#60a5fa", bg: "rgba(96, 165, 250, 0.15)", border: "rgba(96, 165, 250, 0.6)" }
-    ];
+    let newsData = null;
+    let activeTabId = null;
+    let fgChart = null;
 
-    let feedData = [];
-    let currentIndex = 0;
+    async function init() {
+      const res = await fetch(`news.json?t=${Date.now()}`);
+      newsData = await res.json();
+      document.getElementById("updatedAt").textContent = `更新: ${newsData.updated_at}`;
 
-    async function loadFeed() {
-      try {
-        const res = await fetch(`./news.json?t=${Date.now()}`);
-        const data = await res.json();
-        document.getElementById("updatedAt").textContent = `更新: ${data.updated_at || "--"}`;
-        feedData = (data.categories || []).map(cat => {
-          const sortedArticles = [...(cat.articles || [])].sort(
-            (a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0)
-          );
-          return { ...cat, articles: sortedArticles };
-        });
-        renderTabs();
-        selectCategory(0);
-      } catch (e) {
-        document.getElementById("contentArea").innerHTML =
-          `<div class="empty-msg">データの読み込みに失敗しました</div>`;
+      const tabsEl = document.getElementById("tabs");
+      newsData.categories.forEach((cat, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+        btn.textContent = `${cat.name} (${cat.items.length})`;
+        btn.onclick = () => selectTab(cat.id);
+        btn.dataset.id = cat.id;
+        tabsEl.appendChild(btn);
+      });
+
+      if (newsData.categories.length > 0) {
+        selectTab(newsData.categories[0].id);
       }
     }
 
-    function renderTabs() {
-      const tabBar = document.getElementById("tabBar");
-      tabBar.innerHTML = "";
-      feedData.forEach((cat, idx) => {
-        const theme = RAINBOW_THEMES[idx % RAINBOW_THEMES.length];
-        const btn = document.createElement("button");
-        btn.className = "tab-btn";
-        btn.textContent = `${cat.name} (${cat.articles ? cat.articles.length : 0})`;
-        btn.style.setProperty("--tab-color", theme.color);
-        btn.style.setProperty("--tab-glow", theme.border);
-        btn.onclick = () => selectCategory(idx);
-        tabBar.appendChild(btn);
-      });
+    function formatIndexCard(idxObj) {
+      if (!idxObj) return "";
+      const isPlus = idxObj.diff >= 0;
+      const sign = isPlus ? "+" : "";
+      const cls = isPlus ? "plus" : "minus";
+      return `
+        <div class="index-card">
+          <div class="index-label">${idxObj.label}</div>
+          <div class="index-price">${Number(idxObj.price).toLocaleString()}</div>
+          <div class="index-diff ${cls}">${sign}${idxObj.diff} (${sign}${idxObj.pct}%)</div>
+        </div>
+      `;
     }
 
-    function selectCategory(idx) {
-      currentIndex = idx;
-      const cat = feedData[idx];
-      if (!cat) return;
+    function renderHeatmapWidget(container, dataSource) {
+      container.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.className = "tradingview-widget-container";
+      wrapper.style.height = "100%";
+      wrapper.style.width = "100%";
 
-      const theme = RAINBOW_THEMES[idx % RAINBOW_THEMES.length];
-      const root = document.documentElement;
-      root.style.setProperty("--theme-color", theme.color);
-      root.style.setProperty("--theme-bg", theme.bg);
-      root.style.setProperty("--theme-border", theme.border);
+      const widgetDiv = document.createElement("div");
+      widgetDiv.className = "tradingview-widget-container__widget";
+      widgetDiv.style.height = "100%";
+      widgetDiv.style.width = "100%";
+      wrapper.appendChild(widgetDiv);
 
-      const buttons = document.querySelectorAll(".tab-btn");
-      buttons.forEach((b, i) => {
-        b.classList.toggle("active", i === idx);
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src = "https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js";
+      script.async = true;
+      script.textContent = JSON.stringify({
+        exchanges: [],
+        dataSource: dataSource,
+        grouping: "sector",
+        blockSize: "market_cap_basic",
+        blockColor: "change",
+        locale: "ja",
+        colorTheme: "dark",
+        hasTopBar: false,
+        isDataSetEnabled: false,
+        isZoomEnabled: true,
+        hasSymbolTooltip: true,
+        width: "100%",
+        height: "100%"
+      });
+      wrapper.appendChild(script);
+      container.appendChild(wrapper);
+    }
+
+    function renderMarketPanel(tabId) {
+      const marketEl = document.getElementById("marketContainer");
+      marketEl.innerHTML = "";
+      if (fgChart) { fgChart.destroy(); fgChart = null; }
+
+      if (tabId === "jp_stock") {
+        const nikkei = newsData.indices?.nikkei;
+        marketEl.innerHTML = `
+          <div class="market-panel">
+            <div class="index-grid">${formatIndexCard(nikkei)}</div>
+            <div class="section-title">📊 日経225 ヒートマップ</div>
+            <div class="heatmap-box" id="jpHeatmap"></div>
+          </div>
+        `;
+        renderHeatmapWidget(document.getElementById("jpHeatmap"), "Nikkei225");
+      } else if (tabId === "us_stock") {
+        const nasdaq = newsData.indices?.nasdaq;
+        const russell = newsData.indices?.russell;
+        const fg = newsData.fear_and_greed || {};
+        marketEl.innerHTML = `
+          <div class="market-panel">
+            <div class="index-grid">
+              ${formatIndexCard(nasdaq)}
+              ${formatIndexCard(russell)}
+            </div>
+            <div class="section-title">📊 S&P 500 ヒートマップ</div>
+            <div class="heatmap-box" id="usHeatmap"></div>
+            <div class="section-title">🧭 CNN Fear & Greed Index</div>
+            <div class="fg-header">
+              <span class="fg-score">${fg.score ?? "-"} <small style="font-size:13px;color:#cbd5e1;">(${fg.rating ?? ""})</small></span>
+              <span style="font-size:12px;color:#94a3b8;">前日終値: ${fg.previous_close ?? "-"}</span>
+            </div>
+            <div style="height:160px;">
+              <canvas id="fgCanvas"></canvas>
+            </div>
+          </div>
+        `;
+        renderHeatmapWidget(document.getElementById("usHeatmap"), "SPX500");
+
+        if (fg.history && fg.history.length > 0) {
+          const ctx = document.getElementById("fgCanvas").getContext("2d");
+          fgChart = new Chart(ctx, {
+            type: "line",
+            data: {
+              labels: fg.history.map(p => p.date),
+              datasets: [{
+                label: "Fear & Greed",
+                data: fg.history.map(p => p.score),
+                borderColor: "#facc15",
+                backgroundColor: "rgba(250, 204, 21, 0.15)",
+                fill: true,
+                tension: 0.3,
+                pointRadius: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                y: { min: 0, max: 100, grid: { color: "#334155" }, ticks: { color: "#94a3b8" } },
+                x: { grid: { display: false }, ticks: { color: "#94a3b8", maxTicksLimit: 6 } }
+              }
+            }
+          });
+        }
+      }
+    }
+
+    function selectTab(tabId) {
+      activeTabId = tabId;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.id === tabId);
       });
 
-      document.getElementById("categoryBadge").textContent = `${cat.name}（${cat.articles.length}件）`;
+      renderMarketPanel(tabId);
 
-      const contentArea = document.getElementById("contentArea");
-      if (!cat.articles || cat.articles.length === 0) {
-        contentArea.innerHTML = `<div class="empty-msg">記事がありません</div>`;
+      const cat = newsData.categories.find(c => c.id === tabId);
+      const listEl = document.getElementById("newsList");
+      listEl.innerHTML = "";
+
+      if (!cat || cat.items.length === 0) {
+        listEl.innerHTML = `<p style="color:#94a3b8;text-align:center;padding:20px;">本日の新着記事・動画はまだありません。</p>`;
         return;
       }
 
-      const listHtml = cat.articles.map(art => `
-        <a class="article-card" href="${art.url}" target="_blank" rel="noopener noreferrer">
-          <div class="article-title">${escapeHtml(art.title)}</div>
-          <div class="article-meta">
-            <span class="article-source">${escapeHtml(art.source)}</span>
-            <span>${escapeHtml(art.date)}</span>
+      cat.items.forEach(item => {
+        const a = document.createElement("a");
+        a.className = "news-card";
+        a.href = item.link;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        const thumbHtml = item.thumbnail ? `<img src="${item.thumbnail}" alt="" loading="lazy">` : "";
+        a.innerHTML = `
+          ${thumbHtml}
+          <div>
+            <div class="news-title">${item.title}</div>
+            <div class="news-meta">
+              <span>${item.source}</span>
+              <span>🕒 ${item.published}</span>
+            </div>
           </div>
-        </a>
-      `).join("");
-
-      contentArea.innerHTML = `<div class="card-list">${listHtml}</div>`;
+        `;
+        listEl.appendChild(a);
+      });
     }
 
-    function escapeHtml(str) {
-      if (!str) return "";
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    let touchStartX = 0;
-    document.getElementById("boardContainer").addEventListener("touchstart", e => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    document.getElementById("boardContainer").addEventListener("touchend", e => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 60 && feedData.length > 0) {
-        if (diff < 0 && currentIndex < feedData.length - 1) {
-          selectCategory(currentIndex + 1);
-        } else if (diff > 0 && currentIndex > 0) {
-          selectCategory(currentIndex - 1);
-        }
-      }
-    }, { passive: true });
-
-    loadFeed();
+    init();
   </script>
 </body>
 </html>
