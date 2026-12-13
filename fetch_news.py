@@ -1,156 +1,188 @@
 import json
-import time
-from datetime import datetime, timezone
-from pathlib import Path
-from typing import Any
-import feedparser
-from bs4 import BeautifulSoup
-from deep_translator import GoogleTranslator
+import os
+import re
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone, timedelta
+import email.utils
 
-# 検索ワードの設定
-NO_KEYWORDS = ["エロ", "アダルト", "ゴムテ", "集団ストーカー", "集団いじめ"]
+JST = timezone(timedelta(hours=9))
 
+def fetch_url(url):
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        }
+    )
+    with urllib.request.urlopen(req, timeout=15) as res:
+        return res.read().decode("utf-8", errors="ignore")
 
-def is_ng_content(title: str, summary: str, source_type: str) -> bool:
-    if source_type == "rss":
-        text = f"{title} {summary}"
-    elif source_type == "youtube":
-        text = f"{title} {summary}"
-    else:
-        return False
-
-    for ke in NO_KEYWORDS:
-        if ke in text:
-            return True
-    return False
-
-
-def translate_text(text: str) -> str:
-    if not text:
-        return ""
+def resolve_youtube_rss(url):
+    """YouTubeのURLからRSSフィードURLを特定する"""
+    if "feeds/videos.xml" in url:
+        return url
+    if "channel_id=" in url:
+        cid = url.split("channel_id=")[1].split("&")[0]
+        return f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+    if "/channel/" in url:
+        cid = url.split("/channel/")[1].split("/")[0].split("?")[0]
+        return f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
+    
+    # @ハンドル名などの場合はHTMLからchannelIdを抽出
     try:
-        translated = GoogleTranslator(source='auto', target='ja').translate(text)
-        return translated if translated else text
+        html = fetch_url(url)
+        match = re.search(r'"channelId":"(UC[\w-]+)"', html)
+        if not match:
+            match = re.search(r'itemprop="identifier" content="(UC[\w-]+)"', html)
+        if match:
+            return f"https://www.youtube.com/feeds/videos.xml?channel_id={match.group(1)}"
+    except Exception as e:
+        print(f"YouTubeチャンネルIDの取得に失敗 ({url}): {e}")
+    return url
+
+def parse_date(date_str):
+    if not date_str:
+        return datetime.now(JST)
+    try:
+        # ISO 8601形式 (Atom / YouTube)
+        dt = datetime.fromisoformat(date_str.replace("Z", "+00:00"))
+        return dt.astimezone(JST)
+    except ValueError:
+        pass
+    try:
+        # RFC 2822形式 (RSS 2.0)
+        dt = email.utils.parsedate_to_datetime(date_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(JST)
     except Exception:
-        return text
+        return datetime.now(JST)
 
-
-def parse_rss_feed(source: dict[str, Any], tab: str, source_type: str) -> list[dict[str, Any]]:
+def parse_feed(xml_text, source_name, category):
     items = []
     try:
-        data = feedparser.parse(source['url'])
-    except Exception:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as e:
+        print(f"XMLパースエラー ({source_name}): {e}")
         return items
 
-    for entry in data.entries:
-        title = getattr(entry, 'title', "")
-        summary = getattr(entry, 'description', getattr(entry, 'summary', ""))
-        soup = BeautifulSoup(summary, "html.parser")
-        clean_summary = soup.get_text() if title else summary
-
-        if is_ng_content(title, clean_summary, source_type):
-            continue
-
-        link = getattr(entry, 'link', "")
-        video_id = getattr(entry, 'yt_videoid', "")
-
-        if not video_id:
-            try:
-                import urllib.request
-                req = urllib.request.Request(
-                    link, 
-                    headers={'User-Agent': 'Mozilla/5.0'}
-                )
-                html = urllib.request.urlopen(req).read()
-                soup_link = BeautifulSoup(html, "html.parser")
-                video_id_meta = soup_link.find("meta", itemprop="videoId")
-                if video_id_meta:
-                    video_id = video_id_meta.get("content")
-            except Exception:
-                pass
-
-        if not video_id:
-            continue
-
-        tab_id = source.get('tab_id', tab)
-        title = title.strip()
-        clean_summary = clean_summary.strip()
-
-        original_title = title
-        if is_translated := source.get('is_translated', False):
-            title = translate_text(title)
-            clean_summary = translate_text(clean_summary)
-
-        author = getattr(entry, 'author', source.get('source_title', 'YouTube'))
-
-        try:
-            published_dt = datetime.fromisoformat(entry.published)
-        except Exception:
-            published_dt = datetime.now(timezone.utc)
-
+    # RSS 2.0 (<item>)
+    for item in root.findall(".//item"):
+        title = item.findtext("title") or "無題"
+        link = item.findtext("link") or ""
+        pub_date = item.findtext("pubDate") or item.findtext("{http://purl.org/dc/elements/1.1/}date")
+        dt = parse_date(pub_date)
         items.append({
-            "id": f"yt_{video_id}",
-            "tab": tab_id,
-            "kind": "youtube",
-            "original_title": original_title,
-            "title": title,
-            "summary": clean_summary,
-            "url": link,
-            "source": author,
-            "published_at": published_dt.strftime("%Y-%m-%dT%H:%M:%S%z"),
-            "thumbnail": f"https://img.youtube.com/vi/{video_id}/hqdefault.jpg",
-            "is_translated": is_translated
+            "title": title.strip(),
+            "link": link.strip(),
+            "source": source_name,
+            "category": category,
+            "published": dt.strftime("%Y-%m-%d %H:%M"),
+            "timestamp": int(dt.timestamp())
         })
+
+    # Atom / YouTube (<entry>)
+    ns = {"atom": "http://www.w3.org/2005/Atom"}
+    for entry in root.findall(".//atom:entry", ns) or root.findall(".//entry"):
+        title_el = entry.find("atom:title", ns) if entry.find("atom:title", ns) is not None else entry.find("title")
+        title = title_el.text if title_el is not None and title_el.text else "無題"
+        
+        link = ""
+        for link_el in entry.findall("atom:link", ns) or entry.findall("link"):
+            if link_el.attrib.get("rel") in (None, "alternate"):
+                link = link_el.attrib.get("href", "")
+                break
+                
+        pub_el = entry.find("atom:published", ns) or entry.find("published") or entry.find("atom:updated", ns) or entry.find("updated")
+        pub_date = pub_el.text if pub_el is not None else ""
+        dt = parse_date(pub_date)
+        
+        items.append({
+            "title": title.strip(),
+            "link": link.strip(),
+            "source": source_name,
+            "category": category,
+            "published": dt.strftime("%Y-%m-%d %H:%M"),
+            "timestamp": int(dt.timestamp())
+        })
+
     return items
 
-
-def parse_youtube_feed(source: dict[str, Any], tab: str, source_type: str) -> list[dict[str, Any]]:
-    return parse_rss_feed(source, tab, source_type)
-
+def extract_sources(data):
+    """どんな形式のsources.jsonでも柔軟にURLと名前を抜き出す"""
+    sources = []
+    if isinstance(data, list):
+        for entry in data:
+            if isinstance(entry, str):
+                sources.append({"name": entry, "url": entry, "category": "一般"})
+            elif isinstance(entry, dict):
+                url = entry.get("url") or entry.get("rss") or entry.get("feed") or entry.get("link")
+                name = entry.get("name") or entry.get("title") or url
+                cat = entry.get("category") or entry.get("type") or "一般"
+                if url:
+                    sources.append({"name": name, "url": url, "category": cat})
+    elif isinstance(data, dict):
+        for key, val in data.items():
+            if isinstance(val, list):
+                for entry in val:
+                    if isinstance(entry, str):
+                        sources.append({"name": entry, "url": entry, "category": key})
+                    elif isinstance(entry, dict):
+                        url = entry.get("url") or entry.get("rss") or entry.get("feed") or entry.get("link")
+                        name = entry.get("name") or entry.get("title") or url
+                        if url:
+                            sources.append({"name": name, "url": url, "category": key})
+    return sources
 
 def main():
-    root_dir = Path(__file__).resolve().parent
-    sources_path = root_dir / "sources.json"
-    news_json_path = root_dir / "news.json"
-    index_html_path = root_dir / "index.html"
-    index_tpl_path = root_dir / "template.html"
+    if not os.path.exists("sources.json"):
+        print("sources.json が見つかりません")
+        return
 
-    with open(sources_path, 'r', encoding='utf-8') as f:
-        sources = json.load(f)
+    with open("sources.json", "r", encoding="utf-8") as f:
+        raw_sources = json.load(f)
 
+    sources = extract_sources(raw_sources)
     all_items = []
-    for source in sources:
-        if source.get('type') == 'rss':
-            feed_data = parse_rss_feed(source, tab=source.get('tab', 'RSS'), source_type='rss')
-            if feed_data:
-                all_items.extend(feed_data)
-        elif source.get('type') == 'youtube':
-            video_data = parse_youtube_feed(source, tab=source.get('tab', 'YouTube'), source_type='youtube')
-            if video_data:
-                all_items.extend(video_data)
 
-    all_items = sorted(all_items, key=lambda x: x["published_at"], reverse=True)
+    for src in sources:
+        url = src["url"]
+        name = src["name"]
+        cat = src["category"]
 
-    seen_ids = set()
+        if "youtube.com" in url or "youtu.be" in url:
+            url = resolve_youtube_rss(url)
+            if cat == "一般":
+                cat = "YouTube"
+
+        print(f"取得中: {name} -> {url}")
+        try:
+            xml_text = fetch_url(url)
+            items = parse_feed(xml_text, name, cat)
+            print(f"  -> {len(items)} 件取得")
+            all_items.extend(items[:10])  # 各ソース最新10件まで
+        except Exception as e:
+            print(f"  -> 取得エラー ({name}): {e}")
+
+    # 新しい順に並び替え（重複URLは除外）
+    all_items.sort(key=lambda x: x["timestamp"], reverse=True)
+    seen_links = set()
     unique_items = []
     for item in all_items:
-        if item["id"] not in seen_ids:
-            seen_ids.add(item["id"])
+        if item["link"] and item["link"] not in seen_links:
+            seen_links.add(item["link"])
             unique_items.append(item)
 
-    news_json_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(news_json_path, 'w', encoding='utf-8') as f:
-        json.dump(unique_items, f, ensure_ascii=False, indent=2)
+    os.makedirs("data", exist_ok=True)
+    output = {
+        "updated_at": datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S JST"),
+        "items": unique_items[:150]
+    }
 
-    if index_tpl_path.exists():
-        with open(index_tpl_path, 'r', encoding='utf-8') as f:
-            html_tpl = f.read()
-        html_content = html_tpl.replace("{{NEWS_DATA}}", json.dumps(unique_items, ensure_ascii=False))
-
-        index_html_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(index_html_path, 'w', encoding='utf-8') as f:
-            f.write(html_content)
-
+    with open("data/news.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"完了: 合計 {len(unique_items[:150])} 件を data/news.json に保存しました。")
 
 if __name__ == "__main__":
     main()
