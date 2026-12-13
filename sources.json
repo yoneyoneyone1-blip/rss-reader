@@ -24,6 +24,21 @@
           "name": "YouTube検索: 広島カープ",
           "query": "広島カープ",
           "type": "youtube_search"
+        },
+        {
+          "name": "広島東洋カープ公式",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4327_S89aI3C69e7K0N1lQ",
+          "type": "youtube_rss"
+        },
+        {
+          "name": "RCCカープチャンネル",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCExh7v6vtSN3h5lbf99Q4-g",
+          "type": "youtube_rss"
+        },
+        {
+          "name": "勝ちグセ。Carpチャンネル",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC41c53J_kWKpRvCDa4-e3bA",
+          "type": "youtube_rss"
         }
       ]
     },
@@ -35,6 +50,16 @@
           "name": "YouTube検索: サンフレッチェ広島",
           "query": "サンフレッチェ広島",
           "type": "youtube_search"
+        },
+        {
+          "name": "サンフレッチェ広島公式",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7J82h_R_n8F7S1Q9z-vQ5w",
+          "type": "youtube_rss"
+        },
+        {
+          "name": "Jリーグ公式チャンネル",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWc-rilgB-2cyHgxU2x_00g",
+          "type": "youtube_rss"
         }
       ]
     },
@@ -46,6 +71,16 @@
           "name": "YouTube検索: 日向坂46",
           "query": "日向坂46",
           "type": "youtube_search"
+        },
+        {
+          "name": "日向坂46 OFFICIAL YouTube CHANNEL",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCR0V48DJyWbwEAdxLL5FjxA",
+          "type": "youtube_rss"
+        },
+        {
+          "name": "日向坂ちゃんねる",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOB2LRWkV24Z0_5gT7h7Q4g",
+          "type": "youtube_rss"
         }
       ]
     },
@@ -57,6 +92,21 @@
           "name": "Yahoo!ファイナンス（日本版）",
           "url": "https://news.yahoo.co.jp/rss/categories/business.xml",
           "type": "rss"
+        },
+        {
+          "name": "株探（Kabutan）ニュース",
+          "url": "https://kabutan.jp/rss/news.rdf",
+          "type": "rss"
+        },
+        {
+          "name": "PIVOT 公式チャンネル",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8yHePe_RgUBE-waRWy6olw",
+          "type": "youtube_rss"
+        },
+        {
+          "name": "テレ東BIZ",
+          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkKVQ_GNjd8FbAuT6xDcWgg",
+          "type": "youtube_rss"
         }
       ]
     },
@@ -68,6 +118,16 @@
         {
           "name": "Yahoo Finance (US)",
           "url": "https://finance.yahoo.com/news/rssindex",
+          "type": "rss"
+        },
+        {
+          "name": "CNBC Top News",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+          "type": "rss"
+        },
+        {
+          "name": "CNBC Investing",
+          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069",
           "type": "rss"
         }
       ]
