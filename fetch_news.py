@@ -1,8 +1,6 @@
 import json
-import re
 import time
 import urllib.request
-import urllib.error
 from email.utils import parsedate_to_datetime
 from datetime import datetime, timezone, timedelta
 import feedparser
@@ -25,6 +23,18 @@ YAHOO_DEFAULT_FEEDS = [
     ("Yahoo!ニュース・スポーツ", "https://news.yahoo.co.jp/rss/topics/sports.xml"),
     ("Yahoo!ニュース・IT", "https://news.yahoo.co.jp/rss/topics/it.xml"),
     ("Yahoo!ニュース・科学", "https://news.yahoo.co.jp/rss/topics/science.xml"),
+]
+
+CATEGORY_ORDER = [
+    "日向坂46",
+    "カープ・野球",
+    "サッカー",
+    "エンタメ",
+    "政治・経済",
+    "海外の反応",
+    "日本株",
+    "米国株",
+    "Yahoo!ニュース"
 ]
 
 def classify_category(title: str, source_name: str, default_category: str) -> str:
@@ -138,7 +148,6 @@ def fetch_feed_articles(src_url: str, src_name: str, is_yahoo: bool = False) -> 
 
 def extract_sources(raw_data) -> list:
     extracted = []
-
     if isinstance(raw_data, dict):
         if "categories" in raw_data and isinstance(raw_data["categories"], list):
             for cat_obj in raw_data["categories"]:
@@ -176,7 +185,6 @@ def extract_sources(raw_data) -> list:
                             "url": item,
                             "category": cat_name
                         })
-
     elif isinstance(raw_data, list):
         for item in raw_data:
             if isinstance(item, dict):
@@ -191,7 +199,6 @@ def extract_sources(raw_data) -> list:
                     "url": item,
                     "category": "政治・経済"
                 })
-
     return extracted
 
 def main():
@@ -199,19 +206,7 @@ def main():
         raw_sources = json.load(f)
 
     normalized_sources = extract_sources(raw_sources)
-
-    categorized = {
-        "日向坂46": [],
-        "カープ・野球": [],
-        "サッカー": [],
-        "エンタメ": [],
-        "政治・経済": [],
-        "海外の反応": [],
-        "日本株": [],
-        "米国株": [],
-        "Yahoo!ニュース": []
-    }
-
+    categorized = {cat: [] for cat in CATEGORY_ORDER}
     seen_urls = set()
 
     for src in normalized_sources:
@@ -238,13 +233,18 @@ def main():
             seen_urls.add(art["url"])
             categorized["Yahoo!ニュース"].append(art)
 
-    for cat in categorized:
-        categorized[cat].sort(key=lambda x: x.get("timestamp", 0), reverse=True)
-        categorized[cat] = categorized[cat][:60]
+    categories_list = []
+    for cat in CATEGORY_ORDER:
+        items = categorized.get(cat, [])
+        items.sort(key=lambda x: x.get("timestamp", 0), reverse=True)
+        categories_list.append({
+            "name": cat,
+            "articles": items[:60]
+        })
 
     output = {
         "updated_at": datetime.now(JST).strftime("%Y/%m/%d %H:%M"),
-        "categories": categorized
+        "categories": categories_list
     }
 
     with open("news.json", "w", encoding="utf-8") as f:
