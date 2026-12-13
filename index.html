@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>マイニュース＆YouTubeダッシュボード</title>
+  <title>個人用モバイルニュース＆YouTubeダッシュボード</title>
   <style>
     :root {
       --bg-color: #121212;
@@ -12,6 +12,7 @@
       --card-hover: #282828;
       --text-main: #f3f4f6;
       --text-sub: #9ca3af;
+      --accent: #3b82f6;
       --border-color: #333;
     }
     body {
@@ -26,7 +27,7 @@
     #pull-indicator {
       text-align: center;
       color: #60a5fa;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       font-weight: bold;
       height: 0;
       overflow: hidden;
@@ -41,7 +42,7 @@
       align-items: flex-end;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -50,8 +51,8 @@
       margin: 0 0 4px 0;
     }
     .app-desc {
-      font-size: 0.8rem;
-      color: #60a5fa;
+      font-size: 0.78rem;
+      color: #9ca3af;
       margin: 0;
     }
     #updated-at {
@@ -65,137 +66,134 @@
       font-size: 0.75rem;
       color: var(--text-sub);
       margin-bottom: 6px;
-      display: block;
     }
     .tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-    .tab {
-      background: #222;
-      color: #ccc;
-      border: 1px solid #444;
+    .tab-btn {
+      background: var(--card-bg);
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
       padding: 6px 12px;
-      border-radius: 18px;
+      border-radius: 16px;
+      font-size: 0.8rem;
       cursor: pointer;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.15s;
+      transition: all 0.2s;
     }
-    .tab .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .tab.active {
-      background: #2563eb;
+    .tab-btn.active {
+      background: var(--accent);
       color: #fff;
-      border-color: #2563eb;
+      border-color: var(--accent);
       font-weight: bold;
     }
     .news-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
     .news-item {
       background: var(--card-bg);
-      padding: 12px 16px;
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      border-left: 5px solid #2563eb;
-      transition: background 0.2s;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: background 0.15s;
     }
     .news-item:hover {
       background: var(--card-hover);
     }
-    .news-item a {
-      color: var(--text-main);
-      text-decoration: none;
+    .news-item:visited .news-title {
+      color: #9ca3af;
+    }
+    .news-title {
+      font-size: 0.95rem;
       font-weight: 600;
-      font-size: 0.98rem;
       line-height: 1.4;
-      display: block;
       margin-bottom: 8px;
     }
-    .news-item a:visited {
-      color: #888;
-    }
     .meta {
-      font-size: 0.78rem;
-      color: var(--text-sub);
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      flex-wrap: wrap;
     }
     .badge {
       padding: 2px 8px;
       border-radius: 4px;
-      color: #fff;
       font-weight: 600;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
     }
     .type-badge {
-      background: #333;
-      color: #ddd;
+      background: #2b2b2b;
+      color: #d1d5db;
       padding: 2px 6px;
       border-radius: 4px;
+      font-size: 0.7rem;
+      border: 1px solid #444;
     }
   </style>
 </head>
 <body>
-  <div id="pull-indicator">↓ 引っ張って最新情報に更新</div>
+
+  <div id="pull-indicator">↓ 引っ張って離すと最新情報に更新</div>
 
   <header>
     <div class="title-area">
       <h1>最新フィード一覧</h1>
-      <p class="app-desc">※ 画面を下に引っ張ってプルダウンすると最新の情報に更新します</p>
+      <p class="app-desc">・画面を下に引っ張ってブルダウンすると最新の情報に更新します</p>
     </div>
     <div id="updated-at">読み込み中...</div>
   </header>
 
   <div class="filter-section">
-    <span class="filter-label">種別フィルター</span>
-    <div class="tabs" id="type-tabs"></div>
+    <div class="filter-label">種別フィルター（カテゴリ）</div>
+    <div class="tabs" id="category-tabs"></div>
   </div>
 
   <div class="filter-section">
-    <span class="filter-label">ソース別タブ（色分け表示）</span>
+    <div class="filter-label">ソース別（選択中のカテゴリ内）</div>
     <div class="tabs" id="source-tabs"></div>
   </div>
 
   <div class="news-list" id="news-list"></div>
 
   <script>
-    let allItems = [];
-    let currentType = "すべて";
+    let allNews = [];
+    let currentCategory = "すべて";
     let currentSource = "すべて";
-    let sourceColorMap = {};
 
-    // ソースごとの見やすいカラーパレット
+    // カテゴリ・ソースごとのバッジ色生成用パレット
     const PALETTE = [
-      "#3b82f6", // ブルー
-      "#ef4444", // レッド
-      "#10b981", // エメラルド
-      "#f59e0b", // アンバー
-      "#8b5cf6", // パープル
-      "#ec4899", // ピンク
-      "#06b6d4", // シアン
-      "#f97316", // オレンジ
-      "#84cc16", // ライム
-      "#6366f1"  // インディゴ
+      { bg: "rgba(59, 130, 246, 0.2)", text: "#60a5fa", border: "#3b82f6" },
+      { bg: "rgba(16, 185, 129, 0.2)", text: "#34d399", border: "#10b981" },
+      { bg: "rgba(245, 158, 11, 0.2)", text: "#fbbf24", border: "#f59e0b" },
+      { bg: "rgba(239, 68, 68, 0.2)",  text: "#f87171", border: "#ef4444" },
+      { bg: "rgba(168, 85, 247, 0.2)", text: "#c084fc", border: "#a855f7" },
+      { bg: "rgba(236, 72, 153, 0.2)", text: "#f472b6", border: "#ec4899" },
+      { bg: "rgba(20, 184, 166, 0.2)", text: "#2dd4bf", border: "#14b8a6" }
     ];
+    const colorMap = {};
+    let colorIdx = 0;
 
-    function assignColors(items) {
-      const uniqueSources = [...new Set(items.map(i => i.source))];
-      uniqueSources.forEach((src, idx) => {
-        sourceColorMap[src] = PALETTE[idx % PALETTE.length];
-      });
+    function getBadgeColor(key) {
+      if (!key) return PALETTE[0];
+      if (!colorMap[key]) {
+        colorMap[key] = PALETTE[colorIdx % PALETTE.length];
+        colorIdx++;
+      }
+      return colorMap[key];
+    }
+
+    // データ項目からカテゴリ名を安全に取得するヘルパー
+    function getItemCategory(item) {
+      return item.category || item.genre || item.tag || "未分類";
     }
 
     async function loadNews(isManualRefresh = false) {
@@ -206,149 +204,161 @@
       }
 
       try {
-        const res = await fetch(`data/news.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch("data/news.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("データの読み込みに失敗しました");
         const data = await res.json();
 
-        document.getElementById("updated-at").textContent = `データ取得時刻: ${data.updated_at || "不明"}`;
-        allItems = data.items || [];
-        assignColors(allItems);
+        document.getElementById("updated-at").textContent = "データ取得日時: " + (data.updated_at || "不明");
+        allNews = data.items || data.articles || [];
+
         renderTabs();
-        renderList();
+        renderNews();
+
+        if (isManualRefresh) {
+          indicator.textContent = "更新完了！";
+          setTimeout(() => {
+            indicator.style.height = "0";
+          }, 800);
+        }
       } catch (err) {
         document.getElementById("updated-at").textContent = "エラー: " + err.message;
-      } finally {
         if (isManualRefresh) {
-          setTimeout(() => {
-            indicator.textContent = "更新完了！";
-            setTimeout(() => {
-              indicator.style.height = "0";
-            }, 600);
-          }, 300);
+          indicator.style.height = "0";
         }
       }
     }
 
     function renderTabs() {
-      // 1. 種別タブ（すべて / ブログ・記事 / YouTube）
-      const types = ["すべて", ...new Set(allItems.map(i => i.type))];
-      const typeTabsEl = document.getElementById("type-tabs");
-      typeTabsEl.innerHTML = "";
+      // 1. カテゴリタブの生成（すべて + データ内のユニークなカテゴリ）
+      const categories = ["すべて", ...new Set(allNews.map(item => getItemCategory(item)))];
+      const catContainer = document.getElementById("category-tabs");
+      catContainer.innerHTML = "";
 
-      types.forEach(t => {
+      if (!categories.includes(currentCategory)) {
+        currentCategory = "すべて";
+      }
+
+      categories.forEach(cat => {
         const btn = document.createElement("button");
-        btn.className = "tab" + (t === currentType ? " active" : "");
-        btn.textContent = t;
+        btn.className = "tab-btn" + (cat === currentCategory ? " active" : "");
+        btn.textContent = cat;
         btn.onclick = () => {
-          currentType = t;
-          currentSource = "すべて";
+          currentCategory = cat;
+          currentSource = "すべて"; // カテゴリを変えたらソース絞り込みはリセット
           renderTabs();
-          renderList();
+          renderNews();
         };
-        typeTabsEl.appendChild(btn);
+        catContainer.appendChild(btn);
       });
 
-      // 2. ソース別タブ
-      const baseItems = currentType === "すべて"
-        ? allItems
-        : allItems.filter(i => i.type === currentType);
-      const sources = ["すべて", ...new Set(baseItems.map(i => i.source))];
-      const sourceTabsEl = document.getElementById("source-tabs");
-      sourceTabsEl.innerHTML = "";
+      // 2. 選択中のカテゴリに含まれるソースタブの生成
+      const filteredByCat = currentCategory === "すべて"
+        ? allNews
+        : allNews.filter(item => getItemCategory(item) === currentCategory);
+
+      const sources = ["すべて", ...new Set(filteredByCat.map(item => item.source).filter(Boolean))];
+      const srcContainer = document.getElementById("source-tabs");
+      srcContainer.innerHTML = "";
+
+      if (!sources.includes(currentSource)) {
+        currentSource = "すべて";
+      }
 
       sources.forEach(src => {
         const btn = document.createElement("button");
-        btn.className = "tab" + (src === currentSource ? " active" : "");
-        if (src !== "すべて") {
-          const color = sourceColorMap[src] || "#3b82f6";
-          btn.innerHTML = `<span class="dot" style="background:${color}"></span>${escapeHtml(src)}`;
-          if (src === currentSource) {
-            btn.style.backgroundColor = color;
-            btn.style.borderColor = color;
-          }
-        } else {
-          btn.textContent = "すべて";
-        }
+        btn.className = "tab-btn" + (src === currentSource ? " active" : "");
+        btn.textContent = src;
         btn.onclick = () => {
           currentSource = src;
           renderTabs();
-          renderList();
+          renderNews();
         };
-        sourceTabsEl.appendChild(btn);
+        srcContainer.appendChild(btn);
       });
     }
 
-    function renderList() {
-      const listEl = document.getElementById("news-list");
-      listEl.innerHTML = "";
+    function renderNews() {
+      const listContainer = document.getElementById("news-list");
+      listContainer.innerHTML = "";
 
-      const filtered = allItems.filter(i => {
-        const matchType = (currentType === "すべて" || i.type === currentType);
-        const matchSource = (currentSource === "すべて" || i.source === currentSource);
-        return matchType && matchSource;
+      const filtered = allNews.filter(item => {
+        const matchCat = currentCategory === "すべて" || getItemCategory(item) === currentCategory;
+        const matchSrc = currentSource === "すべて" || item.source === currentSource;
+        return matchCat && matchSrc;
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = "<p style='color:#9ca3af;'>該当する記事がありません。</p>";
+        listContainer.innerHTML = '<div style="color: var(--text-sub); font-size: 0.9rem; padding: 12px 0;">該当する記事がありません</div>';
         return;
       }
 
       filtered.forEach(item => {
-        const color = sourceColorMap[item.source] || "#3b82f6";
-        const div = document.createElement("div");
-        div.className = "news-item";
-        div.style.borderLeftColor = color;
-        div.innerHTML = `
-          <a href="${item.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+        const a = document.createElement("a");
+        a.className = "news-item";
+        a.href = item.url || item.link || "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+
+        const cat = getItemCategory(item);
+        const catColor = getBadgeColor(cat);
+        const srcColor = getBadgeColor(item.source);
+
+        a.innerHTML = `
+          <div class="news-title">${escapeHtml(item.title || "タイトルなし")}</div>
           <div class="meta">
-            <span class="badge" style="background:${color}">${escapeHtml(item.source)}</span>
-            <span class="type-badge">${escapeHtml(item.type)}</span>
-            <span>${escapeHtml(item.published)}</span>
+            <span class="badge" style="background:${catColor.bg}; color:${catColor.text}; border:1px solid ${catColor.border};">${escapeHtml(cat)}</span>
+            ${item.source ? `<span class="badge" style="background:${srcColor.bg}; color:${srcColor.text};">${escapeHtml(item.source)}</span>` : ""}
+            ${item.type ? `<span class="type-badge">${escapeHtml(item.type)}</span>` : ""}
+            <span>${escapeHtml(item.published || item.date || "")}</span>
           </div>
         `;
-        listEl.appendChild(div);
+        listContainer.appendChild(a);
       });
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    // タッチ操作によるプルダウン（下に引っ張って更新）の実装
+    // 引っ張って更新（プル・トゥ・リフレッシュ）の処理
     let touchStartY = 0;
     let isPulling = false;
     const indicator = document.getElementById("pull-indicator");
 
-    window.addEventListener("touchstart", e => {
-      if (window.scrollY <= 0) {
+    window.addEventListener("touchstart", (e) => {
+      if (window.scrollY === 0) {
         touchStartY = e.touches[0].clientY;
         isPulling = true;
       }
     }, { passive: true });
 
-    window.addEventListener("touchmove", e => {
+    window.addEventListener("touchmove", (e) => {
       if (!isPulling) return;
-      const pullDistance = e.touches[0].clientY - touchStartY;
-      if (pullDistance > 10 && window.scrollY <= 0) {
-        const height = Math.min(pullDistance * 0.5, 50);
+      const diff = e.touches[0].clientY - touchStartY;
+      if (diff > 0 && window.scrollY === 0) {
+        const height = Math.min(diff * 0.4, 48);
         indicator.style.height = height + "px";
-        indicator.textContent = pullDistance > 80 ? "↑ 指を離して更新" : "↓ 引っ張って最新情報に更新";
+        indicator.textContent = height >= 36 ? "↑ 離すと更新します" : "↓ 引っ張って最新情報に更新";
       }
     }, { passive: true });
 
-    window.addEventListener("touchend", e => {
+    window.addEventListener("touchend", () => {
       if (!isPulling) return;
-      const pullDistance = e.changedTouches[0].clientY - touchStartY;
       isPulling = false;
-      if (pullDistance > 80 && window.scrollY <= 0) {
+      const currentHeight = parseInt(indicator.style.height || "0", 10);
+      if (currentHeight >= 36) {
         loadNews(true);
       } else {
         indicator.style.height = "0";
       }
     });
 
+    // 初回読み込み
     loadNews(false);
   </script>
 </body>
