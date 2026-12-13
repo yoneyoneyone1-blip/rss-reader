@@ -14,10 +14,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v3
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v4
         with:
           python-version: '3.11'
 
@@ -53,71 +53,77 @@ jobs:
 
               # 1. RSSニュース取得
               for feed_info in cat_data.get("rss", []):
-                  parsed = feedparser.parse(feed_info["url"])
-                  for entry in parsed.entries:
-                      link = entry.get("link", "")
-                      if not link or link in seen_links:
-                          continue
-                      seen_links.add(link)
+                  try:
+                      parsed = feedparser.parse(feed_info["url"])
+                      for entry in parsed.entries:
+                          link = entry.get("link", "")
+                          if not link or link in seen_links:
+                              continue
+                          seen_links.add(link)
 
-                      title = entry.get("title", "").strip()
-                      if not title or "LIMO" in title or "ちびまる子" in title:
-                          continue
+                          title = entry.get("title", "").strip()
+                          if not title or "LIMO" in title or "ちびまる子" in title:
+                              continue
 
-                      if cat_data.get("translate_to_ja"):
+                          if cat_data.get("translate_to_ja"):
+                              try:
+                                  title = translator.translate(title)
+                              except Exception:
+                                  pass
+
+                          pub_str = entry.get("published", entry.get("updated", ""))
                           try:
-                              title = translator.translate(title)
+                              dt = date_parser.parse(pub_str).astimezone(jst)
+                              pub_formatted = dt.strftime("%Y-%m-%d %H:%M")
+                              ts = dt.timestamp()
                           except Exception:
-                              pass
+                              pub_formatted = now.strftime("%Y-%m-%d %H:%M")
+                              ts = now.timestamp()
 
-                      pub_str = entry.get("published", entry.get("updated", ""))
-                      try:
-                          dt = date_parser.parse(pub_str).astimezone(jst)
-                          pub_formatted = dt.strftime("%Y-%m-%d %H:%M")
-                          ts = dt.timestamp()
-                      except Exception:
-                          pub_formatted = now.strftime("%Y-%m-%d %H:%M")
-                          ts = now.timestamp()
-
-                      items.append({
-                          "title": title,
-                          "link": link,
-                          "source": feed_info["name"],
-                          "published": pub_formatted,
-                          "timestamp": ts,
-                          "type": "news"
-                      })
+                          items.append({
+                              "title": title,
+                              "link": link,
+                              "source": feed_info["name"],
+                              "published": pub_formatted,
+                              "timestamp": ts,
+                              "type": "news"
+                          })
+                  except Exception as e:
+                      print(f"RSS error ({feed_info['name']}): {e}")
 
               # 2. YouTube新着動画検索（過去24時間以内）
               for query in cat_data.get("youtube_queries", []):
-                  search_q = urllib.parse.quote(f"site:youtube.com/watch {query} when:1d")
-                  yt_rss_url = f"https://news.google.com/rss/search?q={search_q}&hl=ja&gl=JP&ceid=JP:ja"
-                  parsed_yt = feedparser.parse(yt_rss_url)
-                  for entry in parsed_yt.entries:
-                      link = entry.get("link", "")
-                      if not link or link in seen_links:
-                          continue
-
-                      pub_str = entry.get("published", "")
-                      try:
-                          dt = date_parser.parse(pub_str).astimezone(jst)
-                          if dt < cutoff:
+                  try:
+                      search_q = urllib.parse.quote(f"site:youtube.com/watch {query} when:1d")
+                      yt_rss_url = f"https://news.google.com/rss/search?q={search_q}&hl=ja&gl=JP&ceid=JP:ja"
+                      parsed_yt = feedparser.parse(yt_rss_url)
+                      for entry in parsed_yt.entries:
+                          link = entry.get("link", "")
+                          if not link or link in seen_links:
                               continue
-                          pub_formatted = dt.strftime("%Y-%m-%d %H:%M")
-                          ts = dt.timestamp()
-                      except Exception:
-                          continue
 
-                      seen_links.add(link)
-                      raw_title = entry.get("title", "").replace(" - YouTube", "").strip()
-                      items.append({
-                          "title": f"【YouTube】{raw_title}",
-                          "link": link,
-                          "source": f"YouTube ({query})",
-                          "published": pub_formatted,
-                          "timestamp": ts,
-                          "type": "youtube"
-                      })
+                          pub_str = entry.get("published", "")
+                          try:
+                              dt = date_parser.parse(pub_str).astimezone(jst)
+                              if dt < cutoff:
+                                  continue
+                              pub_formatted = dt.strftime("%Y-%m-%d %H:%M")
+                              ts = dt.timestamp()
+                          except Exception:
+                              continue
+
+                          seen_links.add(link)
+                          raw_title = entry.get("title", "").replace(" - YouTube", "").strip()
+                          items.append({
+                              "title": f"【YouTube】{raw_title}",
+                              "link": link,
+                              "source": f"YouTube ({query})",
+                              "published": pub_formatted,
+                              "timestamp": ts,
+                              "type": "youtube"
+                          })
+                  except Exception as e:
+                      print(f"YouTube error ({query}): {e}")
 
               items.sort(key=lambda x: x["timestamp"], reverse=True)
               limit = cat_data.get("limit", 40)
