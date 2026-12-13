@@ -9,26 +9,26 @@ from deep_translator import GoogleTranslator
 JST = timezone(timedelta(hours=9))
 NOW = datetime.now(JST)
 
-translator = GoogleTranslator(source='en', target='ja')
+def translate_to_ja(text):
+    if not text:
+        return text
+    try:
+        return GoogleTranslator(source='auto', target='ja').translate(text)
+    except Exception as e:
+        print(f"Translate error: {e}")
+        return text
 
-def is_today(pub_date_str):
+def parse_dt_jst(pub_date_str):
     try:
         dt = parsedate_to_datetime(pub_date_str)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
-        dt_jst = dt.astimezone(JST)
-        return dt_jst >= (NOW - timedelta(hours=24))
+        return dt.astimezone(JST)
     except Exception:
-        return True
+        return NOW
 
-def format_pub_date(pub_date_str):
-    try:
-        dt = parsedate_to_datetime(pub_date_str)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(JST).strftime("%Y-%m-%d %H:%M")
-    except Exception:
-        return pub_date_str
+def is_today(dt_jst):
+    return dt_jst >= (NOW - timedelta(hours=24))
 
 def fetch_youtube_rss(item):
     results = []
@@ -45,12 +45,13 @@ def fetch_youtube_rss(item):
             title = entry.findtext("title", "").strip()
             link = entry.findtext("link", "").strip()
             pub_date = entry.findtext("pubDate", "").strip()
+            dt_jst = parse_dt_jst(pub_date)
             
             if not any(word in title for word in item.get("must_include", [])):
                 continue
             if any(word in title for word in item.get("exclude", [])):
                 continue
-            if not is_today(pub_date):
+            if not is_today(dt_jst):
                 continue
                 
             results.append({
@@ -58,7 +59,8 @@ def fetch_youtube_rss(item):
                 "source": "YouTube",
                 "title": title.replace(" - YouTube", ""),
                 "url": link,
-                "published": format_pub_date(pub_date)
+                "published": dt_jst.strftime("%Y-%m-%d %H:%M"),
+                "_ts": dt_jst.timestamp()
             })
     except Exception as e:
         print(f"YouTube fetch error ({item['category']}): {e}")
@@ -72,23 +74,30 @@ def fetch_rss_feed(item):
             xml_data = res.read()
         root = ET.fromstring(xml_data)
         
-        for entry in root.findall(".//item")[:25]:
+        for entry in root.findall(".//item")[:20]:
             title = entry.findtext("title", "").strip()
             link = entry.findtext("link", "").strip()
             pub_date = entry.findtext("pubDate", "").strip()
+            dt_jst = parse_dt_jst(pub_date)
+
+            if not is_today(dt_jst):
+                continue
             
             if item.get("translate", False) and title:
-                try:
-                    title = translator.translate(title)
-                except Exception:
-                    pass
+                title = translate_to_ja(title)
+            else:
+                # Google News経由のタイトル末尾の媒体名を整理
+                for suffix in [" - Yahoo!ファイナンス", " - 株探ニュース", " - かぶたん"]:
+                    if title.endswith(suffix):
+                        title = title[:-len(suffix)]
                     
             results.append({
                 "category": item["category"],
                 "source": item["name"],
                 "title": title,
                 "url": link,
-                "published": format_pub_date(pub_date)
+                "published": dt_jst.strftime("%Y-%m-%d %H:%M"),
+                "_ts": dt_jst.timestamp()
             })
     except Exception as e:
         print(f"RSS fetch error ({item['name']}): {e}")
@@ -104,6 +113,11 @@ def main():
         
     for rss in sources.get("rss", []):
         items.extend(fetch_rss_feed(rss))
+
+    # 全ジャンルを新着順にソート（「すべて」タブで全ジャンルが混ざるようにする）
+    items.sort(key=lambda x: x.get("_ts", 0), reverse=True)
+    for item in items:
+        item.pop("_ts", None)
         
     output = {
         "updated_at": NOW.strftime("%Y-%m-%d %H:%M:%S JST"),
