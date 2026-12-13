@@ -2,9 +2,9 @@ name: Fetch Daily News & YouTube
 
 on:
   schedule:
-    - cron: '0 21 * * *' # 毎日朝6時(JST)
-    - cron: '0 3 * * *'  # 毎日昼12時(JST)
-    - cron: '0 9 * * *'  # 毎日夕方18時(JST)
+    - cron: '0 21 * * *'
+    - cron: '0 3 * * *'
+    - cron: '0 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -51,7 +51,7 @@ jobs:
               items = []
               seen_links = set()
 
-              # 1. RSSフィード取得
+              # 1. RSSニュース取得
               for feed_info in cat_data.get("rss", []):
                   parsed = feedparser.parse(feed_info["url"])
                   for entry in parsed.entries:
@@ -61,11 +61,10 @@ jobs:
                       seen_links.add(link)
 
                       title = entry.get("title", "").strip()
-                      # LIMOなど不要な雑学系を除外
-                      if "LIMO" in title or "ちびまる子" in title:
+                      if not title or "LIMO" in title or "ちびまる子" in title:
                           continue
 
-                      if cat_data.get("translate_to_ja") and title:
+                      if cat_data.get("translate_to_ja"):
                           try:
                               title = translator.translate(title)
                           except Exception:
@@ -89,15 +88,16 @@ jobs:
                           "type": "news"
                       })
 
-              # 2. YouTube検索（当日分・24時間以内のみ）
+              # 2. YouTube新着動画検索（過去24時間以内）
               for query in cat_data.get("youtube_queries", []):
-                  encoded_q = urllib.parse.quote(query)
-                  yt_url = f"https://www.youtube.com/feeds/videos.xml?search_query={encoded_q}"
-                  parsed_yt = feedparser.parse(yt_url)
+                  search_q = urllib.parse.quote(f"site:youtube.com/watch {query} when:1d")
+                  yt_rss_url = f"https://news.google.com/rss/search?q={search_q}&hl=ja&gl=JP&ceid=JP:ja"
+                  parsed_yt = feedparser.parse(yt_rss_url)
                   for entry in parsed_yt.entries:
                       link = entry.get("link", "")
                       if not link or link in seen_links:
                           continue
+
                       pub_str = entry.get("published", "")
                       try:
                           dt = date_parser.parse(pub_str).astimezone(jst)
@@ -109,8 +109,9 @@ jobs:
                           continue
 
                       seen_links.add(link)
+                      raw_title = entry.get("title", "").replace(" - YouTube", "").strip()
                       items.append({
-                          "title": f"【YouTube】{entry.get('title', '').strip()}",
+                          "title": f"【YouTube】{raw_title}",
                           "link": link,
                           "source": f"YouTube ({query})",
                           "published": pub_formatted,
