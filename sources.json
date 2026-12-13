@@ -23,13 +23,13 @@
     {
       "category": "日本株",
       "name": "Yahoo!ファイナンス",
-      "url": "https://news.yahoo.co.jp/rss/media/dzh/all.xml",
+      "url": "https://news.google.com/rss/search?q=site:finance.yahoo.co.jp/news+when:1d&hl=ja&gl=JP&ceid=JP:ja",
       "translate": false
     },
     {
       "category": "日本株",
       "name": "株探（Kabutan）",
-      "url": "https://kabutan.jp/news/marketnews/?b=n&format=rss",
+      "url": "https://news.google.com/rss/search?q=site:kabutan.jp/news+when:1d&hl=ja&gl=JP&ceid=JP:ja",
       "translate": false
     },
     {
