@@ -21,4 +21,37 @@
     "sanfrecce": {
       "label": "サッカー（サンフレッチェ）",
       "limit": 30,
-      "rss":
+      "rss": [
+        { "name": "ゲキサカ Jリーグ", "url": "https://web.gekisaka.jp/feed/jleague" }
+      ],
+      "youtube_queries": ["サンフレッチェ広島"]
+    },
+    "hinatazaka": {
+      "label": "日向坂46",
+      "limit": 30,
+      "rss": [
+        { "name": "モデルプレス 日向坂46", "url": "https://mdpr.jp/rss/tag/28425" }
+      ],
+      "youtube_queries": ["日向坂46"]
+    },
+    "jp_stocks": {
+      "label": "日本株",
+      "limit": 40,
+      "rss": [
+        { "name": "Yahoo!ファイナンス 市況", "url": "https://news.yahoo.co.jp/rss/media/dzh/all.xml" },
+        { "name": "Yahoo!ファイナンス 株探", "url": "https://news.yahoo.co.jp/rss/media/kabutan/all.xml" }
+      ]
+    },
+    "us_stocks": {
+      "label": "米国株",
+      "limit": 40,
+      "translate_to_ja": true,
+      "rss": [
+        { "name": "Yahoo! Finance US", "url": "https://finance.yahoo.com/news/rssindex" },
+        { "name": "Investing.com", "url": "https://www.investing.com/rss/news_25.rss" },
+        { "name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114" },
+        { "name": "CNN Business", "url": "http://rss.cnn.com/rss/money_latest.rss" }
+      ]
+    }
+  }
+}
