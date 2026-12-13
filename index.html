@@ -46,7 +46,6 @@
       color: var(--text-sub);
     }
 
-    /* タブバー */
     .tabs {
       display: flex;
       gap: 8px;
@@ -79,7 +78,6 @@
       transform: translateY(-1px);
     }
 
-    /* メインのカードコンテナ（台座＋めくれるカード風） */
     .board-container {
       background: var(--theme-bg);
       border: 2px solid var(--theme-border);
@@ -100,7 +98,6 @@
       margin-bottom: 12px;
     }
 
-    /* 記事カード一覧（アニメーション付き） */
     .card-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -185,17 +182,16 @@
   </div>
 
   <script>
-    // カテゴリーごとの虹色カラーパレット
     const RAINBOW_THEMES = [
-      { color: "#38bdf8", bg: "rgba(56, 189, 248, 0.15)", border: "rgba(56, 189, 248, 0.6)" },  // 水色（日向坂など）
-      { color: "#f43f5e", bg: "rgba(244, 63, 94, 0.16)", border: "rgba(244, 63, 94, 0.6)" },   // 赤・ピンク（カープなど）
-      { color: "#22c55e", bg: "rgba(34, 197, 94, 0.15)", border: "rgba(34, 197, 94, 0.6)" },   // 緑（サッカーなど）
-      { color: "#a855f7", bg: "rgba(168, 85, 247, 0.16)", border: "rgba(168, 85, 247, 0.6)" }, // 紫（エンタメなど）
-      { color: "#06b6d4", bg: "rgba(6, 182, 212, 0.15)", border: "rgba(6, 182, 212, 0.6)" },   // シアン（政治・経済など）
-      { color: "#fb7185", bg: "rgba(251, 113, 133, 0.18)", border: "rgba(251, 113, 133, 0.65)" }, // コーラルピンク（海外の反応）
-      { color: "#facc15", bg: "rgba(250, 204, 21, 0.15)", border: "rgba(250, 204, 21, 0.6)" },  // 黄色（日本株など）
-      { color: "#fb923c", bg: "rgba(251, 146, 60, 0.15)", border: "rgba(251, 146, 60, 0.6)" },  // オレンジ（米国株など）
-      { color: "#60a5fa", bg: "rgba(96, 165, 250, 0.15)", border: "rgba(96, 165, 250, 0.6)" }   // ブルー（Yahoo!ニュース）
+      { color: "#38bdf8", bg: "rgba(56, 189, 248, 0.15)", border: "rgba(56, 189, 248, 0.6)" },
+      { color: "#f43f5e", bg: "rgba(244, 63, 94, 0.16)", border: "rgba(244, 63, 94, 0.6)" },
+      { color: "#22c55e", bg: "rgba(34, 197, 94, 0.15)", border: "rgba(34, 197, 94, 0.6)" },
+      { color: "#a855f7", bg: "rgba(168, 85, 247, 0.16)", border: "rgba(168, 85, 247, 0.6)" },
+      { color: "#06b6d4", bg: "rgba(6, 182, 212, 0.15)", border: "rgba(6, 182, 212, 0.6)" },
+      { color: "#fb7185", bg: "rgba(251, 113, 133, 0.18)", border: "rgba(251, 113, 133, 0.65)" },
+      { color: "#facc15", bg: "rgba(250, 204, 21, 0.15)", border: "rgba(250, 204, 21, 0.6)" },
+      { color: "#fb923c", bg: "rgba(251, 146, 60, 0.15)", border: "rgba(251, 146, 60, 0.6)" },
+      { color: "#60a5fa", bg: "rgba(96, 165, 250, 0.15)", border: "rgba(96, 165, 250, 0.6)" }
     ];
 
     let feedData = [];
@@ -206,7 +202,12 @@
         const res = await fetch(`./news.json?t=${Date.now()}`);
         const data = await res.json();
         document.getElementById("updatedAt").textContent = `更新: ${data.updated_at || "--"}`;
-        feedData = data.categories || [];
+        feedData = (data.categories || []).map(cat => {
+          const sortedArticles = [...(cat.articles || [])].sort(
+            (a, b) => (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0)
+          );
+          return { ...cat, articles: sortedArticles };
+        });
         renderTabs();
         selectCategory(0);
       } catch (e) {
@@ -241,7 +242,6 @@
       root.style.setProperty("--theme-bg", theme.bg);
       root.style.setProperty("--theme-border", theme.border);
 
-      // タブのアクティブ状態更新
       const buttons = document.querySelectorAll(".tab-btn");
       buttons.forEach((b, i) => {
         b.classList.toggle("active", i === idx);
@@ -277,7 +277,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // 左右スワイプでのカード切り替え対応
     let touchStartX = 0;
     document.getElementById("boardContainer").addEventListener("touchstart", e => {
       touchStartX = e.changedTouches[0].screenX;
