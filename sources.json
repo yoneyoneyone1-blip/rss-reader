@@ -1,57 +1,48 @@
 {
-  "categories": {
-    "general": {
-      "label": "総合・国内ニュース",
-      "limit": 40,
-      "rss": [
-        { "name": "Yahoo!ニュース 主要", "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml" },
-        { "name": "Yahoo!ニュース 国内", "url": "https://news.yahoo.co.jp/rss/topics/domestic.xml" },
-        { "name": "NHKニュース", "url": "https://www.nhk.or.jp/rss/news/cat0.xml" }
-      ]
+  "youtube": [
+    {
+      "category": "野球（カープ）",
+      "query": "\"広島東洋カープ\"",
+      "must_include": ["カープ", "広島"],
+      "exclude": ["ヤクルト", "阪神", "巨人", "中日", "DeNA"]
     },
-    "carp": {
-      "label": "野球（カープ）",
-      "limit": 30,
-      "rss": [
-        { "name": "日刊スポーツ 広島", "url": "https://www.nikkansports.com/baseball/professional/atom/carp.xml" },
-        { "name": "スポーツ報知 広島", "url": "https://hochi.news/rss/baseball/npb/carp.xml" }
-      ],
-      "youtube_queries": ["広島カープ"]
+    {
+      "category": "サッカー（サンフレッチェ）",
+      "query": "\"サンフレッチェ広島\"",
+      "must_include": ["サンフレッチェ"],
+      "exclude": ["公式チャンネル"]
     },
-    "sanfrecce": {
-      "label": "サッカー（サンフレッチェ）",
-      "limit": 30,
-      "rss": [
-        { "name": "ゲキサカ Jリーグ", "url": "https://web.gekisaka.jp/feed/jleague" }
-      ],
-      "youtube_queries": ["サンフレッチェ広島"]
-    },
-    "hinatazaka": {
-      "label": "日向坂46",
-      "limit": 30,
-      "rss": [
-        { "name": "モデルプレス 日向坂46", "url": "https://mdpr.jp/rss/tag/28425" }
-      ],
-      "youtube_queries": ["日向坂46"]
-    },
-    "jp_stocks": {
-      "label": "日本株",
-      "limit": 40,
-      "rss": [
-        { "name": "Yahoo!ファイナンス 市況", "url": "https://news.yahoo.co.jp/rss/media/dzh/all.xml" },
-        { "name": "Yahoo!ファイナンス 株探", "url": "https://news.yahoo.co.jp/rss/media/kabutan/all.xml" }
-      ]
-    },
-    "us_stocks": {
-      "label": "米国株",
-      "limit": 40,
-      "translate_to_ja": true,
-      "rss": [
-        { "name": "Yahoo! Finance US", "url": "https://finance.yahoo.com/news/rssindex" },
-        { "name": "Investing.com", "url": "https://www.investing.com/rss/news_25.rss" },
-        { "name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114" },
-        { "name": "CNN Business", "url": "http://rss.cnn.com/rss/money_latest.rss" }
-      ]
+    {
+      "category": "日向坂46",
+      "query": "\"日向坂46\"",
+      "must_include": ["日向坂46"],
+      "exclude": ["乃木坂", "櫻坂"]
     }
-  }
+  ],
+  "rss": [
+    {
+      "category": "日本株",
+      "name": "Yahoo!ファイナンス",
+      "url": "https://news.yahoo.co.jp/rss/media/dzh/all.xml",
+      "translate": false
+    },
+    {
+      "category": "日本株",
+      "name": "株探（Kabutan）",
+      "url": "https://kabutan.jp/news/marketnews/?b=n&format=rss",
+      "translate": false
+    },
+    {
+      "category": "米国株",
+      "name": "CNBC Top News",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+      "translate": true
+    },
+    {
+      "category": "米国株",
+      "name": "Investing.com",
+      "url": "https://www.investing.com/rss/news.rss",
+      "translate": true
+    }
+  ]
 }
