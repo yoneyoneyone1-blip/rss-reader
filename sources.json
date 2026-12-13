@@ -1,136 +1,58 @@
 {
-  "categories": [
-    {
-      "id": "general",
-      "name": "総合・国内ニュース",
-      "sources": [
-        {
-          "name": "Yahoo!ニュース - 主要",
-          "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml",
-          "type": "rss"
-        },
-        {
-          "name": "NHKニュース",
-          "url": "https://www.nhk.or.jp/rss/news/cat0.xml",
-          "type": "rss"
-        }
+  "categories": {
+    "general": {
+      "label": "総合・国内ニュース",
+      "limit": 40,
+      "rss": [
+        { "name": "Yahoo!ニュース 主要", "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml" },
+        { "name": "Yahoo!ニュース 国内", "url": "https://news.yahoo.co.jp/rss/topics/domestic.xml" },
+        { "name": "NHKニュース", "url": "https://www.nhk.or.jp/rss/news/cat0.xml" }
       ]
     },
-    {
-      "id": "carp",
-      "name": "野球（カープ）",
-      "sources": [
-        {
-          "name": "YouTube検索: 広島カープ",
-          "query": "広島カープ",
-          "type": "youtube_search"
-        },
-        {
-          "name": "広島東洋カープ公式",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4327_S89aI3C69e7K0N1lQ",
-          "type": "youtube_rss"
-        },
-        {
-          "name": "RCCカープチャンネル",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCExh7v6vtSN3h5lbf99Q4-g",
-          "type": "youtube_rss"
-        },
-        {
-          "name": "勝ちグセ。Carpチャンネル",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC41c53J_kWKpRvCDa4-e3bA",
-          "type": "youtube_rss"
-        }
+    "carp": {
+      "label": "野球（カープ）",
+      "limit": 30,
+      "rss": [
+        { "name": "日刊スポーツ 広島", "url": "https://www.nikkansports.com/baseball/professional/atom/carp.xml" },
+        { "name": "スポーツ報知 広島", "url": "https://hochi.news/rss/baseball/npb/carp.xml" }
+      ],
+      "youtube_queries": ["広島カープ", "日向坂46"]
+    },
+    "sanfrecce": {
+      "label": "サッカー（サンフレッチェ）",
+      "limit": 30,
+      "rss": [
+        { "name": "ゲキサカ Jリーグ", "url": "https://web.gekisaka.jp/feed/jleague" }
+      ],
+      "youtube_queries": ["サンフレッチェ広島"]
+    },
+    "hinatazaka": {
+      "label": "日向坂46",
+      "limit": 30,
+      "rss": [
+        { "name": "モデルプレス 日向坂46", "url": "https://mdpr.jp/rss/tag/28425" }
+      ],
+      "youtube_queries": ["日向坂46"]
+    },
+    "jp_stocks": {
+      "label": "日本株",
+      "limit": 40,
+      "rss": [
+        { "name": "Yahoo!ファイナンス 市況", "url": "https://news.yahoo.co.jp/rss/media/dzh/all.xml" },
+        { "name": "Yahoo!ファイナンス 株探", "url": "https://news.yahoo.co.jp/rss/media/kabutan/all.xml" },
+        { "name": "ロイター マーケット", "url": "https://assets.wor.jp/rss/rdf/reuters/market.rdf" }
       ]
     },
-    {
-      "id": "sanfrecce",
-      "name": "サッカー（サンフレッチェ）",
-      "sources": [
-        {
-          "name": "YouTube検索: サンフレッチェ広島",
-          "query": "サンフレッチェ広島",
-          "type": "youtube_search"
-        },
-        {
-          "name": "サンフレッチェ広島公式",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7J82h_R_n8F7S1Q9z-vQ5w",
-          "type": "youtube_rss"
-        },
-        {
-          "name": "Jリーグ公式チャンネル",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWc-rilgB-2cyHgxU2x_00g",
-          "type": "youtube_rss"
-        }
-      ]
-    },
-    {
-      "id": "hinatazaka",
-      "name": "日向坂46",
-      "sources": [
-        {
-          "name": "YouTube検索: 日向坂46",
-          "query": "日向坂46",
-          "type": "youtube_search"
-        },
-        {
-          "name": "日向坂46 OFFICIAL YouTube CHANNEL",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCR0V48DJyWbwEAdxLL5FjxA",
-          "type": "youtube_rss"
-        },
-        {
-          "name": "日向坂ちゃんねる",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOB2LRWkV24Z0_5gT7h7Q4g",
-          "type": "youtube_rss"
-        }
-      ]
-    },
-    {
-      "id": "jp_stock",
-      "name": "日本株",
-      "sources": [
-        {
-          "name": "Yahoo!ファイナンス（日本版）",
-          "url": "https://news.yahoo.co.jp/rss/categories/business.xml",
-          "type": "rss"
-        },
-        {
-          "name": "株探（Kabutan）ニュース",
-          "url": "https://kabutan.jp/rss/news.rdf",
-          "type": "rss"
-        },
-        {
-          "name": "PIVOT 公式チャンネル",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8yHePe_RgUBE-waRWy6olw",
-          "type": "youtube_rss"
-        },
-        {
-          "name": "テレ東BIZ",
-          "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkKVQ_GNjd8FbAuT6xDcWgg",
-          "type": "youtube_rss"
-        }
-      ]
-    },
-    {
-      "id": "us_stock",
-      "name": "米国株",
-      "translate": true,
-      "sources": [
-        {
-          "name": "Yahoo Finance (US)",
-          "url": "https://finance.yahoo.com/news/rssindex",
-          "type": "rss"
-        },
-        {
-          "name": "CNBC Top News",
-          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
-          "type": "rss"
-        },
-        {
-          "name": "CNBC Investing",
-          "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069",
-          "type": "rss"
-        }
+    "us_stocks": {
+      "label": "米国株",
+      "limit": 40,
+      "translate_to_ja": true,
+      "rss": [
+        { "name": "TradingView News", "url": "https://www.tradingview.com/feed/" },
+        { "name": "Investing.com", "url": "https://www.investing.com/rss/news_25.rss" },
+        { "name": "CNBC Top News", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114" },
+        { "name": "CNN Business", "url": "http://rss.cnn.com/rss/money_latest.rss" }
       ]
     }
-  ]
+  }
 }
