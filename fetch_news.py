@@ -76,6 +76,8 @@ def parse_feed(xml_text, source_name, category, is_youtube):
         print(f"XMLパースエラー ({source_name}): {e}")
         return items
 
+    feed_type = "YouTube" if is_youtube else "ブログ・記事"
+
     for elem in root.iter():
         tag = local_name(elem.tag)
         if tag in ("item", "entry"):
@@ -105,7 +107,8 @@ def parse_feed(xml_text, source_name, category, is_youtube):
                     "title": title,
                     "link": link,
                     "source": source_name,
-                    "category": category if category else "その他",
+                    "category": category if category else feed_type,
+                    "type": feed_type,
                     "published": dt.strftime("%Y-%m-%d %H:%M"),
                     "timestamp": int(dt.timestamp())
                 })
@@ -179,9 +182,13 @@ def main():
         "items": unique_items[:200]
     }
 
-    with open("data/news.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"完了: 合計 {len(unique_items[:200])} 件を data/news.json に保存しました。")
+    try:
+        os.makedirs("data", exist_ok=True)
+        with open("data/news.json", "w", encoding="utf-8") as f:
+            json.dump(output, f, ensure_ascii=False, indent=2)
+        print(f"完了: 合計 {len(unique_items[:200])} 件を data/news.json に保存しました。")
+    except Exception as e:
+        print(f"書き込みエラー: {e}")
 
 if __name__ == "__main__":
     main()
