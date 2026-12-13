@@ -1,220 +1,187 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>最新フィード一覧</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My News Reader</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --card-bg: #181b20;
-      --text-main: #f0f2f5;
-      --text-sub: #9aa0a6;
-      --accent: #3b82f6;
-      --border: #2a2f3a;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --sub: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      margin: 0;
-      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.5;
     }
     header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 8px;
+      padding: 12px 16px 8px;
     }
-    h1 {
-      font-size: 1.25rem;
-      margin: 0;
-    }
-    .updated-at {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-    }
-    .section-label {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-    .tab-bar {
+    .top-bar h1 { font-size: 1.1rem; font-weight: 700; }
+    .updated { font-size: 0.75rem; color: var(--sub); }
+    .tabs {
       display: flex;
-      flex-wrap: wrap;
+      overflow-x: auto;
       gap: 8px;
-      margin-bottom: 16px;
+      padding: 8px 16px 12px;
+      scrollbar-width: none;
     }
-    .tab-btn {
-      background: var(--card-bg);
-      color: var(--text-main);
-      border: 1px solid var(--border);
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      white-space: nowrap;
       padding: 6px 14px;
-      border-radius: 6px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--sub);
+      border: 1px solid var(--border);
       font-size: 0.85rem;
       cursor: pointer;
     }
-    .tab-btn.active {
+    .tab.active {
       background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
       border-color: var(--accent);
-      color: #fff;
-      font-weight: bold;
     }
-    .source-btn {
-      background: #14171c;
-      color: var(--text-sub);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      cursor: pointer;
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 12px 16px 40px;
+      min-height: 80vh;
     }
-    .source-btn.active {
-      background: #2563eb;
-      color: #fff;
-      border-color: #2563eb;
-    }
-    .feed-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
+    .article {
+      display: block;
       text-decoration: none;
       color: inherit;
-      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
     }
-    .card:hover {
-      border-color: var(--accent);
-    }
-    .card-title {
+    .article:active { opacity: 0.8; }
+    .article-title {
       font-size: 0.98rem;
       font-weight: 600;
       margin-bottom: 6px;
-      color: var(--text-main);
     }
-    .card-meta {
+    .article-meta {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--text-sub);
-      flex-wrap: wrap;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--sub);
     }
     .badge {
-      background: #263147;
-      color: #93c5fd;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .empty {
+      text-align: center;
+      color: var(--sub);
+      padding: 40px 0;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>最新フィード一覧</h1>
-    <div class="updated-at" id="updated-at">読み込み中...</div>
+    <div class="top-bar">
+      <h1>My Feed</h1>
+      <span class="updated" id="updated">読み込み中...</span>
+    </div>
+    <div class="tabs" id="tabs"></div>
   </header>
-
-  <div class="section-label">カテゴリ</div>
-  <div class="tab-bar" id="category-tabs"></div>
-
-  <div class="section-label">ソース絞り込み</div>
-  <div class="tab-bar" id="source-tabs"></div>
-
-  <div class="feed-list" id="feed-list"></div>
+  <main id="list"></main>
 
   <script>
-    let allItems = [];
-    let selectedCategory = 'すべて';
-    let selectedSource = 'すべて';
+    let data = { categories: [] };
+    let currentIndex = 0;
+    let touchStartX = 0;
 
-    async function loadFeed() {
+    async function init() {
       try {
-        const res = await fetch('news.json?t=' + Date.now());
-        const data = await res.json();
-        document.getElementById('updated-at').textContent = 'データ取得日時: ' + (data.updated_at || '');
-        // Reutersは念のため画面側でも完全除外
-        allItems = (data.items || []).filter(item => !item.source.toLowerCase().includes('reuters'));
-        renderCategories();
-        renderSources();
-        renderList();
+        const res = await fetch("news.json?t=" + Date.now());
+        data = await res.json();
+        document.getElementById("updated").textContent = "更新: " + (data.updated_at || "-");
+        renderTabs();
+        renderList(0);
       } catch (e) {
-        document.getElementById('feed-list').innerHTML = '<p>データの読み込みに失敗しました。</p>';
+        document.getElementById("list").innerHTML = '<div class="empty">news.json の読み込みに失敗しました</div>';
       }
     }
 
-    function renderCategories() {
-      const container = document.getElementById('category-tabs');
-      const categories = ['すべて', ...new Set(allItems.map(i => i.category).filter(Boolean))];
-      container.innerHTML = '';
-      categories.forEach(cat => {
-        const btn = document.createElement('button');
-        btn.className = 'tab-btn' + (cat === selectedCategory ? ' active' : '');
-        btn.textContent = cat;
-        btn.onclick = () => {
-          selectedCategory = cat;
-          selectedSource = 'すべて';
-          renderCategories();
-          renderSources();
-          renderList();
-        };
-        container.appendChild(btn);
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      data.categories.forEach((cat, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (idx === currentIndex ? " active" : "");
+        btn.textContent = `${cat.name} (${cat.articles.length})`;
+        btn.onclick = () => selectTab(idx);
+        tabsEl.appendChild(btn);
       });
     }
 
-    function renderSources() {
-      const container = document.getElementById('source-tabs');
-      const filteredByCat = selectedCategory === 'すべて'
-        ? allItems
-        : allItems.filter(i => i.category === selectedCategory);
-      const sources = ['すべて', ...new Set(filteredByCat.map(i => i.source).filter(Boolean))];
-      container.innerHTML = '';
-      sources.forEach(src => {
-        const btn = document.createElement('button');
-        btn.className = 'source-btn' + (src === selectedSource ? ' active' : '');
-        btn.textContent = src;
-        btn.onclick = () => {
-          selectedSource = src;
-          renderSources();
-          renderList();
-        };
-        container.appendChild(btn);
-      });
+    function selectTab(idx) {
+      if (idx < 0 || idx >= data.categories.length) return;
+      currentIndex = idx;
+      renderTabs();
+      renderList(idx);
+      const activeTab = document.querySelectorAll(".tab")[idx];
+      if (activeTab) activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     }
 
-    function renderList() {
-      const container = document.getElementById('feed-list');
-      let list = allItems;
-      if (selectedCategory !== 'すべて') {
-        list = list.filter(i => i.category === selectedCategory);
+    function renderList(idx) {
+      const listEl = document.getElementById("list");
+      const cat = data.categories[idx];
+      if (!cat || !cat.articles.length) {
+        listEl.innerHTML = '<div class="empty">記事がありません</div>';
+        return;
       }
-      if (selectedSource !== 'すべて') {
-        list = list.filter(i => i.source === selectedSource);
-      }
-      container.innerHTML = list.slice(0, 100).map(item => `
-        <a class="card" href="${item.link}" target="_blank" rel="noopener">
-          <div class="card-title">${item.title}</div>
-          <div class="card-meta">
-            <span class="badge">${item.category}</span>
-            <span>${item.source}</span>
-            <span>${item.published}</span>
+      listEl.innerHTML = cat.articles.map(a => `
+        <a class="article" href="${a.link}" target="_blank" rel="noopener noreferrer">
+          <div class="article-title">${escapeHtml(a.title)}</div>
+          <div class="article-meta">
+            <span class="badge">${escapeHtml(a.source)}</span>
+            <span>${escapeHtml(a.published)}</span>
           </div>
         </a>
-      `).join('');
+      `).join("");
+      window.scrollTo(0, 0);
     }
 
-    loadFeed();
+    function escapeHtml(str) {
+      return (str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    document.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener("touchend", e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 60) {
+        if (diff < 0) selectTab(currentIndex + 1);
+        else selectTab(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    init();
   </script>
 </body>
 </html>
