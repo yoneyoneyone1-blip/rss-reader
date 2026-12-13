@@ -1,130 +1,159 @@
 import json
 import re
 import time
-from datetime import datetime, timezone, timedelta
-from urllib.parse import urljoin
 import urllib.request
+from datetime import datetime, timezone, timedelta
 import feedparser
+from bs4 import BeautifulSoup
+from deep_translator import GoogleTranslator
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-}
+JST = timezone(timedelta(hours=9))
 
-def fetch_html(url, timeout=15):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return res.read().decode("utf-8", errors="ignore")
-
-def resolve_feed_url(url):
-    # 1. YouTubeの通常URLをRSSフィードURLに変換
-    if "youtube.com/" in url and "/feeds/videos.xml" not in url:
-        # すでに /channel/UC... の場合
-        m = re.search(r"youtube\.com/channel/(UC[\w-]+)", url)
-        if m:
-            return f"https://www.youtube.com/feeds/videos.xml?channel_id={m.group(1)}"
-        # @ハンドル名などの場合はHTMLからchannelIdを抽出
-        try:
-            html = fetch_html(url)
-            m = re.search(r'"channelId":"(UC[\w-]+)"', html)
-            if not m:
-                m = re.search(r'itemprop="identifier" content="(UC[\w-]+)"', html)
-            if m:
-                return f"https://www.youtube.com/feeds/videos.xml?channel_id={m.group(1)}"
-        except Exception as e:
-            print(f"  [YouTube ID取得失敗] {url} -> {e}")
-            return url
-
-    # 2. すでにRSSっぽいURLならそのまま返す
-    if any(ext in url.lower() for ext in [".xml", ".rdf", "/rss", "/feed", "feeds/videos.xml"]):
+def get_youtube_rss_url(url):
+    """YouTubeのチャンネルURL（ハンドル名含む）からRSSフィードURLを取得する"""
+    if "feeds/videos.xml" in url:
         return url
-
-    # 3. 通常のブログ・サイトURLの場合はHTMLからRSSリンクを自動検出
     try:
-        html = fetch_html(url)
-        m = re.search(r'<link[^>]+type=["\']application/(?:rss|atom)\+xml["\'][^>]+href=["\']([^"\']+)["\']', html, re.I)
-        if not m:
-            m = re.search(r'<link[^>]+href=["\']([^"\']+)["\'][^>]+type=["\']application/(?:rss|atom)\+xml["\']', html, re.I)
-        if m:
-            return urljoin(url, m.group(1))
-    except Exception:
-        pass
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "Accept-Language": "ja,en-US;q=0.9,en;q=0.8"
+            }
+        )
+        with urllib.request.urlopen(req, timeout=15) as res:
+            html = res.read().decode("utf-8", errors="ignore")
+            
+        # 複数のパターンでchannel_idを検索
+        patterns = [
+            r'"externalId"\s*:\s*"(UC[\w-]+)"',
+            r'"channelId"\s*:\s*"(UC[\w-]+)"',
+            r'itemprop="identifier"\s+content="(UC[\w-]+)"',
+            r'https://www\.youtube\.com/channel/(UC[\w-]+)'
+        ]
+        for pattern in patterns:
+            match = re.search(pattern, html)
+            if match:
+                channel_id = match.group(1)
+                return f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+    except Exception as e:
+        print(f"YouTube ID取得エラー ({url}): {e}")
+    return None
 
-    return url
+def is_english(text):
+    """テキストが主に英語（ASCII文字中心）か判定する"""
+    if not text:
+        return False
+    ascii_chars = sum(1 for c in text if ord(c) < 128)
+    return (ascii_chars / len(text)) > 0.8
+
+def translate_to_ja(text):
+    """英語タイトルを日本語に翻訳する"""
+    if not is_english(text):
+        return text
+    try:
+        translated = GoogleTranslator(source='auto', target='ja').translate(text)
+        return translated if translated else text
+    except Exception as e:
+        print(f"翻訳エラー ({text}): {e}")
+        return text
 
 def parse_date(entry):
-    if hasattr(entry, "published_parsed") and entry.published_parsed:
-        return time.mktime(entry.published_parsed)
-    if hasattr(entry, "updated_parsed") and entry.updated_parsed:
-        return time.mktime(entry.updated_parsed)
-    return 0
+    """エントリーの日時をJSTの文字列に整形する"""
+    published = entry.get("published_parsed") or entry.get("updated_parsed")
+    if published:
+        dt = datetime(*published[:6], tzinfo=timezone.utc).astimezone(JST)
+        return dt.strftime("%m/%d %H:%M"), dt.timestamp()
+    now = datetime.now(JST)
+    return now.strftime("%m/%d %H:%M"), now.timestamp()
 
 def main():
     with open("sources.json", "r", encoding="utf-8") as f:
-        config = json.load(f)
+        data = json.load(f)
 
-    jst = timezone(timedelta(hours=9))
-    now_str = datetime.now(jst).strftime("%Y/%m/%d %H:%M")
-    output = {
-        "updated_at": now_str,
-        "categories": []
-    }
+    categories = data if isinstance(data, list) else data.get("categories", [])
+    output_categories = []
 
-    total_items = 0
-
-    for cat in config.get("categories", []):
-        cat_name = cat["name"]
-        print(f"\n=== カテゴリー: {cat_name} ===")
+    for cat in categories:
+        cat_name = cat.get("name", "")
+        sources = cat.get("sources", [])
         articles = []
 
-        for src in cat.get("sources", []):
-            title = src["title"]
-            raw_url = src["url"]
-            feed_url = resolve_feed_url(raw_url)
+        for src in sources:
+            src_title = src.get("title", "")
+            src_url = src.get("url", "")
+            if not src_url:
+                continue
+
+            # ロイター除外指定がある場合の念のためのガード
+            if "reuters" in src_title.lower() or "reuters.com" in src_url.lower():
+                continue
+
+            feed_url = src_url
+            is_yt = "youtube.com" in src_url or "youtu.be" in src_url
+            if is_yt:
+                resolved = get_youtube_rss_url(src_url)
+                if not resolved:
+                    print(f"スキップ（YouTube RSS変換失敗）: {src_title} - {src_url}")
+                    continue
+                feed_url = resolved
 
             try:
-                # タイムアウト対策でurllib経由で取得してからfeedparserに渡す
-                xml_data = fetch_html(feed_url, timeout=15)
-                feed = feedparser.parse(xml_data)
-
-                count = 0
+                # feedparserに直接URLを渡す（User-Agent指定付き）
+                feed = feedparser.parse(
+                    feed_url,
+                    agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+                )
                 for entry in feed.entries[:15]:
-                    link = entry.get("link", "")
-                    item_title = entry.get("title", "").strip()
-                    if not link or not item_title:
+                    raw_title = entry.get("title", "").strip()
+                    link = entry.get("link", "").strip()
+                    if not raw_title or not link:
                         continue
 
-                    ts = parse_date(entry)
-                    pub_str = ""
-                    if ts > 0:
-                        pub_str = datetime.fromtimestamp(ts, jst).strftime("%m/%d %H:%M")
+                    # 英語記事なら翻訳
+                    title = translate_to_ja(raw_title) if not is_yt else raw_title
+                    date_str, timestamp = parse_date(entry)
+
+                    # ソース名の整形
+                    display_source = src_title
+                    if is_yt and feed.feed.get("title"):
+                        yt_name = feed.feed.get("title")
+                        handle_match = re.search(r'(@[\w-]+)', src_url)
+                        handle = f" ({handle_match.group(1)})" if handle_match else ""
+                        display_source = f"YouTube{handle} - {yt_name}"
 
                     articles.append({
-                        "title": item_title,
-                        "link": link,
-                        "source": title,
-                        "published": pub_str,
-                        "timestamp": ts
+                        "title": title,
+                        "url": link,
+                        "source": display_source,
+                        "date": date_str,
+                        "timestamp": timestamp
                     })
-                    count += 1
-
-                status = "成功" if count > 0 else "0件（RSS非対応または記事なし）"
-                print(f"  [{status}] {title} ({count}件) -> {feed_url}")
-                total_items += count
-
+                time.sleep(0.5)
             except Exception as e:
-                print(f"  [取得エラー] {title} -> {feed_url} ({e})")
+                print(f"フィード取得エラー ({src_title}): {e}")
 
-        # 新しい順に並び替え
+        # 新しい順にソートして重複除去
         articles.sort(key=lambda x: x["timestamp"], reverse=True)
-        output["categories"].append({
+        seen_urls = set()
+        unique_articles = []
+        for art in articles:
+            if art["url"] not in seen_urls:
+                seen_urls.add(art["url"])
+                unique_articles.append(art)
+
+        output_categories.append({
             "name": cat_name,
-            "articles": articles
+            "articles": unique_articles[:50]
         })
 
-    with open("news.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
+    result = {
+        "updated_at": datetime.now(JST).strftime("%Y/%m/%d %H:%M"),
+        "categories": output_categories
+    }
 
-    print(f"\n完了！合計 {total_items} 件を news.json に保存しました。")
+    with open("news.json", "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
 
 if __name__ == "__main__":
     main()
