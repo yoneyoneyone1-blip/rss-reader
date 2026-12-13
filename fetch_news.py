@@ -149,4 +149,4 @@ def main():
         print("sources.json が見つかりません")
         return
 
-    with open( sources.json", "r", encoding="utf-8") as f:
+    with open("sources.json", "r", encoding="utf-8") as f:
