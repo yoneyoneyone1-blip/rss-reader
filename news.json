@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 20:54 JST",
+  "updated_at": "2026-12-13 21:07 JST",
   "indices": {
     "nikkei": {
       "label": "日経平均",
@@ -21,16 +21,161 @@
     }
   },
   "fear_and_greed": {
-    "score": "-",
-    "rating": "取得エラー",
-    "previous_close": "-",
-    "history": []
+    "score": 24.5,
+    "rating": "extreme fear",
+    "previous_close": 24.1,
+    "history": [
+      {
+        "date": "11/03",
+        "score": 23.5
+      },
+      {
+        "date": "11/04",
+        "score": 34.2
+      },
+      {
+        "date": "11/05",
+        "score": 20.0
+      },
+      {
+        "date": "11/06",
+        "score": 24.4
+      },
+      {
+        "date": "11/09",
+        "score": 31.5
+      },
+      {
+        "date": "11/10",
+        "score": 37.4
+      },
+      {
+        "date": "11/11",
+        "score": 35.9
+      },
+      {
+        "date": "11/12",
+        "score": 40.3
+      },
+      {
+        "date": "11/13",
+        "score": 37.4
+      },
+      {
+        "date": "11/16",
+        "score": 31.1
+      },
+      {
+        "date": "11/17",
+        "score": 26.0
+      },
+      {
+        "date": "11/18",
+        "score": 29.9
+      },
+      {
+        "date": "11/19",
+        "score": 15.9
+      },
+      {
+        "date": "11/20",
+        "score": 18.6
+      },
+      {
+        "date": "11/23",
+        "score": 14.9
+      },
+      {
+        "date": "11/24",
+        "score": 11.0
+      },
+      {
+        "date": "11/25",
+        "score": 20.9
+      },
+      {
+        "date": "11/26",
+        "score": 21.3
+      },
+      {
+        "date": "11/27",
+        "score": 29.5
+      },
+      {
+        "date": "11/30",
+        "score": 30.0
+      },
+      {
+        "date": "12/01",
+        "score": 32.5
+      },
+      {
+        "date": "12/02",
+        "score": 43.2
+      },
+      {
+        "date": "12/03",
+        "score": 41.9
+      },
+      {
+        "date": "12/04",
+        "score": 33.7
+      },
+      {
+        "date": "12/07",
+        "score": 31.3
+      },
+      {
+        "date": "12/08",
+        "score": 29.3
+      },
+      {
+        "date": "12/09",
+        "score": 27.9
+      },
+      {
+        "date": "12/10",
+        "score": 24.5
+      },
+      {
+        "date": "12/11",
+        "score": 24.5
+      },
+      {
+        "date": "12/12",
+        "score": 24.5
+      }
+    ]
   },
   "categories": [
     {
       "id": "general",
       "name": "総合・国内ニュース",
       "items": [
+        {
+          "title": "花子さん通夜 桂文枝涙こらえ思い",
+          "link": "https://news.yahoo.co.jp/pickup/6606119?source=rss",
+          "published": "2026-12-13 21:03",
+          "timestamp": 1797163438.0,
+          "source": "Yahoo!ニュース - 主要",
+          "is_youtube": false
+        },
+        {
+          "title": "愛媛沖 小型機墜落 水中カメラ“機内に3人の人影らしきもの”",
+          "link": "https://news.web.nhk/newsweb/na/nd-20261213de90901",
+          "published": "2026-12-13 21:02",
+          "timestamp": 1797163353.0,
+          "source": "NHKニュース",
+          "is_youtube": false
+        },
+        {
+          "title": "小型機墜落 海底の機体に乗員3人",
+          "link": "https://news.yahoo.co.jp/pickup/6606122?source=rss",
+          "published": "2026-12-13 21:02",
+          "timestamp": 1797163340.0,
+          "source": "Yahoo!ニュース - 主要",
+          "is_youtube": false
+        },
         {
           "title": "関原さんを追悼 10カウントゴング",
           "link": "https://news.yahoo.co.jp/pickup/6606116?source=rss",
@@ -64,14 +209,6 @@
           "is_youtube": false
         },
         {
-          "title": "墜落 カメラに「人影らしきもの」",
-          "link": "https://news.yahoo.co.jp/pickup/6606110?source=rss",
-          "published": "2026-12-13 19:13",
-          "timestamp": 1797156835.0,
-          "source": "Yahoo!ニュース - 主要",
-          "is_youtube": false
-        },
-        {
           "title": "臨時国会延長 高市政権の先行きは",
           "link": "https://news.yahoo.co.jp/pickup/6606111?source=rss",
           "published": "2026-12-13 19:08",
@@ -96,26 +233,10 @@
           "is_youtube": false
         },
         {
-          "title": "Agoda CCOが語る生成AIの戦略",
-          "link": "https://news.yahoo.co.jp/pickup/6606105?source=rss",
-          "published": "2026-12-13 18:44",
-          "timestamp": 1797155089.0,
-          "source": "Yahoo!ニュース - 主要",
-          "is_youtube": false
-        },
-        {
           "title": "高市首相 G20出席でアメリカに出発 “日本の取り組みを発信\"",
           "link": "https://news.web.nhk/newsweb/na/nd-20261213de90781",
           "published": "2026-12-13 18:32",
           "timestamp": 1797154320.0,
-          "source": "NHKニュース",
-          "is_youtube": false
-        },
-        {
-          "title": "佐田岬沖 小型機墜落 水中カメラ調査「機内に人影らしきもの」",
-          "link": "https://news.web.nhk/newsweb/na/nd-20261213de90901",
-          "published": "2026-12-13 18:05",
-          "timestamp": 1797152700.0,
           "source": "NHKニュース",
           "is_youtube": false
         },
@@ -172,6 +293,30 @@
       "id": "jp_stock",
       "name": "日本株",
       "items": [
+        {
+          "title": "【ちびまる子ちゃんの友蔵は76歳】同じ年齢の人が12月15日に受け取る年金はいくら？厚生年金の平均は月15万1241円(LIMO)",
+          "link": "https://news.yahoo.co.jp/articles/610a0fef9c0dd0c62196b76f3c18934743da74e3?source=rss",
+          "published": "2026-12-13 21:03",
+          "timestamp": 1797163380.0,
+          "source": "Yahoo!ファイナンス（日本版）",
+          "is_youtube": false
+        },
+        {
+          "title": "「写真を見ても仕組みがわからない!?」地を這う昭和48年式三菱ジープは、エンジン位置もフロアも常識外れの作り込みだった(MotorFan)",
+          "link": "https://news.yahoo.co.jp/articles/46e2e02ab5cb4060581d23b9ecfe4d37f57516d7?source=rss",
+          "published": "2026-12-13 21:03",
+          "timestamp": 1797163380.0,
+          "source": "Yahoo!ファイナンス（日本版）",
+          "is_youtube": false
+        },
+        {
+          "title": "いちばんシンプルな構造のエンジン！ 「単気筒エンジン」とは？(バイクのニュース)",
+          "link": "https://news.yahoo.co.jp/articles/1bebc626a5ec69ba29d5a192bf390cacaf293a15?source=rss",
+          "published": "2026-12-13 20:55",
+          "timestamp": 1797162900.0,
+          "source": "Yahoo!ファイナンス（日本版）",
+          "is_youtube": false
+        },
         {
           "title": "駅から「待ち合わせ場所」が消えている？ 柱や壁が広告だらけに…収益化が進む駅で失われる「人が過ごす余白」(Merkmal)",
           "link": "https://news.yahoo.co.jp/articles/0466763add59d53bda6c42f166a16ba88b8e10d3?source=rss",
@@ -285,6 +430,24 @@
           "is_youtube": false
         },
         {
+          "title": "マネードキュメンタリー「あなたの資産...どう守る?」知られざるお金の舞台裏【テレ東BIZ大賞2026ノミネート作品】",
+          "link": "https://www.youtube.com/watch?v=rhwUaFLTYcI",
+          "published": "2026-12-13 20:00",
+          "timestamp": 1797159616.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/rhwUaFLTYcI/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "【2027年台湾有事は起きるのか？】佐藤正久×小泉悠／習近平“健康不安説“を検証 ／中国軍新空母建造の狙い／国防動員法改正の中身／高市政権で長引く日中関係の停滞／日本の防衛費はどうなる？【政策超分析】",
+          "link": "https://www.youtube.com/watch?v=xe2pXmT0kP0",
+          "published": "2026-12-13 20:00",
+          "timestamp": 1797159604.0,
+          "source": "PIVOT 公式チャンネル",
+          "thumbnail": "https://i.ytimg.com/vi/xe2pXmT0kP0/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
           "title": "ゴミ吸引もマットの水洗いもこれ1台！コードレスで駐車場でも使えるプロ仕様のハイパワー掃除機が1万6800円!?(MotorFan)",
           "link": "https://news.yahoo.co.jp/articles/24094af35aba794c9212f64fc1c3fdfb3cc9b60c?source=rss",
           "published": "2026-12-13 20:00",
@@ -349,35 +512,291 @@
           "is_youtube": false
         },
         {
-          "title": "スバル「BRZ」15周年記念モデル「輝」カナダで登場！ 6速MT＆STIパーツ採用の50台限定車(くるまのニュース)",
-          "link": "https://news.yahoo.co.jp/articles/7031c96509e538a7384ff8e2727b05f1a6b0dea0?source=rss",
-          "published": "2026-12-13 19:10",
-          "timestamp": 1797156600.0,
-          "source": "Yahoo!ファイナンス（日本版）",
-          "is_youtube": false
+          "title": "「隙間にスマホ投資で5億円を運用」ママ投資家ちょる子に聞く投資の極意とは？「きんゆう女子。」との座談会も！未公開版【WBS】【テレ東BIZ大賞2026ノミネート】",
+          "link": "https://www.youtube.com/watch?v=TteYpycX_JI",
+          "published": "2026-12-13 19:00",
+          "timestamp": 1797156025.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/TteYpycX_JI/mqdefault.jpg",
+          "is_youtube": true
         },
         {
-          "title": "自動車評論家と「AI」が対決!!　走りにこだわりたいが後席も必要な人にお薦めの日本車トップ3(ベストカーWeb)",
-          "link": "https://news.yahoo.co.jp/articles/9420e2edecba7ef64a5bacb92e179d6665caa9f8?source=rss",
-          "published": "2026-12-13 19:05",
-          "timestamp": 1797156346.0,
-          "source": "Yahoo!ファイナンス（日本版）",
-          "is_youtube": false
+          "title": "高島礼子さん　一日署長で特殊詐欺の防止訴える",
+          "link": "https://www.youtube.com/watch?v=M2dqzFhEnBo",
+          "published": "2026-12-13 18:12",
+          "timestamp": 1797153170.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/M2dqzFhEnBo/mqdefault.jpg",
+          "is_youtube": true
         },
         {
-          "title": "【都道府県別の賃金】東京都41.8万円が最高「全国平均34万円」平均超えは東京・神奈川・大阪・愛知の4都府県(LIMO)",
-          "link": "https://news.yahoo.co.jp/articles/f144b8c20ef1878b431ad0258264ccd59ca7c25a?source=rss",
-          "published": "2026-12-13 19:05",
-          "timestamp": 1797156300.0,
-          "source": "Yahoo!ファイナンス（日本版）",
-          "is_youtube": false
+          "title": "成田山新勝寺　年末恒例のすす払い",
+          "link": "https://www.youtube.com/watch?v=aKon-ou_9ys",
+          "published": "2026-12-13 18:12",
+          "timestamp": 1797153169.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/aKon-ou_9ys/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "全日空が会員サービス一時停止　不正アクセスで予防措置",
+          "link": "https://www.youtube.com/watch?v=8qZ9UTaNrtc",
+          "published": "2026-12-13 18:12",
+          "timestamp": 1797153168.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/8qZ9UTaNrtc/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "米中首脳が15日に会談へ　貿易休戦の延長など",
+          "link": "https://www.youtube.com/watch?v=fCXdka3M7mQ",
+          "published": "2026-12-13 18:12",
+          "timestamp": 1797153167.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/fCXdka3M7mQ/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "高市総理が訪米　G20出席へ",
+          "link": "https://www.youtube.com/watch?v=11SSYdLU-Qc",
+          "published": "2026-12-13 18:12",
+          "timestamp": 1797153165.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/11SSYdLU-Qc/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "中央銀行と闘うな【モヤモヤサテライト】",
+          "link": "https://www.youtube.com/watch?v=ovSJbmXki94",
+          "published": "2026-12-13 18:00",
+          "timestamp": 1797152423.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/ovSJbmXki94/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "フィジカルAIで物流センターの省人化に挑む日本のユニコーン企業「Mujin」　創業者2人に独占インタビュー!【ガイア もう一つのエピソード】",
+          "link": "https://www.youtube.com/watch?v=w2gYzjNzy3g",
+          "published": "2026-12-13 18:00",
+          "timestamp": 1797152412.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/w2gYzjNzy3g/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "つながる香り #011 柚子（高知県 安芸市）",
+          "link": "https://www.youtube.com/watch?v=1SHd10Dqxno",
+          "published": "2026-12-13 17:20",
+          "timestamp": 1797150018.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/1SHd10Dqxno/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "【組織AXは待ったなし】200社支援から見えてきた「組織AX」3つの型／人材派遣をゼロから作り直す　パーソルマーケティングが挑む組織AX／Algomaticが実現するAI駆動経営とは",
+          "link": "https://www.youtube.com/watch?v=SHluGAPAxrM",
+          "published": "2026-12-13 16:00",
+          "timestamp": 1797145209.0,
+          "source": "PIVOT 公式チャンネル",
+          "thumbnail": "https://i.ytimg.com/vi/SHluGAPAxrM/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "AIよ、これだけは解くな！インターネット社会を崩壊させかねない「P対NP問題」の脅威【橋本幸治の理系通信】",
+          "link": "https://www.youtube.com/watch?v=-JG481CRc8I",
+          "published": "2026-12-13 15:00",
+          "timestamp": 1797141613.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/-JG481CRc8I/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "【佐藤優】１日が充実する時間の使い方／初公開！教養を身につけ自由な時間を作る 佐藤優流手書きノート術【悩める大人たちに贈る47歳からのキャリア】",
+          "link": "https://www.youtube.com/watch?v=nzrx0I3hHD0",
+          "published": "2026-12-13 13:00",
+          "timestamp": 1797134405.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/nzrx0I3hHD0/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "【冬のボーナス調査】納得感の分かれ目／評価の公平性が鍵／金融・コンサルが動く理由／退職を引き止める賞与額／月給制と賞与制どっちが得？／企業が取るべき説明責任とは【PIVOT BUSINESS】",
+          "link": "https://www.youtube.com/watch?v=QxkI9Ad92tQ",
+          "published": "2026-12-13 12:00",
+          "timestamp": 1797130822.0,
+          "source": "PIVOT 公式チャンネル",
+          "thumbnail": "https://i.ytimg.com/vi/QxkI9Ad92tQ/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "【高市総理 見極めが甘い】民主改革の会 国対委員長　後藤 祐一【日曜サロン】",
+          "link": "https://www.youtube.com/watch?v=eqsn29pOmo8",
+          "published": "2026-12-13 12:00",
+          "timestamp": 1797130802.0,
+          "source": "テレ東BIZ",
+          "thumbnail": "https://i.ytimg.com/vi/eqsn29pOmo8/mqdefault.jpg",
+          "is_youtube": true
+        },
+        {
+          "title": "【本は終わるのか？本の７割は消える】3年で13万冊を販売／購入ハードルが高すぎる／本は旅／ビジネス書は必要か？／伝統芸能になる／地方に届かなくなる／本の定義が変わる／読書はスポーツ／本を面白がるコツ",
+          "link": "https://www.youtube.com/watch?v=0zi7bWfxDQg",
+          "published": "2026-12-13 09:00",
+          "timestamp": 1797120002.0,
+          "source": "PIVOT 公式チャンネル",
+          "thumbnail": "https://i.ytimg.com/vi/0zi7bWfxDQg/mqdefault.jpg",
+          "is_youtube": true
         }
       ]
     },
     {
       "id": "us_stock",
       "name": "米国株",
-      "items": []
+      "items": [
+        {
+          "title": "Republicans win 2 Louisiana runoffs, the last House contests of the midterms",
+          "link": "https://www.cnbc.com/2026/12/13/republicans-louisiana-runoffs-midterms.html",
+          "published": "2026-12-13 20:30",
+          "timestamp": 1797161442.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion, FT reports",
+          "link": "https://www.cnbc.com/2026/12/13/astrazeneca-nears-deal-to-buy-obesity-drugmaker-for-10-billion-ft.html",
+          "published": "2026-12-13 17:50",
+          "timestamp": 1797151828.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Canada clinches India trade deal with farm tariff concessions, investment pledges",
+          "link": "https://www.cnbc.com/2026/12/13/canada-clinches-india-trade-deal-with-farm-tariff-concessions.html",
+          "published": "2026-12-13 16:50",
+          "timestamp": 1797148202.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "BP weathered takeover talk. Now investors want to know what it’ll do with its Iran war windfall",
+          "link": "https://www.cnbc.com/2026/12/13/bp-strategy-day-iran-war-buybacks.html",
+          "published": "2026-12-13 15:00",
+          "timestamp": 1797141601.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Auto industry slump gives booming defense sector a hiring boost",
+          "link": "https://www.cnbc.com/2026/12/13/auto-slump-defense-renk.html",
+          "published": "2026-12-13 15:00",
+          "timestamp": 1797141601.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Vance tells Fortune 100 CEOs that Trump 'won the argument' on immigration",
+          "link": "https://www.cnbc.com/2026/12/12/trump-vance-g20-leaders-summit.html",
+          "published": "2026-12-13 08:51",
+          "timestamp": 1797119511.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Trump signs funding bill to avoid government shutdown",
+          "link": "https://www.cnbc.com/2026/12/12/trump-signs-funding-bill-to-avoid-government-shutdown.html",
+          "published": "2026-12-13 07:01",
+          "timestamp": 1797112913.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Social Security Administration cuts off some computer connections from states amid cyberattacks",
+          "link": "https://www.cnbc.com/2026/12/12/social-security-cuts-off-some-state-connections-amid-cyberattacks.html",
+          "published": "2026-12-13 05:42",
+          "timestamp": 1797108139.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Trump expected to sign Vietnam trade deal and meet China's Xi at G20 summit",
+          "link": "https://www.cnbc.com/2026/12/12/trump-expected-to-sign-vietnam-trade-deal-meet-xi-at-g20-summit.html",
+          "published": "2026-12-13 05:28",
+          "timestamp": 1797107294.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Principal customer: I haven’t been able to see my 401(k) for days. How the late Norm Macdonald is helping me make sense of it all",
+          "link": "https://www.cnbc.com/make-it/2026/12/12/principal-outage-401k-access-industry-regulations-concerns.html",
+          "published": "2026-12-13 03:20",
+          "timestamp": 1797099623.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "'Not crawl under your desk' situation, but Janus Henderson Investors delivers bull market warning as growth scare concerns climb",
+          "link": "https://www.cnbc.com/2026/12/12/bull-market-warning-janus-henderson-reacts-to-fed-hikes-growth-scare.html",
+          "published": "2026-12-13 03:00",
+          "timestamp": 1797098401.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "From sports combos to election contracts, here’s where Kalshi’s big block trades happen",
+          "link": "https://www.cnbc.com/2026/12/12/kalshi-block-trades-sports-contracts.html",
+          "published": "2026-12-13 01:28",
+          "timestamp": 1797092925.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "'Not a glass-half-empty market': Pimco sees fixed income ETFs as key tool for fighting volatility",
+          "link": "https://www.cnbc.com/2026/12/12/pimcos-playbook-for-fighting-market-volatility-includes-bond-etfs.html",
+          "published": "2026-12-13 01:00",
+          "timestamp": 1797091201.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "AI financing fears and a hawkish Fed hammer stocks. Here's what we're buying and selling",
+          "link": "https://www.cnbc.com/investingclub/2026/12/12/ai-financing-fears-and-a-hawkish-fed-hammer-stocks-heres-what-were-buying-and-selling.html",
+          "published": "2026-12-13 00:33",
+          "timestamp": 1797089594.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "New Medicaid work rules arrive in 2027. Here's who is affected and who may be exempt",
+          "link": "https://www.cnbc.com/2026/12/12/new-medicaid-work-rules-arrive-in-2027-whos-affected-who-may-be-exempt-.html",
+          "published": "2026-12-12 23:30",
+          "timestamp": 1797085801.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Buffett's death may leave Berkshire Hathaway more vulnerable to activists, WSJ reports",
+          "link": "https://www.cnbc.com/2026/12/12/buffetts-death-may-leave-berkshire-more-vulnerable-to-activists.html",
+          "published": "2026-12-12 23:07",
+          "timestamp": 1797084436.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "The sell-off in these stocks may have gone too far after market’s steep pullback",
+          "link": "https://www.cnbc.com/2026/12/12/the-sell-off-in-these-stocks-may-have-gone-too-far.html",
+          "published": "2026-12-12 22:35",
+          "timestamp": 1797082511.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        },
+        {
+          "title": "Amazon’s Fauna wants to build ‘robots for everyone.’ Its humanoids still have a way to go",
+          "link": "https://www.cnbc.com/2026/12/12/amazons-fauna-is-building-robots-for-everyone-its-still-early.html",
+          "published": "2026-12-12 22:00",
+          "timestamp": 1797080401.0,
+          "source": "CNBC Top News",
+          "is_youtube": false
+        }
+      ]
     }
   ]
 }
