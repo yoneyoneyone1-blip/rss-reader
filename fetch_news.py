@@ -18,7 +18,6 @@ def fetch_url(url):
     )
     with urllib.request.urlopen(req, timeout=20) as res:
         raw = res.read()
-        # エンコーディング自動判定
         charset = res.headers.get_content_charset() or "utf-8"
         try:
             return raw.decode(charset, errors="replace")
@@ -26,7 +25,6 @@ def fetch_url(url):
             return raw.decode("utf-8", errors="replace")
 
 def resolve_youtube_rss(url):
-    """YouTubeのURLからRSSフィードURLを特定する"""
     if "feeds/videos.xml" in url:
         return url
     if "channel_id=" in url:
@@ -67,12 +65,10 @@ def parse_date(date_str):
         return datetime.now(JST)
 
 def local_name(tag):
-    """名前空間を取り除いたタグ名を返す"""
     return tag.split("}", 1)[-1] if "}" in tag else tag
 
 def parse_feed(xml_text, source_name, category, is_youtube):
     items = []
-    # 先頭の不要な空白やBOMを除去
     xml_text = xml_text.lstrip("\ufeff \t\r\n")
     try:
         root = ET.fromstring(xml_text)
@@ -84,7 +80,6 @@ def parse_feed(xml_text, source_name, category, is_youtube):
 
     for elem in root.iter():
         tag = local_name(elem.tag)
-        # RSS 2.0 / RSS 1.0 (<item>) または Atom (<entry>)
         if tag in ("item", "entry"):
             title = "無題"
             link = ""
@@ -121,7 +116,6 @@ def parse_feed(xml_text, source_name, category, is_youtube):
     return items
 
 def extract_sources(data, parent_key=""):
-    """どんなネスト構造のsources.jsonでも再帰的にURLと名前を抜き出す"""
     sources = []
     if isinstance(data, list):
         for entry in data:
@@ -150,3 +144,47 @@ def main():
         return
 
     with open("sources.json", "r", encoding="utf-8") as f:
+        raw_sources = json.load(f)
+
+    sources = extract_sources(raw_sources)
+    print(f"検出されたソース数: {len(sources)} 件")
+    all_items = []
+
+    for src in sources:
+        url = src["url"]
+        name = src["name"]
+        cat = src["category"]
+        is_yt = ("youtube.com" in url or "youtu.be" in url)
+
+        if is_yt:
+            url = resolve_youtube_rss(url)
+
+        print(f"取得中: [{name}] ({cat or '未分類'}) -> {url}")
+        try:
+            xml_text = fetch_url(url)
+            items = parse_feed(xml_text, name, cat, is_yt)
+            print(f"  -> {len(items)} 件取得成功")
+            all_items.extend(items[:15])
+        except Exception as e:
+            print(f"  -> 取得エラー ({name}): {e}")
+
+    all_items.sort(key=lambda x: x["timestamp"], reverse=True)
+    seen_links = set()
+    unique_items = []
+    for item in all_items:
+        if item["link"] not in seen_links:
+            seen_links.add(item["link"])
+            unique_items.append(item)
+
+    os.makedirs("data", exist_ok=True)
+    output = {
+        "updated_at": datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S JST"),
+        "items": unique_items[:200]
+    }
+
+    with open("data/news.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+    print(f"完了: 合計 {len(unique_items[:200])} 件を data/news.json に保存しました。")
+
+if __name__ == "__main__":
+    main()
