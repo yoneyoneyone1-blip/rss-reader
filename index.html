@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -23,7 +24,6 @@
       padding: 16px;
       overscroll-behavior-y: contain;
     }
-    /* プルダウン更新インジケーター */
     #pull-indicator {
       text-align: center;
       color: #60a5fa;
@@ -158,8 +158,8 @@
   </div>
 
   <div class="filter-section">
-    <div class="filter-label">ソース別（選択中のカテゴリ内）</div>
-    <div class="tabs" id="source-tabs"></div>
+    <div class="filter-label" id="sub-tabs-label">ソース別（選択中のカテゴリ内）</div>
+    <div class="tabs" id="sub-tabs"></div>
   </div>
 
   <div class="news-list" id="news-list"></div>
@@ -167,9 +167,8 @@
   <script>
     let allNews = [];
     let currentCategory = "すべて";
-    let currentSource = "すべて";
+    let currentSub = "すべて";
 
-    // カテゴリ・ソースごとのバッジ色生成用パレット
     const PALETTE = [
       { bg: "rgba(59, 130, 246, 0.2)", text: "#60a5fa", border: "#3b82f6" },
       { bg: "rgba(16, 185, 129, 0.2)", text: "#34d399", border: "#10b981" },
@@ -191,9 +190,20 @@
       return colorMap[key];
     }
 
-    // データ項目からカテゴリ名を安全に取得するヘルパー
     function getItemCategory(item) {
       return item.category || item.genre || item.tag || "未分類";
+    }
+
+    function cleanDisplayName(name) {
+      if (!name) return "不明";
+      // URLっぽい文字列が含まれていたらドメインやパスから分かりやすい名前に変換
+      let clean = name.replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+      if (clean.startsWith("youtube.com/channel/")) {
+        return "YouTubeチャンネル";
+      } else if (clean.startsWith("youtube.com/@")) {
+        return "@" + clean.split("/@")[1].split("/")[0];
+      }
+      return name;
     }
 
     async function loadNews(isManualRefresh = false) {
@@ -229,7 +239,7 @@
     }
 
     function renderTabs() {
-      // 1. カテゴリタブの生成（すべて + データ内のユニークなカテゴリ）
+      // 1. メインカテゴリタブ
       const categories = ["すべて", ...new Set(allNews.map(item => getItemCategory(item)))];
       const catContainer = document.getElementById("category-tabs");
       catContainer.innerHTML = "";
@@ -244,37 +254,40 @@
         btn.textContent = cat;
         btn.onclick = () => {
           currentCategory = cat;
-          currentSource = "すべて"; // カテゴリを変えたらソース絞り込みはリセット
+          currentSub = "すべて";
           renderTabs();
           renderNews();
         };
         catContainer.appendChild(btn);
       });
 
-      // 2. 選択中のカテゴリに含まれるソースタブの生成
-      const filteredByCat = currentCategory === "すべて"
-        ? allNews
-        : allNews.filter(item => getItemCategory(item) === currentCategory);
+      // 2. サブタブ（カテゴリが「すべて」以外の時はソース単位で表示）
+      const subContainer = document.getElementById("sub-tabs");
+      document.getElementById("sub-tabs-label").style.display = currentCategory === "すべて" ? "none" : "block";
+      subContainer.innerHTML = "";
 
-      const sources = ["すべて", ...new Set(filteredByCat.map(item => item.source).filter(Boolean))];
-      const srcContainer = document.getElementById("source-tabs");
-      srcContainer.innerHTML = "";
+      if (currentCategory !== "すべて") {
+        const filteredByCat = allNews.filter(item => getItemCategory(item) === currentCategory);
+        const sources = ["すべて", ...new Set(filteredByCat.map(item => item.source).filter(Boolean))];
 
-      if (!sources.includes(currentSource)) {
-        currentSource = "すべて";
+        if (!sources.includes(currentSub)) {
+          currentSub = "すべて";
+        }
+
+        sources.forEach(src => {
+          const btn = document.createElement("button");
+          btn.className = "tab-btn" + (src === currentSub ? " active" : "");
+          btn.textContent = cleanDisplayName(src);
+          btn.onclick = () => {
+            currentSub = src;
+            renderTabs();
+            renderNews();
+          };
+          subContainer.appendChild(btn);
+        });
+      } else {
+        currentSub = "すべて";
       }
-
-      sources.forEach(src => {
-        const btn = document.createElement("button");
-        btn.className = "tab-btn" + (src === currentSource ? " active" : "");
-        btn.textContent = src;
-        btn.onclick = () => {
-          currentSource = src;
-          renderTabs();
-          renderNews();
-        };
-        srcContainer.appendChild(btn);
-      });
     }
 
     function renderNews() {
@@ -283,8 +296,8 @@
 
       const filtered = allNews.filter(item => {
         const matchCat = currentCategory === "すべて" || getItemCategory(item) === currentCategory;
-        const matchSrc = currentSource === "すべて" || item.source === currentSource;
-        return matchCat && matchSrc;
+        const matchSub = currentCategory === "すべて" || currentSub === "すべて" || item.source === currentSub;
+        return matchCat && matchSub;
       });
 
       if (filtered.length === 0) {
@@ -301,14 +314,13 @@
 
         const cat = getItemCategory(item);
         const catColor = getBadgeColor(cat);
-        const srcColor = getBadgeColor(item.source);
+        const sourceType = item.source ? cleanDisplayName(item.source) : "";
 
         a.innerHTML = `
           <div class="news-title">${escapeHtml(item.title || "タイトルなし")}</div>
           <div class="meta">
             <span class="badge" style="background:${catColor.bg}; color:${catColor.text}; border:1px solid ${catColor.border};">${escapeHtml(cat)}</span>
-            ${item.source ? `<span class="badge" style="background:${srcColor.bg}; color:${srcColor.text};">${escapeHtml(item.source)}</span>` : ""}
-            ${item.type ? `<span class="type-badge">${escapeHtml(item.type)}</span>` : ""}
+            ${sourceType ? `<span class="type-badge">${escapeHtml(sourceType)}</span>` : ""}
             <span>${escapeHtml(item.published || item.date || "")}</span>
           </div>
         `;
@@ -325,7 +337,6 @@
         .replace(/'/g, "&#039;");
     }
 
-    // 引っ張って更新（プル・トゥ・リフレッシュ）の処理
     let touchStartY = 0;
     let isPulling = false;
     const indicator = document.getElementById("pull-indicator");
@@ -358,7 +369,6 @@
       }
     });
 
-    // 初回読み込み
     loadNews(false);
   </script>
 </body>
