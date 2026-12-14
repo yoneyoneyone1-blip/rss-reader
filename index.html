@@ -47,19 +47,6 @@
       border-color: #2962ff;
       font-weight: bold;
     }
-    .widget-box {
-      margin-bottom: 16px;
-      background: #1a1a1a;
-      border-radius: 8px;
-      padding: 8px;
-      border: 1px solid #2c2c2c;
-    }
-    .widget-title {
-      font-size: 12px;
-      color: #aaa;
-      margin-bottom: 6px;
-      font-weight: bold;
-    }
     .news-item {
       padding: 12px 4px;
       border-bottom: 1px solid #262626;
@@ -114,12 +101,8 @@
         const data = await res.json();
 
         document.getElementById("updated-at").textContent = `更新: ${data._updated_at || ""}`;
-        allItems = Array.isArray(data["日本株"]) ? data["日本株"].concat(data["米国株"] || []) : [];
-
-        // マーケットデータの反映
-        if (data._market_jp) {
-          renderJpMarket(data._market_jp);
-        }
+        allItems = Array.isArray(data.items) ? data.items : [];
+        jpMarketCache = data._market_jp || null;
 
         renderTabs();
         renderContent();
@@ -135,11 +118,11 @@
       CATEGORIES.forEach(cat => {
         const count = cat === "すべて"
           ? allItems.length
-          : (allItems.filter(item => item.category === cat).length || 0);
+          : allItems.filter(item => item.category === cat).length;
 
         const btn = document.createElement("button");
         btn.className = "tab-btn" + (currentCategory === cat ? " active" : "");
-        btn.textContent = `${cat}`;
+        btn.textContent = `${cat} (${count})`;
         btn.onclick = () => {
           currentCategory = cat;
           renderTabs();
@@ -166,7 +149,7 @@
         const sign = isUp ? '+' : '';
         const cell = document.createElement('div');
         cell.style.cssText = `background:${bg}; color:#fff; padding:10px 6px; border-radius:6px; text-align:center; font-size:12px; font-weight:bold;`;
-        cell.innerHTML = `<div>${item.name}</div><div style="font-size:13px; margin-top:2px;">${sign}${item.change}%</div>`;
+        cell.innerHTML = `<div>${escapeHtml(item.name)}</div><div style="font-size:13px; margin-top:2px;">${sign}${item.change}%</div>`;
         grid.appendChild(cell);
       });
     }
@@ -209,7 +192,7 @@
       const box = document.getElementById("market-widgets");
       box.innerHTML = "";
 
-      if (currentCategory === "日本株") {
+      if (currentCategory === "日本株" && jpMarketCache) {
         box.innerHTML = `
           <div style="background:#161b22; border-radius:8px; padding:16px; margin-bottom:16px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -227,9 +210,7 @@
             <div id="jpHeatmapGrid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;"></div>
           </div>
         `;
-        if (jpMarketCache) {
-          renderJpMarket(jpMarketCache);
-        }
+        renderJpMarket(jpMarketCache);
       }
     }
 
@@ -238,7 +219,7 @@
       const listEl = document.getElementById("news-list");
       const filtered = currentCategory === "すべて"
         ? allItems
-        : (allItems.filter(item => item.category === currentCategory) || []);
+        : allItems.filter(item => item.category === currentCategory);
 
       if (filtered.length === 0) {
         listEl.innerHTML = `<div style="padding:20px 0; color:#888;">該当する最新記事はありません。</div>`;
