@@ -27,7 +27,7 @@ jobs:
           pip install feedparser requests beautifulsoup4 yfinance deep-translator pytz
 
       - name: Run fetch script
-        run: python fetch_data.py
+        run: python fetch_news.py
 
       - name: Commit and push if changed
         run: |
