@@ -4,245 +4,264 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>個人用モバイルニュースリーダー</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: #121212;
       color: #e0e0e0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
       padding: 12px;
-      line-height: 1.5;
     }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #2c2c2c;
       margin-bottom: 12px;
     }
-    header h1 { font-size: 16px; font-weight: bold; }
-    #updated-at { font-size: 11px; color: #9e9e9e; }
+    h1 { font-size: 16px; margin: 0; }
+    .updated { font-size: 11px; color: #888; }
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       overflow-x: auto;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
       margin-bottom: 12px;
-      border-bottom: 1px solid #2c2c2c;
+      border-bottom: 1px solid #333;
     }
     .tab-btn {
-      background: #1e1e1e;
-      color: #b0b0b0;
+      background: #222;
+      color: #ccc;
       border: 1px solid #333;
       border-radius: 16px;
-      padding: 6px 14px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 12px;
       white-space: nowrap;
       cursor: pointer;
     }
     .tab-btn.active {
-      background: #2962ff;
-      color: #ffffff;
-      border-color: #2962ff;
+      background: #2e7d32;
+      color: #fff;
+      border-color: #4caf50;
       font-weight: bold;
     }
     .news-item {
-      padding: 12px 4px;
+      padding: 10px 0;
       border-bottom: 1px solid #262626;
     }
-    .news-title {
-      display: block;
-      color: #ffffff;
+    .news-item a {
+      color: #fff;
       text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
-      margin-bottom: 4px;
+      font-size: 14px;
+      line-height: 1.4;
+      display: block;
     }
-    .news-title:visited { color: #888888; }
-    .news-meta {
+    .meta {
       font-size: 11px;
-      color: #ff6e6e;
+      color: #999;
+      margin-top: 4px;
     }
-    .news-meta span { color: #888888; margin-left: 6px; }
-    #error-msg { color: #ff5252; padding: 20px 0; font-size: 14px; }
+    .badge-yt {
+      background: #d32f2f;
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      margin-right: 6px;
+      font-weight: bold;
+    }
+    .section-box {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 16px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .range-btns button {
+      background: #2a2a2a;
+      color: #ccc;
+      border: 1px solid #444;
+      padding: 3px 8px;
+      font-size: 11px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+    .range-btns button.active {
+      background: #4caf50;
+      color: #fff;
+    }
+    .fg-score {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ffb74d;
+    }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <header>
-    <h1>📰 個人用モバイルニュースリーダー</h1>
-    <div id="updated-at">読み込み中...</div>
-  </header>
 
-  <div class="tabs" id="tabs"></div>
-  <div id="market-widgets"></div>
-  <div id="news-list"></div>
+<header>
+  <h1>📱 個人用ニュース＆マーケット</h1>
+  <div class="updated" id="updated-time">読込中...</div>
+</header>
 
-  <script>
-    const CATEGORIES = [
-      "すべて",
-      "野球（カープ）",
-      "サッカー（サンフレッチェ）",
-      "日向坂46",
-      "日本株",
-      "米国株"
-    ];
+<div class="tabs" id="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('all', this)">すべて</button>
+  <button class="tab-btn" onclick="switchTab('carp', this)">野球 (カープ)</button>
+  <button class="tab-btn" onclick="switchTab('sanfrecce', this)">サッカー (サンフレ)</button>
+  <button class="tab-btn" onclick="switchTab('hinata', this)">日向坂46</button>
+  <button class="tab-btn" onclick="switchTab('jp_stock', this)">日本株</button>
+  <button class="tab-btn" onclick="switchTab('us_stock', this)">米国株</button>
+</div>
 
-    let allItems = [];
-    let currentCategory = "すべて";
-    let jpMarketCache = null;
-    let jpChartInstance = null;
+<div id="news-list"></div>
 
-    async function loadNews() {
-      try {
-        const res = await fetch(`./news.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+<!-- 日本株専用エリア -->
+<div id="jp-market-area" style="display:none;">
+  <div class="section-box">
+    <div class="section-header">
+      <span>📈 日経平均株価 推移</span>
+      <div class="range-btns">
+        <button onclick="updateChart(5, this)">1週間</button>
+        <button onclick="updateChart(22, this)">1ヶ月</button>
+        <button class="active" onclick="updateChart(90, this)">3ヶ月</button>
+      </div>
+    </div>
+    <canvas id="jpChart" height="180"></canvas>
+  </div>
 
-        document.getElementById("updated-at").textContent = `更新: ${data._updated_at || ""}`;
-        allItems = Array.isArray(data.items) ? data.items : [];
-        jpMarketCache = data._market_jp || null;
+  <div class="section-box">
+    <div class="section-header"><span>🟩 日本株ヒートマップ (TradingView)</span></div>
+    <div style="height:360px;">
+      <iframe src="https://s.tradingview.com/embed-widget/stock-heatmap/?locale=ja#%7B%22dataSource%22%3A%22NI225%22%2C%22grouping%22%3A%22sector%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22blockColor%22%3A%22change%22%2C%22colorTheme%22%3A%22dark%22%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%7D" width="100%" height="100%" frameborder="0"></iframe>
+    </div>
+  </div>
+</div>
 
-        renderTabs();
-        renderContent();
-      } catch (err) {
-        document.getElementById("news-list").innerHTML =
-          `<div id="error-msg">データの読み込みに失敗しました。（${err.message}）</div>`;
+<!-- 米国株専用エリア -->
+<div id="us-market-area" style="display:none;">
+  <div class="section-box">
+    <div class="section-header"><span>😨 CNN Fear & Greed Index</span></div>
+    <div id="fg-box">読込中...</div>
+  </div>
+
+  <div class="section-box">
+    <div class="section-header"><span>🇺🇸 米国株ヒートマップ (TradingView)</span></div>
+    <div style="height:360px;">
+      <iframe src="https://s.tradingview.com/embed-widget/stock-heatmap/?locale=ja#%7B%22dataSource%22%3A%22SPX500%22%2C%22grouping%22%3A%22sector%22%2C%22blockSize%22%3A%22market_cap_basic%22%2C%22blockColor%22%3A%22change%22%2C%22colorTheme%22%3A%22dark%22%2C%22width%22%3A%22100%25%22%2C%22height%22%3A%22100%25%22%7D" width="100%" height="100%" frameborder="0"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+let globalData = null;
+let chartInstance = null;
+
+async function init() {
+  try {
+    const res = await fetch('data.json?t=' + Date.now());
+    globalData = await res.json();
+    document.getElementById('updated-time').textContent = '更新: ' + globalData.updated_at;
+    renderNews('all');
+    renderFearAndGreed();
+    updateChart(90);
+  } catch (e) {
+    document.getElementById('news-list').innerHTML = '<p>データの読み込みに失敗しました。GitHub Actionsを実行してdata.jsonを生成してください。</p>';
+  }
+}
+
+function switchTab(cat, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderNews(cat);
+
+  document.getElementById('jp-market-area').style.display = (cat === 'jp_stock') ? 'block' : 'none';
+  document.getElementById('us-market-area').style.display = (cat === 'us_stock') ? 'block' : 'none';
+}
+
+function renderNews(cat) {
+  const container = document.getElementById('news-list');
+  if (!globalData) return;
+
+  let list = [];
+  if (cat === 'all') {
+    Object.values(globalData.news).forEach(arr => list = list.concat(arr));
+    list.sort((a, b) => b.date.localeCompare(a.date));
+  } else {
+    list = globalData.news[cat] || [];
+  }
+
+  if (list.length === 0) {
+    container.innerHTML = '<p style="color:#888;font-size:13px;">本日の該当記事・動画はまだありません。</p>';
+    return;
+  }
+
+  container.innerHTML = list.map(item => `
+    <div class="news-item">
+      <a href="${item.link}" target="_blank" rel="noopener">
+        ${item.is_youtube ? '<span class="badge-yt">YouTube</span>' : ''}${item.title}
+      </a>
+      <div class="meta">${item.source} ・ ${item.date}</div>
+    </div>
+  `).join('');
+}
+
+function renderFearAndGreed() {
+  if (!globalData || !globalData.fear_and_greed) return;
+  const fg = globalData.fear_and_greed;
+  document.getElementById('fg-box').innerHTML = `
+    <div class="fg-score">${fg.score} <span style="font-size:15px;color:#ccc;">(${fg.rating})</span></div>
+  `;
+}
+
+function updateChart(days, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  if (!globalData || !globalData.jp_indices || !globalData.jp_indices.nikkei) return;
+
+  const fullDates = globalData.jp_indices.nikkei.dates;
+  const fullVals = globalData.jp_indices.nikkei.values;
+  const dates = fullDates.slice(-days);
+  const vals = fullVals.slice(-days);
+
+  const ctx = document.getElementById('jpChart').getContext('2d');
+  if (chartInstance) chartInstance.destroy();
+
+  chartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: dates,
+      datasets: [{
+        label: '日経平均',
+        data: vals,
+        borderColor: '#4caf50',
+        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+        fill: true,
+        tension: 0.2,
+        pointRadius: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#888', maxTicksLimit: 6 } },
+        y: { ticks: { color: '#888' } }
       }
     }
+  });
+}
 
-    function renderTabs() {
-      const tabsEl = document.getElementById("tabs");
-      tabsEl.innerHTML = "";
-      CATEGORIES.forEach(cat => {
-        const count = cat === "すべて"
-          ? allItems.length
-          : allItems.filter(item => item.category === cat).length;
-
-        const btn = document.createElement("button");
-        btn.className = "tab-btn" + (currentCategory === cat ? " active" : "");
-        btn.textContent = `${cat} (${count})`;
-        btn.onclick = () => {
-          currentCategory = cat;
-          renderTabs();
-          renderContent();
-        };
-        tabsEl.appendChild(btn);
-      });
-    }
-
-    function renderJpMarket(marketData) {
-      if (!marketData) return;
-      jpMarketCache = marketData;
-      updateJpChart('日経平均株価', 66);
-
-      const grid = document.getElementById('jpHeatmapGrid');
-      if (!grid) return;
-      grid.innerHTML = '';
-      (marketData.heatmap || []).forEach(item => {
-        const isUp = item.change > 0;
-        const isZero = item.change === 0;
-        const bg = isZero ? '#30363d' : isUp
-          ? (item.change >= 2 ? '#1a7f37' : '#2ea043')
-          : (item.change <= -2 ? '#b62324' : '#da3633');
-        const sign = isUp ? '+' : '';
-        const cell = document.createElement('div');
-        cell.style.cssText = `background:${bg}; color:#fff; padding:10px 6px; border-radius:6px; text-align:center; font-size:12px; font-weight:bold;`;
-        cell.innerHTML = `<div>${escapeHtml(item.name)}</div><div style="font-size:13px; margin-top:2px;">${sign}${item.change}%</div>`;
-        grid.appendChild(cell);
-      });
-    }
-
-    function updateJpChart(indexName, days) {
-      if (!jpMarketCache || !jpMarketCache.indices || !jpMarketCache.indices[indexName]) return;
-      const raw = jpMarketCache.indices[indexName];
-      const labels = (raw.dates || []).slice(-days);
-      const data = (raw.prices || []).slice(-days);
-
-      const ctx = document.getElementById('jpIndexChart');
-      if (!ctx) return;
-      if (jpChartInstance) jpChartInstance.destroy();
-      jpChartInstance = new Chart(ctx.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: indexName,
-            data: data,
-            borderColor: '#3fb950',
-            backgroundColor: 'rgba(63, 185, 80, 0.1)',
-            borderWidth: 2,
-            pointRadius: 0,
-            fill: true
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: '#8b949e', maxTicksLimit: 6 }, grid: { display: false } },
-            y: { ticks: { color: '#8b949e' }, grid: { color: '#21262d' } }
-          }
-        }
-      });
-    }
-
-    function renderWidgets() {
-      const box = document.getElementById("market-widgets");
-      box.innerHTML = "";
-
-      if (currentCategory === "日本株" && jpMarketCache) {
-        box.innerHTML = `
-          <div style="background:#161b22; border-radius:8px; padding:16px; margin-bottom:16px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <h3 style="margin:0; font-size:15px; color:#e6edf3;">🇯🇵 日本市場 主要インデックス</h3>
-              <div>
-                <button onclick="updateJpChart('日経平均株価', 5)" style="background:#21262d; color:#fff; border:1px solid #30363d; padding:4px 8px; border-radius:4px; cursor:pointer;">1週間</button>
-                <button onclick="updateJpChart('日経平均株価', 22)" style="background:#21262d; color:#fff; border:1px solid #30363d; padding:4px 8px; border-radius:4px; cursor:pointer;">1ヶ月</button>
-                <button onclick="updateJpChart('日経平均株価', 66)" style="background:#238636; color:#fff; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">3ヶ月</button>
-              </div>
-            </div>
-            <canvas id="jpIndexChart" height="140"></canvas>
-          </div>
-          <div style="background:#161b22; border-radius:8px; padding:16px; margin-bottom:16px;">
-            <h3 style="margin:0 0 12px 0; font-size:15px; color:#e6edf3;">🇯🇵 日本株 ヒートマップ（主要銘柄・前日比）</h3>
-            <div id="jpHeatmapGrid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;"></div>
-          </div>
-        `;
-        renderJpMarket(jpMarketCache);
-      }
-    }
-
-    function renderContent() {
-      renderWidgets();
-      const listEl = document.getElementById("news-list");
-      const filtered = currentCategory === "すべて"
-        ? allItems
-        : allItems.filter(item => item.category === currentCategory);
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div style="padding:20px 0; color:#888;">該当する最新記事はありません。</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(item => `
-        <div class="news-item">
-          <a class="news-title" href="${item.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-          <div class="news-meta">${escapeHtml(item.source)} <span>${escapeHtml(item.published)}</span></div>
-        </div>
-      `).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    loadNews();
-  </script>
+init();
+</script>
 </body>
 </html>
