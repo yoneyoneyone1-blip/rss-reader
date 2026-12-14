@@ -1,127 +1,145 @@
 import json
-import os
+import datetime
+import pytz
 import feedparser
+import requests
 import yfinance as yf
-from datetime import datetime, timezone, timedelta
 from deep_translator import GoogleTranslator
 
-DATA_FILE = "news.json"
-JST = timezone(timedelta(hours=9))
-
-# 既存データの読み込み（更新時に他カテゴリが0件になるのを防ぐ）
-if os.path.exists(DATA_FILE):
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        try:
-            existing_data = json.load(f)
-            if not isinstance(existing_data, dict):
-                existing_data = {}
-        except json.JSONDecodeError:
-            existing_data = {}
-else:
-    existing_data = {}
-
-# カテゴリ別のRSSフィード設定
-RSS_FEEDS = {
-    "野球（カープ）": [
-        "https://news.yahoo.co.jp/rss/topics/sports.xml"
-    ],
-    "サッカー（サンフレッチェ）": [
-        "https://news.yahoo.co.jp/rss/topics/sports.xml"
-    ],
-    "日向坂46": [
-        "https://www.hinatazaka46.com/s/official/news/rss"
-    ],
-    "日本株": [
-        "https://finance.yahoo.co.jp/rss/news"
-    ],
-    "米国株": [
-        "https://jp.investing.com/rss/news.rss",
-        "https://www.cnbc.com/id/100003114/device/rss/rss.html"
-    ]
-}
+JST = pytz.timezone('Asia/Tokyo')
+NOW = datetime.datetime.now(JST)
+TODAY_STR = NOW.strftime('%Y-%m-%d')
 
 translator = GoogleTranslator(source='auto', target='ja')
 
-def is_mostly_english(text):
-    ascii_chars = sum(1 for c in text if ord(c) < 128)
-    return len(text) > 0 and (ascii_chars / len(text)) > 0.7
+def is_today(entry):
+    """当日（JST）に公開された記事・動画かどうかを判定"""
+    published = entry.get('published_parsed') or entry.get('updated_parsed')
+    if not published:
+        return True
+    dt_utc = datetime.datetime(*published[:6], tzinfo=pytz.utc)
+    dt_jst = dt_utc.astimezone(JST)
+    return dt_jst.strftime('%Y-%m-%d') == TODAY_STR
 
-def fetch_and_merge():
-    merged = existing_data.copy()
-    
-    for category, urls in RSS_FEEDS.items():
-        new_items = []
-        for url in urls:
-            try:
-                feed = feedparser.parse(url)
-                for entry in feed.entries[:15]:
-                    title = entry.get("title", "").strip()
-                    if not title:
-                        continue
-                    
-                    # 米国株カテゴリの英語タイトルを日本語に翻訳
-                    if category == "米国株" and is_mostly_english(title):
-                        try:
-                            title = translator.translate(title)
-                        except Exception:
-                            pass
-                    
-                    new_items.append({
-                        "title": title,
-                        "link": entry.get("link", ""),
-                        "source": feed.feed.get("title", ""),
-                        "published": entry.get("published", datetime.now(JST).strftime("%Y-%m-%d %H:%M"))
-                    })
-            except Exception as e:
-                print(f"Error fetching {url}: {e}")
-        
-        # 新しく取得できた場合のみ更新（取得失敗時は過去データを維持して0件を防ぐ）
-        if new_items:
-            seen_links = set()
-            combined = []
-            for item in new_items + merged.get(category, []):
-                link = item.get("link", "")
-                if link and link not in seen_links:
-                    seen_links.add(link)
-                    combined.append(item)
-            merged[category] = combined[:40]
+def format_time(entry):
+    published = entry.get('published_parsed') or entry.get('updated_parsed')
+    if not published:
+        return NOW.strftime('%Y-%m-%d %H:%M')
+    dt_utc = datetime.datetime(*published[:6], tzinfo=pytz.utc)
+    return dt_utc.astimezone(JST).strftime('%Y-%m-%d %H:%M')
 
-    # 日本株インデックス（日経225・TOPIX）と主要銘柄のヒートマップ用データ取得
-    market_data = {"indices": {}, "heatmap": []}
-    indices_map = {"日経平均株価": "^N225", "TOPIX": "1306.T"}
-    for name, ticker in indices_map.items():
+def fetch_rss_items(urls, category, translate=False, youtube_only_today=False):
+    items = []
+    for source_name, url in urls:
         try:
-            hist = yf.Ticker(ticker).history(period="3mo")
-            if not hist.empty:
-                market_data["indices"][name] = {
-                    "dates": hist.index.strftime("%m/%d").tolist(),
-                    "prices": [round(float(p), 2) for p in hist["Close"].tolist()]
-                }
-        except Exception as e:
-            print(f"Error fetching index {ticker}: {e}")
+            feed = feedparser.parse(url)
+            for entry in feed.entries[:15]:
+                is_yt = 'youtube.com' in url
+                if is_yt and youtube_only_today and not is_today(entry):
+                    continue
+                
+                title = entry.get('title', '').strip()
+                link = entry.get('link', '')
+                if not title or not link:
+                    continue
 
-    # 日本市場ヒートマップ用（主要銘柄の騰落率）
-    jp_tickers = {
-        "トヨタ": "7203.T", "ソニーG": "6758.T", "三菱UFJ": "8306.T",
-        "キーエンス": "6861.T", "東京エレクトロン": "8035.T", "ファーストリテイリング": "9983.T",
-        "ソフトバンクG": "9984.T", "日立": "6501.T", "任天堂": "7974.T",
-        "三井住友FG": "8316.T", "信越化学": "4063.T", "リクルート": "6098.T"
+                if translate:
+                    try:
+                        title = translator.translate(title)
+                    except Exception:
+                        pass
+
+                items.append({
+                    'category': category,
+                    'source': source_name,
+                    'title': title,
+                    'link': link,
+                    'date': format_time(entry),
+                    'is_youtube': is_yt
+                })
+        except Exception as e:
+            print(f"Error fetching {source_name}: {e}")
+    # 日付の新しい順にソート
+    items.sort(key=lambda x: x['date'], reverse=True)
+    return items[:20]
+
+def fetch_jp_indices():
+    """日本株主要インデックス（日経平均・TOPIX等）を3ヶ月分取得"""
+    result = {}
+    tickers = {
+        'nikkei': '^N225',
+        'topix': '1306.T' # TOPIX連動ETFを代替指標として安定取得
     }
-    for name, code in jp_tickers.items():
+    for key, symbol in tickers.items():
         try:
-            hist = yf.Ticker(code).history(period="2d")
-            if len(hist) >= 2:
-                prev, curr = float(hist["Close"].iloc[-2]), float(hist["Close"].iloc[-1])
-                change = round(((curr - prev) / prev) * 100, 2)
-                market_data["heatmap"].append({"name": name, "code": code, "change": change})
+            ticker = yf.Ticker(symbol)
+            hist = ticker.history(period='3mo')
+            dates = [d.strftime('%m/%d') for d in hist.index]
+            closes = [round(float(c), 2) for c in hist['Close']]
+            result[key] = {'dates': dates, 'values': closes}
         except Exception as e:
-            print(f"Error fetching stock {code}: {e}")
+            print(f"Error fetching index {symbol}: {e}")
+            result[key] = {'dates': [], 'values': []}
+    return result
 
-    merged["_market_jp"] = market_data
-    merged["_updated_at"] = datetime.now(JST).strftime("%Y-%m-%d %H:%M:%S JST")
+def fetch_fear_and_greed():
+    """CNN Fear & Greed Index の取得"""
+    try:
+        headers = {'User-Agent': 'Mozilla/5.0'}
+        r = requests.get('https://production.dataviz.cnn.io/index/fearandgreed/graphdata', headers=headers, timeout=10)
+        data = r.json()
+        score = round(data['fear_and_greed']['score'], 1)
+        rating = data['fear_and_greed']['rating']
+        return {'score': score, 'rating': rating}
+    except Exception as e:
+        print(f"Error fetching Fear & Greed: {e}")
+        return {'score': '--', 'rating': '取得エラー'}
 
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(merged, f, ensure_ascii=False, indent=2)
+def main():
+    # 1. 野球（カープ）ニュース＋YouTube
+    carp_sources = [
+        ('YouTube - カープ公式', 'https://www.youtube.com/feeds/videos.xml?channel_id=UCf_I02_L_iK3y3xO-M11m0w'),
+        ('Googleニュース - カープ', 'https://news.google.com/rss/search?q=広島東洋カープ&hl=ja&gl=JP&ceid=JP:ja'),
+    ]
+    # 2. サッカー（サンフレッチェ）ニュース＋YouTube
+    sanfrecce_sources = [
+        ('YouTube - サンフレッチェ公式', 'https://www.youtube.com/feeds/videos.xml?channel_id=UC7_2_5-7M92C-gP_3f-gE6A'),
+        ('Googleニュース - サンフレ', 'https://news.google.com/rss/search?q=サンフレッチェ広島&hl=ja&gl=JP&ceid=JP:ja'),
+    ]
+    # 3. 日向坂46 ニュース＋YouTube
+    hinata_sources = [
+        ('YouTube - 日向坂46公式', 'https://www.youtube.com/feeds/videos.xml?channel_id=UCR0V48DJyWbwEAdxLL5FjxA'),
+        ('YouTube - 日向坂ちゃんねる', 'https://www.youtube.com/feeds/videos.xml?channel_id=UCOB2LRNpHSgjAuSN7D1uxMA'),
+        ('Googleニュース - 日向坂46', 'https://news.google.com/rss/search?q=日向坂46&hl=ja&gl=JP&ceid=JP:ja'),
+    ]
+    # 4. 日本株ニュース
+    jp_stock_sources = [
+        ('株探ニュース', 'https://kabutan.jp/news/marketnews/?format=rss'),
+        ('Yahoo!ファイナンス', 'https://news.yahoo.co.jp/rss/topics/business.xml'),
+    ]
+    # 5. 米国株ニュース（自動日本語翻訳）
+    us_stock_sources = [
+        ('Investing.com', 'https://www.investing.com/rss/news_25.rss'),
+        ('CNBC Markets', 'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258'),
+    ]
 
-if __name__ == "__main__":
-    fetch_and_merge()
+    news_data = {
+        'carp': fetch_rss_items(carp_sources, '野球（カープ）', translate=False, youtube_only_today=True),
+        'sanfrecce': fetch_rss_items(sanfrecce_sources, 'サッカー（サンフレッチェ）', translate=False, youtube_only_today=True),
+        'hinata': fetch_rss_items(hinata_sources, '日向坂46', translate=False, youtube_only_today=True),
+        'jp_stock': fetch_rss_items(jp_stock_sources, '日本株', translate=False),
+        'us_stock': fetch_rss_items(us_stock_sources, '米国株', translate=True),
+    }
+
+    output = {
+        'updated_at': NOW.strftime('%Y-%m-%d %H:%M:%S JST'),
+        'news': news_data,
+        'jp_indices': fetch_jp_indices(),
+        'fear_and_greed': fetch_fear_and_greed()
+    }
+
+    with open('data.json', 'w', encoding='utf-8') as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+if __name__ == '__main__':
+    main()
