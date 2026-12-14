@@ -1,68 +1,40 @@
-import json
-import os
-import feedparser
-import yfinance as yf
-from datetime import datetime
-from deep_translator import GoogleTranslator
+name: Update News and Market Data
 
-# 既存データの読み込み（更新時に他カテゴリが0件になるのを防ぐ）
-DATA_FILE = "news_data.json"
-if os.path.exists(DATA_FILE):
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        try:
-            existing_data = json.load(f)
-        except json.JSONDecodeError:
-            existing_data = {}
-else:
-    existing_data = {}
+on:
+  schedule:
+    - cron: '0 */3 * * *' # 3時間ごとに自動更新
+  workflow_dispatch:      # 手動実行ボタンを有効化
+  push:
+    branches:
+      - main
 
-# カテゴリ別のRSSフィード設定（実際の運用URLに合わせて調整してね）
-RSS_FEEDS = {
-    "野球（カープ）": ["https://news.yahoo.co.jp/rss/topics/sports.xml"],
-    "サッカー（サンフレッチェ）": ["https://news.yahoo.co.jp/rss/topics/sports.xml"],
-    "日向坂46": ["https://www.hinatazaka46.com/s/official/news/rss"],
-    "日本株": ["https://finance.yahoo.co.jp/rss/news"],
-    "米国株": ["https://jp.investing.com/rss/news.rss", "https://www.cnbc.com/id/100003114/device/rss/rss.html"]
-}
+permissions:
+  contents: write
 
-translator = GoogleTranslator(source='auto', target='ja')
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-def fetch_and_merge():
-    merged = existing_data.copy()
-    
-    for category, urls in RSS_FEEDS.items():
-        new_items = []
-        for url in urls:
-            feed = feedparser.parse(url)
-            for entry in feed.entries[:15]:
-                title = entry.title
-                # 米国株カテゴリの英語タイトルを日本語に翻訳
-                if category == "米国株" and title.isascii():
-                    try:
-                        title = translator.translate(title)
-                    except Exception:
-                        pass
-                
-                new_items.append({
-                    "title": title,
-                    "link": entry.link,
-                    "source": feed.feed.get("title", ""),
-                    "published": entry.get("published", datetime.now().strftime("%Y-%m-%d %H:%M"))
-                })
-        
-        # 新しく取得できた場合のみ更新（取得失敗時は過去データを維持して0件を防ぐ）
-        if new_items:
-            # 重複排除しつつ最新順に保持
-            seen_links = set()
-            combined = []
-            for item in new_items + merged.get(category, []):
-                if item["link"] not in seen_links:
-                    seen_links.add(item["link"])
-                    combined.append(item)
-            merged[category] = combined[:40] # 最大40件保持
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    # 日本株インデックス（日経225・TOPIX）と主要銘柄のヒートマップ用データ取得
-    market_data = {"indices": {}, "heatmap": []}
-    indices_map = {"日経平均株価": "^N225", "TOPIX": "1306.T"}
-    for name, ticker in indices_map.items():
-        hist = yf.Ticker(ticker).history(period="3
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install feedparser yfinance deep-translator requests beautifulsoup4
+
+      - name: Run fetch script
+        run: python fetch_news.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update news.json" && git push)
