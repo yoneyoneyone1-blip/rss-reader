@@ -74,6 +74,12 @@
   ],
   "野球（カープ）": [
     {
+      "title": "松井監督 横浜高・織田を電撃訪問",
+      "link": "https://news.yahoo.co.jp/pickup/6606184?source=rss",
+      "source": "Yahoo!ニュース・トピックス - スポーツ",
+      "published": "Mon, 14 Dec 2026 03:06:38 GMT"
+    },
+    {
       "title": "DeNA MLB通算37発の大砲獲得へ",
       "link": "https://news.yahoo.co.jp/pickup/6606151?source=rss",
       "source": "Yahoo!ニュース・トピックス - スポーツ",
@@ -123,6 +129,12 @@
     }
   ],
   "サッカー（サンフレッチェ）": [
+    {
+      "title": "松井監督 横浜高・織田を電撃訪問",
+      "link": "https://news.yahoo.co.jp/pickup/6606184?source=rss",
+      "source": "Yahoo!ニュース・トピックス - スポーツ",
+      "published": "Mon, 14 Dec 2026 03:06:38 GMT"
+    },
     {
       "title": "DeNA MLB通算37発の大砲獲得へ",
       "link": "https://news.yahoo.co.jp/pickup/6606151?source=rss",
@@ -702,5 +714,5 @@
       }
     ]
   },
-  "_updated_at": "2026-12-14 12:02:36 JST"
+  "_updated_at": "2026-12-14 12:08:51 JST"
 }
