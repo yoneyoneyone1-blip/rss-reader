@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html<head>
+<html lang="ja">
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>お気に入り</title>
@@ -283,7 +284,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "my_youtube_dashboard_v4";
+    const STORAGE_KEY = "my_youtube_dashboard_v5";
     const DEFAULT_DATA = {
       tabs: [
         { id: "carp", name: "カープ", channels: [] },
@@ -304,7 +305,7 @@
           if (parsed && Array.isArray(parsed.tabs)) return parsed;
         }
       } catch (e) {}
-      return structuredClone(DEFAULT_DATA);
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
     function saveState() {
