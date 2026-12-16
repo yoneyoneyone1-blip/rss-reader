@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
+<html<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>お気に入り</title>
@@ -25,7 +24,7 @@
       min-height: 100vh;
     }
     header {
-      padding: 14px 20px;
+      padding: 12px 16px;
       background: #020617;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -45,7 +44,7 @@
       background: none;
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 6px 12px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 1.1rem;
@@ -65,10 +64,10 @@
       background: rgba(255, 255, 255, 0.05);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       white-space: nowrap;
       transition: all 0.15s;
     }
@@ -90,20 +89,20 @@
     }
     main {
       flex: 1;
-      padding: 24px;
+      padding: 16px;
       max-width: 1400px;
       width: 100%;
       margin: 0 auto;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -122,21 +121,24 @@
       background: #020617;
     }
     .card-body {
-      padding: 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       flex: 1;
     }
     .channel-badge {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: #38bdf8;
       font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .video-title {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.35;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -146,6 +148,7 @@
       font-size: 0.75rem;
       color: var(--muted);
       margin-top: auto;
+      padding-top: 4px;
     }
 
     #sidebarOverlay {
@@ -418,19 +421,20 @@
           if (res.ok) {
             const data = await res.json();
             const html = data.contents || "";
-            const idMatch = html.match(/"channelId":"(UC[\w-]{22})"/) || html.match(/channel_id=(UC[\w-]{22})/);
-            if (idMatch) {
-              channelId = idMatch[1];
-              const rssTitle = await fetchTitleFromRss(channelId);
-              if (rssTitle) name = rssTitle;
+            const titleMatch = html.match(/<meta\s+name="title"\s+content="([^"]*)"/i) || html.match(/<title>(.*?)<\/title>/i);
+            if (titleMatch && titleMatch[1]) {
+              name = titleMatch[1].replace(/ - YouTube$/, "").replace(/ - YouTube/i, "").trim();
             }
+            const idMatch = html.match(/"channelId":"(UC[\w-]{22})"/) || html.match(/channel_id=(UC[\w-]{22})/);
+            if (idMatch) channelId = idMatch[1];
           }
         } catch (e) {}
       }
 
+      const cleanName = name ? name.replace(/ - YouTube$/, "").replace(/ - YouTube/i, "").trim() : "登録チャンネル";
       return {
         channelId: channelId || trimmed,
-        name: name || "登録チャンネル",
+        name: cleanName,
         rawUrl: targetUrl
       };
     }
@@ -440,7 +444,9 @@
         const rss = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
         const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss));
         const data = await res.json();
-        if (data && data.feed && data.feed.title) return data.feed.title;
+        if (data && data.feed && data.feed.title) {
+          return data.feed.title.replace(/ - YouTube$/, "").replace(/ - YouTube/i, "").trim();
+        }
       } catch (e) {}
       return "";
     }
@@ -462,7 +468,7 @@
           const data = await res.json();
           if (data.status !== "ok" || !Array.isArray(data.items)) return [];
 
-          const channelName = data.feed?.title || ch.name;
+          const channelName = ch.name || data.feed?.title || "登録チャンネル";
           return data.items.map(item => {
             const vIdMatch = (item.guid || item.link || "").match(/(?:yt:video:|v=)([\w-]{11})/);
             const vId = vIdMatch ? vIdMatch[1] : "";
@@ -510,10 +516,10 @@
 
     function escapeHtml(str) {
       return String(str || "")
-        .replace(/&/g, "&amp;")
+        .replace(/&/g, "&")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, """);
     }
 
     function renderAll() {
