@@ -1,894 +1,353 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Market & Muse - 統合ニュース＆マーケットリーダー</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マイ・ダッシュボード</title>
   <style>
     :root {
-      --bg-main: #f6f7f9;
-      --bg-sidebar: #ffffff;
-      --bg-card: #ffffff;
-      --bg-hover: #f0f2f5;
-      --text-primary: #1a1d20;
-      --text-secondary: #5f6672;
-      --border-color: #e2e6ec;
-      --accent: #2bb24c;
-      --accent-hover: #23963f;
-      --up-color: #d93025;
-      --down-color: #1a73e8;
-      --shadow: 0 1px 3px rgba(0,0,0,0.06);
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+      --danger: #ef4444;
     }
-    [data-theme="dark"] {
-      --bg-main: #121417;
-      --bg-sidebar: #1a1d21;
-      --bg-card: #1e2227;
-      --bg-hover: #282d34;
-      --text-primary: #e8eaed;
-      --text-secondary: #9aa0a6;
-      --border-color: #2f343c;
-      --accent: #34c759;
-      --accent-hover: #2db34e;
-      --up-color: #ff6b6b;
-      --down-color: #4dabf7;
-      --shadow: 0 1px 4px rgba(0,0,0,0.3);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
-      background: var(--bg-main);
-      color: var(--text-primary);
-      display: flex;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* サイドバー（Feedly風） */
-    .sidebar {
-      width: 260px;
-      background: var(--bg-sidebar);
-      border-right: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0; bottom: 0; left: 0;
-      z-index: 100;
-      transition: transform 0.25s ease;
-    }
-    .sidebar-header {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
       padding: 16px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-    .sidebar-header span { color: var(--accent); }
-    .add-btn-primary {
-      margin: 12px 14px;
-      padding: 10px 14px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .add-btn-primary:hover { background: var(--accent-hover); }
-    .nav-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 6px 8px;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.92rem;
-      color: var(--text-primary);
-      margin-bottom: 2px;
-    }
-    .nav-item:hover { background: var(--bg-hover); }
-    .nav-item.active {
-      background: rgba(43, 178, 76, 0.14);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .nav-section-title {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      padding: 14px 12px 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .badge {
-      background: var(--bg-hover);
-      color: var(--text-secondary);
-      font-size: 0.75rem;
-      padding: 2px 7px;
-      border-radius: 10px;
-    }
-    .source-subitem {
-      padding: 6px 12px 6px 26px;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-radius: 5px;
-    }
-    .source-subitem:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .del-source {
-      background: none; border: none; color: var(--text-secondary);
-      cursor: pointer; font-size: 0.85rem; padding: 0 4px;
-    }
-    .del-source:hover { color: var(--up-color); }
-
-    /* メインコンテンツ */
-    .main-wrapper {
-      margin-left: 260px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
     }
 
-    /* 上部ティッカーバー */
-    .ticker-bar {
-      background: var(--bg-sidebar);
-      border-bottom: 1px solid var(--border-color);
-      padding: 8px 16px;
-      display: flex;
-      gap: 18px;
-      overflow-x: auto;
-      white-space: nowrap;
-      font-size: 0.82rem;
-    }
-    .ticker-item { display: flex; align-items: center; gap: 6px; }
-    .ticker-name { font-weight: 600; }
-    .up { color: var(--up-color); font-weight: 600; }
-    .down { color: var(--down-color); font-weight: 600; }
-
-    /* ヘッダーバー */
-    .top-header {
-      background: var(--bg-sidebar);
-      border-bottom: 1px solid var(--border-color);
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .header-left { display: flex; align-items: center; gap: 10px; overflow-x: auto; }
-    .menu-toggle {
-      display: none;
-      background: none; border: 1px solid var(--border-color);
-      color: var(--text-primary); border-radius: 6px; padding: 6px 10px; cursor: pointer;
-    }
-    .tab-pill {
-      padding: 6px 13px;
-      border-radius: 18px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      font-size: 0.85rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .tab-pill.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      font-weight: 600;
-    }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      color: var(--text-primary);
-      padding: 6px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-    .icon-btn:hover { background: var(--bg-hover); }
-    .search-input {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-main);
-      color: var(--text-primary);
-      font-size: 0.85rem;
-      width: 170px;
-    }
-
-    /* コンテンツエリア */
-    .content-area {
-      padding: 20px;
-      max-width: 1200px;
-      width: 100%;
+    .container {
+      max-width: 960px;
       margin: 0 auto;
     }
 
-    /* マーケットセクション */
-    .market-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
-    }
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .panel-title { font-size: 1.05rem; font-weight: 700; }
-    .heatmap-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .hm-btn {
-      padding: 5px 11px;
-      font-size: 0.8rem;
-      border-radius: 5px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-main);
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-    .hm-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .tv-box {
-      width: 100%;
-      height: 400px;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border-color);
+    header {
       margin-bottom: 16px;
     }
 
-    /* ウォッチ銘柄テーブル */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border-color);
-      white-space: nowrap;
-    }
-    th { color: var(--text-secondary); font-weight: 600; background: var(--bg-main); }
-    .stock-add-bar {
-      display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;
-    }
-    .stock-add-bar input, .stock-add-bar select {
-      padding: 7px 10px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      background: var(--bg-main);
-      color: var(--text-primary);
-      font-size: 0.85rem;
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-main);
     }
 
-    /* ニュース・YouTubeストリーム */
-    .stream-header {
+    /* タブメニュー */
+    .tab-menu {
       display: flex;
-      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background-color: var(--card-bg);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
       align-items: center;
-      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    /* マーケット直通タブの装飾 */
+    .tab-btn.market-link {
+      background-color: #1e293b;
+      color: #38bdf8;
+      border-color: #38bdf8;
+    }
+
+    .tab-btn.market-link:hover {
+      background-color: #38bdf8;
+      color: #0f172a;
+    }
+
+    /* 登録フォーム */
+    .add-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 20px;
+      display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .stream-grid {
+
+    .add-box input {
+      flex: 1;
+      min-width: 180px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .add-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .add-btn {
+      background-color: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background-color: var(--accent-hover);
+      color: #fff;
+    }
+
+    /* リスト表示エリア */
+    .stream-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
     }
-    .stream-grid.list-view {
-      grid-template-columns: 1fr;
-    }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 9px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease;
-    }
-    .card:hover { transform: translateY(-2px); }
-    .card.read { opacity: 0.62; }
-    .card-thumb {
-      width: 100%;
-      height: 168px;
-      object-fit: cover;
-      background: #222;
-    }
-    .list-view .card { flex-direction: row; align-items: center; }
-    .list-view .card-thumb { width: 150px; height: 95px; flex-shrink: 0; }
-    .card-body { padding: 13px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-    .tag-cat {
-      background: rgba(43, 178, 76, 0.14);
-      color: var(--accent);
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-    .tag-yt {
-      background: rgba(217, 48, 37, 0.14);
-      color: var(--up-color);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 600;
-      line-height: 1.45;
-      margin-bottom: 10px;
-    }
-    .card-title a { color: var(--text-primary); text-decoration: none; }
-    .card-title a:hover { color: var(--accent); }
-    .card-footer {
+
+    .stream-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      padding-top: 8px;
-      border-top: 1px solid var(--border-color);
+      gap: 10px;
     }
-    .card-actions button {
-      background: none; border: none; cursor: pointer;
-      color: var(--text-secondary); margin-left: 8px; font-size: 0.85rem;
-    }
-    .card-actions button:hover { color: var(--accent); }
 
-    /* モーダル */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
-      display: none; align-items: center; justify-content: center; z-index: 200;
-      padding: 16px;
+    .stream-info {
+      overflow: hidden;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      width: 100%; max-width: 440px;
-      padding: 20px;
+
+    .stream-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      text-decoration: none;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .modal h3 { margin-bottom: 14px; font-size: 1.05rem; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.82rem; margin-bottom: 4px; color: var(--text-secondary); }
-    .form-group input, .form-group select {
-      width: 100%; padding: 8px 10px;
-      border: 1px solid var(--border-color);
+
+    .stream-title:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .stream-url {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .del-btn {
+      background: transparent;
+      color: var(--text-sub);
+      border: 1px solid var(--border);
       border-radius: 6px;
-      background: var(--bg-main);
-      color: var(--text-primary);
-      font-size: 0.9rem;
-    }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-    .btn-cancel {
-      padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-color);
-      background: var(--bg-main); color: var(--text-primary); cursor: pointer;
-    }
-    .btn-submit {
-      padding: 8px 16px; border-radius: 6px; border: none;
-      background: var(--accent); color: #fff; font-weight: 600; cursor: pointer;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    @media (max-width: 820px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .main-wrapper { margin-left: 0; }
-      .menu-toggle { display: inline-block; }
+    .del-btn:hover {
+      color: #fff;
+      background-color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .empty-msg {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 0;
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>マイ・ダッシュボード</h1>
+      <!-- タブメニュー -->
+      <nav class="tab-menu" id="tabMenu">
+        <button class="tab-btn active" data-tab="hinatazaka">日向坂</button>
+        <button class="tab-btn" data-tab="soccer">サッカー</button>
+        <button class="tab-btn" data-tab="carp">カープ</button>
+        <button class="tab-btn" data-tab="other">その他</button>
 
-  <!-- 左サイドバー -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div>📡 <span>Market & Muse</span></div>
-      <button class="icon-btn" onclick="toggleSidebar()" style="display:none;" id="closeSidebarBtn">✕</button>
-    </div>
-    <button class="add-btn-primary" onclick="openModal()">＋ チャンネル / RSSを追加</button>
-    <div class="nav-list" id="sidebarNav"></div>
-  </aside>
-
-  <!-- メインエリア -->
-  <div class="main-wrapper">
-    <!-- 上部ティッカー -->
-    <div class="ticker-bar">
-      <div class="ticker-item"><span class="ticker-name">🇯🇵 日経225</span> 57,484.78 <span class="down">-1.23%</span></div>
-      <div class="ticker-item"><span class="ticker-name">🇯🇵 TOPIX</span> 3,755.09 <span class="down">-0.81%</span></div>
-      <div class="ticker-item"><span class="ticker-name">🇺🇸 NYダウ</span> 47,713.51 <span class="down">-1.62%</span></div>
-      <div class="ticker-item"><span class="ticker-name">🇺🇸 NASDAQ</span> 23,106.43 <span class="down">-0.87%</span></div>
-      <div class="ticker-item"><span class="ticker-name">💱 USD/JPY</span> 161.91 <span class="up">+0.09%</span></div>
-      <div class="ticker-item"><span class="ticker-name">🥇 GOLD</span> 3,692.43 <span class="down">-0.30%</span></div>
-    </div>
-
-    <!-- ヘッダー＆カテゴリータブ -->
-    <header class="top-header">
-      <div class="header-left" id="categoryTabs">
-        <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
-      </div>
-      <div class="header-actions">
-        <input type="text" class="search-input" id="searchInput" placeholder="記事・動画を検索..." oninput="renderStream()" />
-        <button class="icon-btn" onclick="toggleViewMode()" title="表示切替">▤ 表示</button>
-        <button class="icon-btn" onclick="refreshAllFeeds()" title="更新">↻</button>
-        <button class="icon-btn" onclick="toggleTheme()" title="ダークモード">☾</button>
-      </div>
+        <!-- マーケットタブ：押したら直接外部サイト（日経225ヒートマップ等）を別タブで開く -->
+        <a href="https://sekai-kabuka.com/nikkei225.html" target="_blank" rel="noopener noreferrer" class="tab-btn market-link">
+          マーケット ↗
+        </a>
+      </nav>
     </header>
 
-    <!-- コンテンツ -->
-    <main class="content-area">
-      <!-- マーケットボード（すべて or マーケット選択時に表示） -->
-      <section class="market-panel" id="marketSection">
-        <div class="panel-header">
-          <div class="panel-title">📊 日本株・米国株 統合マーケットボード</div>
-          <div class="heatmap-tabs">
-            <button class="hm-btn active" onclick="loadHeatmap('NI225', this)">日経225</button>
-            <button class="hm-btn" onclick="loadHeatmap('AllJPN', this)">全日本株</button>
-            <button class="hm-btn" onclick="loadHeatmap('SPX500', this)">米国 S&P500</button>
-            <button class="hm-btn" onclick="loadHeatmap('NASDAQ100', this)">NASDAQ100</button>
-          </div>
-        </div>
-        <div class="tv-box" id="tvHeatmapContainer"></div>
+    <main>
+      <!-- 登録フォーム -->
+      <form class="add-box" id="addForm">
+        <input type="text" id="itemTitle" placeholder="タイトル（例：日向坂ちゃんねる）" required>
+        <input type="url" id="itemUrl" placeholder="URL（https://...）" required>
+        <button type="submit" class="add-btn">追加</button>
+      </form>
 
-        <!-- 個別株ウォッチテーブル -->
-        <div class="panel-title" style="font-size:0.95rem; margin-bottom:10px;">💼 日本株・米国株 ウォッチ＆保有銘柄</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>市場</th>
-                <th>銘柄名 / コード</th>
-                <th>区分</th>
-                <th>取得単価</th>
-                <th>現在値</th>
-                <th>騰落・損益</th>
-                <th>操作</th>
-              </tr>
-            </thead>
-            <tbody id="stockTableBody"></tbody>
-          </table>
-        </div>
-        <div class="stock-add-bar">
-          <select id="stMarket">
-            <option value="🇯🇵 日本株">🇯🇵 日本株</option>
-            <option value="🇺🇸 米国株">🇺🇸 米国株</option>
-          </select>
-          <input type="text" id="stName" placeholder="銘柄名 (例: トヨタ 7203)" />
-          <input type="text" id="stNote" placeholder="区分 (例: NISA / ウォッチ)" />
-          <input type="text" id="stBuy" placeholder="取得単価" style="width:100px;" />
-          <input type="text" id="stNow" placeholder="現在値" style="width:100px;" />
-          <input type="text" id="stDiff" placeholder="損益 (例: +5.2%)" style="width:110px;" />
-          <button class="btn-submit" onclick="addStock()">＋ 銘柄追加</button>
-        </div>
-      </section>
-
-      <!-- 統合ニュース＆YouTubeストリーム -->
-      <section>
-        <div class="stream-header">
-          <h2 style="font-size:1.05rem;" id="streamHeading">✨ 統合ストリーム（全登録ソース・YouTube・RSS）</h2>
-          <div style="display:flex; gap:8px;">
-            <button class="icon-btn" onclick="markAllRead()">✓ すべて既読にする</button>
-          </div>
-        </div>
-        <div class="stream-grid" id="streamGrid"></div>
-      </section>
+      <!-- 登録済みリスト -->
+      <div class="stream-list" id="streamList"></div>
     </main>
   </div>
 
-  <!-- ソース追加モーダル -->
-  <div class="modal-backdrop" id="addModal">
-    <div class="modal">
-      <h3>＋ YouTubeチャンネル / RSS・カテゴリー追加</h3>
-      <div class="form-group">
-        <label>種類</label>
-        <select id="srcType">
-          <option value="youtube">YouTube チャンネル（新着動画自動取得）</option>
-          <option value="rss">RSS フィード / ニュースサイト</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>チャンネル名 / 媒体名</label>
-        <input type="text" id="srcTitle" placeholder="例: 日向坂ちゃんねる / 広島カープ公式" />
-      </div>
-      <div class="form-group">
-        <label>カテゴリー（既存選択 または 新しいカテゴリー名を入力）</label>
-        <input type="text" id="srcCategory" list="catSuggestions" placeholder="例: 日向坂46, サッカー, 野球, マーケット" />
-        <datalist id="catSuggestions"></datalist>
-      </div>
-      <div class="form-group">
-        <label>YouTube チャンネルID（UC...）または RSS URL</label>
-        <input type="text" id="srcUrl" placeholder="例: UCR0V48DJyWUlEwyof442L1w または https://..." />
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
-        <button class="btn-submit" onclick="addSource()">追加して取得</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // 初期カテゴリーとデフォルトソース（ローカル保存対応）
-    const DEFAULT_SOURCES = [
-      { id: 's1', type: 'youtube', title: '日向坂ちゃんねる', category: '日向坂46', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCR0V48DJyWUlEwyof442L1w' },
-      { id: 's2', type: 'youtube', title: 'Jリーグ公式チャンネル', category: 'サッカー', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCWc-rilGwYtKk2Qg9N6f6gw' },
-      { id: 's3', type: 'youtube', title: 'DRAMATIC BASEBALL', category: '野球', url: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC444_017-W6_3y-fP2R0-dA' },
-      { id: 's4', type: 'rss', title: 'Yahoo!ニュース 経済', category: 'マーケット', url: 'https://news.yahoo.co.jp/rss/topics/business.xml' },
-      { id: 's5', type: 'rss', title: 'Yahoo!ニュース スポーツ', category: 'サッカー', url: 'https://news.yahoo.co.jp/rss/topics/sports.xml' }
-    ];
+    // 初期データ（ブラウザのlocalStorageに保存されます）
+    const DEFAULT_DATA = {
+      hinatazaka: [
+        { title: "日向坂ちゃんねる", url: "https://www.youtube.com/@hinatazakachannel" },
+        { title: "日向坂46 OFFICIAL YouTube CHANNEL", url: "https://www.youtube.com/@46officialyoutubechannel99" }
+      ],
+      soccer: [
+        { title: "サンフレッチェ広島公式チャンネル", url: "https://www.youtube.com/@sanfreccehiroshima" }
+      ],
+      carp: [
+        { title: "広島東洋カープ公式チャンネル", url: "https://www.youtube.com/@carp_official" }
+      ],
+      other: []
+    };
 
-    const DEFAULT_STOCKS = [
-      { market: '🇯🇵 日本株', name: '信越化学工業 (4063)', note: '半導体・化学 / NISA', buy: '¥4,994', now: '¥5,749', diff: '+15.12%' },
-      { market: '🇯🇵 日本株', name: 'NTT (9432)', note: '通信・高配当 / NISA', buy: '¥155.0', now: '¥175.7', diff: '+13.35%' },
-      { market: '🇯🇵 日本株', name: '楽天グループ (4755)', note: 'IT・モバイル / NISA', buy: '¥900.0', now: '¥541.6', diff: '-39.82%' },
-      { market: '🇺🇸 米国株', name: 'NVIDIA (NVDA)', note: 'AI・半導体', buy: 'ウォッチ', now: '確認中', diff: '---' },
-      { market: '🇺🇸 米国株', name: 'Apple (AAPL)', note: 'テック・コア', buy: 'ウォッチ', now: '確認中', diff: '---' }
-    ];
+    const STORAGE_KEY = "my_custom_dashboard_v1";
+    let currentTab = "hinatazaka";
+    let dashboardData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_DATA;
 
-    let sources = JSON.parse(localStorage.getItem('mm_sources')) || DEFAULT_SOURCES;
-    let stocks = JSON.parse(localStorage.getItem('mm_stocks')) || DEFAULT_STOCKS;
-    let readIds = JSON.parse(localStorage.getItem('mm_read')) || [];
-    let bookmarks = JSON.parse(localStorage.getItem('mm_bookmarks')) || [];
-    let allItems = [];
-    let activeFilter = 'ALL'; // ALL, BOOKMARK, MARKET, またはカテゴリー名
-    let isListView = false;
+    const tabButtons = document.querySelectorAll(".tab-btn[data-tab]");
+    const streamList = document.getElementById("streamList");
+    const addForm = document.getElementById("addForm");
+    const itemTitleInput = document.getElementById("itemTitle");
+    const itemUrlInput = document.getElementById("itemUrl");
 
-    function saveState() {
-      localStorage.setItem('mm_sources', JSON.stringify(sources));
-      localStorage.setItem('mm_stocks', JSON.stringify(stocks));
-      localStorage.setItem('mm_read', JSON.stringify(readIds));
-      localStorage.setItem('mm_bookmarks', JSON.stringify(bookmarks));
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dashboardData));
     }
 
-    // TradingView ヒートマップ読み込み
-    function loadHeatmap(sourceId, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('.hm-btn').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
-      const container = document.getElementById('tvHeatmapContainer');
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      container.innerHTML = '';
-      const script = document.createElement('script');
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js';
-      script.async = true;
-      script.innerHTML = JSON.stringify({
-        exchanges: [],
-        dataSource: sourceId,
-        grouping: "sector",
-        blockSize: "market_cap_basic",
-        blockColor: "change",
-        locale: "ja",
-        symbolUrl: "",
-        colorTheme: isDark ? "dark" : "light",
-        hasTopBar: false,
-        isDataSetEnabled: false,
-        isZoomEnabled: true,
-        hasSymbolTooltip: true,
-        width: "100%",
-        height: "100%"
-      });
-      container.appendChild(script);
-    }
+    function renderList() {
+      const items = dashboardData[currentTab] || [];
+      streamList.innerHTML = "";
 
-    // 銘柄テーブル描画
-    function renderStocks() {
-      const tbody = document.getElementById('stockTableBody');
-      tbody.innerHTML = stocks.map((s, idx) => {
-        const cls = s.diff.startsWith('+') ? 'up' : (s.diff.startsWith('-') ? 'down' : '');
-        return `<tr>
-          <td>${s.market}</td>
-          <td><strong>${s.name}</strong></td>
-          <td>${s.note}</td>
-          <td>${s.buy}</td>
-          <td>${s.now}</td>
-          <td class="${cls}">${s.diff}</td>
-          <td><button class="del-source" onclick="removeStock(${idx})">削除</button></td>
-        </tr>`;
-      }).join('');
-    }
-
-    function addStock() {
-      const market = document.getElementById('stMarket').value;
-      const name = document.getElementById('stName').value.trim();
-      const note = document.getElementById('stNote').value.trim() || 'ウォッチ';
-      const buy = document.getElementById('stBuy').value.trim() || '---';
-      const now = document.getElementById('stNow').value.trim() || '---';
-      const diff = document.getElementById('stDiff').value.trim() || '---';
-      if (!name) return;
-      stocks.push({ market, name, note, buy, now, diff });
-      saveState();
-      renderStocks();
-      ['stName','stNote','stBuy','stNow','stDiff'].forEach(id => document.getElementById(id).value = '');
-    }
-
-    function removeStock(idx) {
-      stocks.splice(idx, 1);
-      saveState();
-      renderStocks();
-    }
-
-    // RSS / YouTube フィード取得（rss2json経由）
-    async function fetchFeed(src) {
-      try {
-        const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}`;
-        const res = await fetch(api);
-        const data = await res.json();
-        if (data.status !== 'ok' || !data.items) return [];
-        return data.items.map(item => {
-          let thumb = item.thumbnail || '';
-          if (!thumb && src.type === 'youtube' && item.link) {
-            const m = item.link.match(/v=([^&]+)/);
-            if (m) thumb = `https://i.ytimg.com/vi/${m[1]}/mqdefault.jpg`;
-          }
-          return {
-            id: item.guid || item.link,
-            sourceId: src.id,
-            sourceTitle: src.title,
-            category: src.category,
-            type: src.type,
-            title: item.title,
-            link: item.link,
-            pubDate: item.pubDate,
-            thumb
-          };
-        });
-      } catch (e) {
-        return [];
-      }
-    }
-
-    async function refreshAllFeeds() {
-      const grid = document.getElementById('streamGrid');
-      grid.innerHTML = '<div style="padding:20px; color:var(--text-secondary);">最新フィード・YouTubeを取得中...</div>';
-      const results = await Promise.all(sources.map(fetchFeed));
-      allItems = results.flat().sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-      renderNavigation();
-      renderStream();
-    }
-
-    // サイドバー＆上部タブ構築
-    function renderNavigation() {
-      const categories = [...new Set(sources.map(s => s.category))];
-      const unreadCount = allItems.filter(i => !readIds.includes(i.id)).length;
-
-      // 上部タブ
-      const tabsEl = document.getElementById('categoryTabs');
-      const fixedTabs = [
-        { key: 'ALL', label: 'すべて' },
-        { key: 'MARKET', label: '💹 マーケット' },
-        ...categories.map(c => ({ key: c, label: c })),
-        { key: 'BOOKMARK', label: `🔖 あとで読む (${bookmarks.length})` }
-      ];
-      tabsEl.innerHTML = `<button class="menu-toggle" onclick="toggleSidebar()">☰</button>` +
-        fixedTabs.map(t => `<button class="tab-pill ${activeFilter === t.key ? 'active' : ''}" onclick="setFilter('${t.key}')">${t.label}</button>`).join('');
-
-      // サイドバー
-      const navEl = document.getElementById('sidebarNav');
-      let html = `
-        <div class="nav-item ${activeFilter === 'ALL' ? 'active' : ''}" onclick="setFilter('ALL')">
-          <span>📥 すべての記事・動画</span><span class="badge">${unreadCount}</span>
-        </div>
-        <div class="nav-item ${activeFilter === 'MARKET' ? 'active' : ''}" onclick="setFilter('MARKET')">
-          <span>📊 マーケットボード</span>
-        </div>
-        <div class="nav-item ${activeFilter === 'BOOKMARK' ? 'active' : ''}" onclick="setFilter('BOOKMARK')">
-          <span>🔖 あとで読む</span><span class="badge">${bookmarks.length}</span>
-        </div>
-        <div class="nav-section-title"><span>カテゴリー・登録ソース</span></div>
-      `;
-
-      categories.forEach(cat => {
-        const catSources = sources.filter(s => s.category === cat);
-        const catCount = allItems.filter(i => i.category === cat && !readIds.includes(i.id)).length;
-        html += `
-          <div class="nav-item ${activeFilter === cat ? 'active' : ''}" onclick="setFilter('${cat}')">
-            <span>📁 ${cat}</span><span class="badge">${catCount}</span>
-          </div>
-        `;
-        catSources.forEach(src => {
-          html += `
-            <div class="source-subitem">
-              <span>${src.type === 'youtube' ? '▶️' : '📰'} ${src.title}</span>
-              <button class="del-source" onclick="deleteSource('${src.id}', event)" title="削除">✕</button>
-            </div>
-          `;
-        });
-      });
-
-      navEl.innerHTML = html;
-
-      // モーダル候補更新
-      document.getElementById('catSuggestions').innerHTML = categories.map(c => `<option value="${c}">`).join('');
-    }
-
-    function setFilter(key) {
-      activeFilter = key;
-      document.getElementById('marketSection').style.display = (key === 'ALL' || key === 'MARKET') ? 'block' : 'none';
-      const headingMap = {
-        'ALL': '✨ 統合ストリーム（全登録ソース・YouTube・RSS）',
-        'MARKET': '💹 マーケット関連ニュース',
-        'BOOKMARK': '🔖 あとで読むリスト'
-      };
-      document.getElementById('streamHeading').textContent = headingMap[key] || `📁 ${key} の最新ストリーム`;
-      renderNavigation();
-      renderStream();
-      if (window.innerWidth <= 820) document.getElementById('sidebar').classList.remove('open');
-    }
-
-    // ストリーム描画
-    function renderStream() {
-      const q = document.getElementById('searchInput').value.toLowerCase();
-      let filtered = allItems;
-
-      if (activeFilter === 'BOOKMARK') {
-        filtered = filtered.filter(i => bookmarks.includes(i.id));
-      } else if (activeFilter === 'MARKET') {
-        filtered = filtered.filter(i => i.category === 'マーケット');
-      } else if (activeFilter !== 'ALL') {
-        filtered = filtered.filter(i => i.category === activeFilter);
-      }
-
-      if (q) {
-        filtered = filtered.filter(i => i.title.toLowerCase().includes(q) || i.sourceTitle.toLowerCase().includes(q));
-      }
-
-      const grid = document.getElementById('streamGrid');
-      grid.className = isListView ? 'stream-grid list-view' : 'stream-grid';
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div style="padding:24px; color:var(--text-secondary);">該当する記事・動画がありません。左上の「＋ チャンネル / RSSを追加」から自由に登録できます。</div>';
+      if (items.length === 0) {
+        streamList.innerHTML = '<div class="empty-msg">まだ登録がありません。上のフォームから追加できます。</div>';
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
-        const isRead = readIds.includes(item.id);
-        const isSaved = bookmarks.includes(item.id);
-        const dateStr = item.pubDate ? item.pubDate.slice(0, 16) : '';
-        return `
-          <article class="card ${isRead ? 'read' : ''}">
-            ${item.thumb ? `<a href="${item.link}" target="_blank" onclick="markRead('${item.id}')"><img class="card-thumb" src="${item.thumb}" alt="" loading="lazy"></a>` : ''}
-            <div class="card-body">
-              <div>
-                <div class="card-meta">
-                  <span class="tag-cat">${item.category}</span>
-                  ${item.type === 'youtube' ? '<span class="tag-yt">YouTube</span>' : ''}
-                  <span>${item.sourceTitle}</span>
-                </div>
-                <h3 class="card-title">
-                  <a href="${item.link}" target="_blank" onclick="markRead('${item.id}')">${item.title}</a>
-                </h3>
-              </div>
-              <div class="card-footer">
-                <span>${dateStr}</span>
-                <div class="card-actions">
-                  <button onclick="toggleBookmark('${item.id}')" title="あとで読む">${isSaved ? '🔖 保存済' : '🔖 保存'}</button>
-                  <button onclick="markRead('${item.id}')" title="既読にする">✓ 既読</button>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
+      items.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "stream-card";
 
-    function markRead(id) {
-      if (!readIds.includes(id)) {
-        readIds.push(id);
-        saveState();
-        renderNavigation();
-        renderStream();
-      }
-    }
+        const info = document.createElement("div");
+        info.className = "stream-info";
 
-    function markAllRead() {
-      allItems.forEach(i => { if (!readIds.includes(i.id)) readIds.push(i.id); });
-      saveState();
-      renderNavigation();
-      renderStream();
-    }
+        const link = document.createElement("a");
+        link.className = "stream-title";
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = item.title;
 
-    function toggleBookmark(id) {
-      if (bookmarks.includes(id)) {
-        bookmarks = bookmarks.filter(b => b !== id);
-      } else {
-        bookmarks.push(id);
-      }
-      saveState();
-      renderNavigation();
-      renderStream();
-    }
+        const urlText = document.createElement("div");
+        urlText.className = "stream-url";
+        urlText.textContent = item.url;
 
-    // ソース追加・削除
-    function openModal() { document.getElementById('addModal').classList.add('open'); }
-    function closeModal() { document.getElementById('addModal').classList.remove('open'); }
+        info.appendChild(link);
+        info.appendChild(urlText);
 
-    function addSource() {
-      const type = document.getElementById('srcType').value;
-      const title = document.getElementById('srcTitle').value.trim();
-      const category = document.getElementById('srcCategory').value.trim() || 'その他';
-      let url = document.getElementById('srcUrl').value.trim();
+        const delBtn = document.createElement("button");
+        delBtn.className = "del-btn";
+        delBtn.textContent = "削除";
+        delBtn.onclick = () => {
+          dashboardData[currentTab].splice(index, 1);
+          saveData();
+          renderList();
+        };
 
-      if (!title || !url) {
-        alert('チャンネル名とIDまたはURLを入力してください');
-        return;
-      }
-
-      if (type === 'youtube' && !url.startsWith('http')) {
-        url = `https://www.youtube.com/feeds/videos.xml?channel_id=${url}`;
-      }
-
-      sources.push({
-        id: 's_' + Date.now(),
-        type,
-        title,
-        category,
-        url
+        card.appendChild(info);
+        card.appendChild(delBtn);
+        streamList.appendChild(card);
       });
-      saveState();
-      closeModal();
-      ['srcTitle','srcCategory','srcUrl'].forEach(id => document.getElementById(id).value = '');
-      refreshAllFeeds();
     }
 
-    function deleteSource(id, e) {
-      e.stopPropagation();
-      if (!confirm('このソースを削除しますか？')) return;
-      sources = sources.filter(s => s.id !== id);
-      saveState();
-      refreshAllFeeds();
-    }
+    // タブ切り替え処理（マーケットは<a>タグなのでJSを介さず直接リンクを開く）
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        renderList();
+      });
+    });
 
-    function toggleViewMode() {
-      isListView = !isListView;
-      renderStream();
-    }
+    // 新規登録処理
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = itemTitleInput.value.trim();
+      const url = itemUrlInput.value.trim();
+      if (!title || !url) return;
 
-    function toggleTheme() {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      loadHeatmap(document.querySelector('.hm-btn.active')?.textContent === '全日本株' ? 'AllJPN' : 'NI225');
-    }
+      if (!dashboardData[currentTab]) {
+        dashboardData[currentTab] = [];
+      }
+      dashboardData[currentTab].push({ title, url });
+      saveData();
+      renderList();
 
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('open');
-    }
+      itemTitleInput.value = "";
+      itemUrlInput.value = "";
+    });
 
-    // 初期化
-    renderStocks();
-    loadHeatmap('NI225');
-    refreshAllFeeds();
+    // 初期表示
+    renderList();
   </script>
 </body>
 </html>
