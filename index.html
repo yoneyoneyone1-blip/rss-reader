@@ -13,6 +13,7 @@
       --accent: #38bdf8;
       --border: #334155;
       --danger: #ef4444;
+      --sidebar-width: 320px;
     }
     * { box-sizing: border-box; }
     body {
@@ -20,142 +21,102 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
       background: var(--bg);
       color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
     }
     header {
-      padding: 14px 20px;
+      padding: 12px 20px;
       background: #020617;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
-    .tabs {
+    .header-left {
       display: flex;
-      gap: 8px;
-      padding: 12px 20px;
-      background: #0b1120;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
       align-items: center;
+      gap: 12px;
     }
-    .tab-btn {
+    .menu-btn {
       background: var(--card);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 0.9rem;
       white-space: nowrap;
-      transition: 0.15s;
     }
     .tab-btn.active {
-      background: var(--accent);
-      color: #020617;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
       font-weight: bold;
-      border-color: var(--accent);
     }
     .add-tab-btn {
       background: transparent;
       color: var(--accent);
       border: 1px dashed var(--accent);
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
       font-size: 0.85rem;
       white-space: nowrap;
     }
-    main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 18px;
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-    .panel-header {
+    .header-right {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .input-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    input[type="text"] {
-      flex: 1;
-      min-width: 240px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #0f172a;
-      color: var(--text);
-      font-size: 0.95rem;
+      gap: 10px;
     }
     button.primary {
       background: var(--accent);
       color: #020617;
       border: none;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
       font-weight: bold;
       cursor: pointer;
+      white-space: nowrap;
     }
-    button.danger {
-      background: transparent;
-      color: var(--danger);
-      border: 1px solid var(--danger);
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 0.8rem;
+    button.primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
-    .channel-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .channel-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #0f172a;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-    .channel-chip button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 1rem;
-      padding: 0;
-      line-height: 1;
-    }
-    .channel-chip button:hover {
-      color: var(--danger);
+    main {
+      flex: 1;
+      padding: 20px;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
     }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px;
+      gap: 18px;
     }
     .card {
       background: var(--card);
@@ -204,46 +165,177 @@
       color: var(--muted);
       margin-top: auto;
     }
-    .status {
+    /* スライド式サイドメニュー */
+    #sidebarOverlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 200;
+      display: none;
+    }
+    #sidebarOverlay.active {
+      display: block;
+    }
+    aside {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      max-width: 90vw;
+      background: #0f172a;
+      border-right: 1px solid var(--border);
+      z-index: 201;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    aside.active {
+      transform: translateX(0);
+    }
+    .sidebar-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .sidebar-content {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .hint-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .channel-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .channel-item span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .channel-item button {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    .status-msg {
       color: var(--muted);
       font-size: 0.9rem;
-      padding: 20px 0;
       text-align: center;
+      padding: 30px 10px;
+      grid-column: 1 / -1;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>📺 マイ情報ダッシュボード</h1>
-    <button class="tab-btn" onclick="loadCurrentTabVideos(true)">🔄 最新情報に更新</button>
+    <div class="header-left">
+      <button class="menu-btn" onclick="toggleSidebar(true)" title="チャンネル管理を開く">☰</button>
+      <h1>📺 マイ情報ダッシュボード</h1>
+    </div>
+    <nav class="tabs" id="tabBar"></nav>
+    <div class="header-right">
+      <button class="primary" onclick="loadCurrentTabVideos()">🔄 更新</button>
+    </div>
   </header>
 
-  <nav class="tabs" id="tabBar"></nav>
-
-  <main>
-    <section class="panel">
-      <div class="panel-header">
-        <strong id="currentTabTitle">チャンネル管理</strong>
-        <button class="danger" id="deleteTabBtn" onclick="deleteCurrentTab()">このタブを削除</button>
-      </div>
-      <div class="input-row">
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <strong id="sidebarTitle">チャンネル管理</strong>
+      <button class="close-btn" onclick="toggleSidebar(false)">×</button>
+    </div>
+    <div class="sidebar-content">
+      <div>
+        <div class="section-title" id="currentTabManage">このタブに新規追加</div>
         <input
           type="text"
           id="channelUrlInput"
-          placeholder="YouTubeのチャンネルURLをそのまま貼り付け（表示名の入力は不要です）"
+          placeholder="YouTubeのURLをそのまま貼り付け"
+          oninput="previewChannelNameFromInput()"
         />
-        <button class="primary" id="addChannelBtn" onclick="addChannel()">追加</button>
+        <input
+          type="text"
+          id="channelNameInput"
+          placeholder="表示名（空欄なら自動でチャンネル名が入ります）"
+        />
+        <button class="primary" id="addBtn" style="width: 100%;" onclick="addChannel()">＋ フィードに追加</button>
+        <div class="hint-text" id="resolveHint">※ チャンネルURLや動画URLを貼るだけで名前も自動取得します。</div>
       </div>
-      <div class="channel-list" id="channelList"></div>
-    </section>
 
-    <div id="statusArea" class="status"></div>
+      <div>
+        <div class="section-title">登録チャンネル一覧</div>
+        <div class="channel-list" id="channelList"></div>
+      </div>
+
+      <div style="margin-top: auto;">
+        <button
+          class="tab-btn"
+          style="color: var(--danger); border: 1px solid var(--danger); width: 100%;"
+          onclick="deleteCurrentTab()"
+        >
+          このカテゴリータブを削除
+        </button>
+      </div>
+    </div>
+  </aside>
+  <div id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+
+  <main>
     <section class="grid" id="videoGrid"></section>
   </main>
 
   <script>
-    const STORAGE_KEY = "my_youtube_dashboard_v2";
-
+    const STORAGE_KEY = "my_youtube_dashboard_v3";
     const DEFAULT_DATA = {
       tabs: [
         { id: "carp", name: "カープ", channels: [] },
@@ -255,6 +347,7 @@
     };
 
     let state = loadState();
+    let previewTimer = null;
 
     function loadState() {
       try {
@@ -277,6 +370,11 @@
       return state.tabs.find(t => t.id === state.activeTabId) || state.tabs[0];
     }
 
+    function toggleSidebar(show) {
+      document.getElementById("sidebar").classList.toggle("active", show);
+      document.getElementById("sidebarOverlay").classList.toggle("active", show);
+    }
+
     function renderTabs() {
       const bar = document.getElementById("tabBar");
       bar.innerHTML = "";
@@ -296,7 +394,7 @@
       addBtn.className = "add-tab-btn";
       addBtn.textContent = "＋ タブ追加";
       addBtn.onclick = () => {
-        const name = prompt("新しいタブ名を入力してください（例：政治経済、登山など）");
+        const name = prompt("新しいタブ名を入力してください");
         if (!name || !name.trim()) return;
         const id = "tab_" + Date.now();
         state.tabs.push({ id, name: name.trim(), channels: [] });
@@ -307,29 +405,35 @@
       bar.appendChild(addBtn);
     }
 
-    function renderChannelList() {
+    function renderSidebar() {
       const tab = getActiveTab();
-      document.getElementById("currentTabTitle").textContent = `「${tab.name}」の登録チャンネル`;
-      document.getElementById("deleteTabBtn").style.display = state.tabs.length > 1 ? "inline-block" : "none";
+      document.getElementById("sidebarTitle").textContent = `${tab.name}の管理`;
+      document.getElementById("currentTabManage").textContent = `「${tab.name}」に追加`;
 
       const list = document.getElementById("channelList");
       list.innerHTML = "";
-
       if (tab.channels.length === 0) {
-        list.innerHTML = '<span style="color: var(--muted); font-size: 0.85rem;">まだチャンネルが登録されていません。上の欄にURLを貼り付けて追加してください。</span>';
+        list.innerHTML = '<div style="color: var(--muted); font-size: 0.85rem;">チャンネルがありません</div>';
         return;
       }
-
       tab.channels.forEach((ch, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "channel-chip";
-        const label = ch.name || ch.channelId || ch.rawUrl;
-        chip.innerHTML = `
-          <span>${escapeHtml(label)}</span>
-          <button title="削除" onclick="removeChannel(${idx})">×</button>
+        const item = document.createElement("div");
+        item.className = "channel-item";
+        const displayName = ch.name || ch.channelId || ch.rawUrl;
+        item.innerHTML = `
+          <span title="${escapeHtml(displayName)}">${escapeHtml(displayName)}</span>
+          <button onclick="removeChannel(${idx})">削除</button>
         `;
-        list.appendChild(chip);
+        list.appendChild(item);
       });
+    }
+
+    function removeChannel(idx) {
+      const tab = getActiveTab();
+      tab.channels.splice(idx, 1);
+      saveState();
+      renderSidebar();
+      loadCurrentTabVideos();
     }
 
     function deleteCurrentTab() {
@@ -339,18 +443,76 @@
       state.tabs = state.tabs.filter(t => t.id !== tab.id);
       state.activeTabId = state.tabs[0].id;
       saveState();
+      toggleSidebar(false);
       renderAll();
     }
 
-    function removeChannel(index) {
-      const tab = getActiveTab();
-      tab.channels.splice(index, 1);
-      saveState();
-      renderChannelList();
-      loadCurrentTabVideos();
+    function previewChannelNameFromInput() {
+      clearTimeout(previewTimer);
+      const urlVal = document.getElementById("channelUrlInput").value.trim();
+      const nameInput = document.getElementById("channelNameInput");
+      const hint = document.getElementById("resolveHint");
+
+      if (!urlVal) {
+        hint.textContent = "※ チャンネルURLや動画URLを貼るだけで名前も自動取得します。";
+        return;
+      }
+
+      previewTimer = setTimeout(async () => {
+        hint.textContent = "チャンネル名を確認中...";
+        try {
+          const info = await resolveChannelInfo(urlVal);
+          if (info.name && !nameInput.value.trim()) {
+            nameInput.value = info.name;
+          }
+          hint.textContent = info.name
+            ? `取得完了：「${info.name}」`
+            : "※ 登録時にフィードから名前を自動取得します。";
+        } catch (e) {
+          hint.textContent = "※ 登録時にフィードから名前を自動取得します。";
+        }
+      }, 500);
     }
 
-    // URLからチャンネルIDやハンドルを抽出し、自動解決する
+    async function addChannel() {
+      const urlInput = document.getElementById("channelUrlInput");
+      const nameInput = document.getElementById("channelNameInput");
+      const addBtn = document.getElementById("addBtn");
+      const hint = document.getElementById("resolveHint");
+
+      const val = urlInput.value.trim();
+      if (!val) return;
+
+      addBtn.disabled = true;
+      addBtn.textContent = "取得中...";
+
+      try {
+        const info = await resolveChannelInfo(val);
+        const manualName = nameInput.value.trim();
+        if (manualName) {
+          info.name = manualName;
+        }
+
+        const tab = getActiveTab();
+        if (tab.channels.some(c => c.channelId === info.channelId)) {
+          alert(`「${info.name}」はすでに登録されています。`);
+        } else {
+          tab.channels.push(info);
+          saveState();
+          urlInput.value = "";
+          nameInput.value = "";
+          hint.textContent = "※ チャンネルURLや動画URLを貼るだけで名前も自動取得します。";
+          renderSidebar();
+          await loadCurrentTabVideos();
+        }
+      } catch (e) {
+        alert("チャンネルの読み込みに失敗しました。URLを確認してください。");
+      } finally {
+        addBtn.disabled = false;
+        addBtn.textContent = "＋ フィードに追加";
+      }
+    }
+
     async function resolveChannelInfo(input) {
       const trimmed = input.trim();
       let channelId = null;
@@ -358,92 +520,101 @@
 
       if (/^UC[\w-]{22}$/.test(trimmed)) {
         channelId = trimmed;
-        targetUrl = `https://www.youtube.com/channel/${channelId}`;
+        targetUrl = "https://www.youtube.com/channel/" + channelId;
       } else {
         try {
-          const urlObj = new URL(trimmed.startsWith("http") ? trimmed : `https://www.youtube.com/${trimmed.replace(/^\/+/, "")}`);
+          const normalized = trimmed.startsWith("http")
+            ? trimmed
+            : "https://www.youtube.com/" + trimmed.replace(/^\/+/, "");
+          const urlObj = new URL(normalized);
           targetUrl = urlObj.toString();
-          const pathMatch = urlObj.pathname.match(/\/channel\/(UC[\w-]{22})/);
-          if (pathMatch) {
-            channelId = pathMatch[1];
+
+          const channelMatch = urlObj.pathname.match(/\/channel\/(UC[\w-]{22})/);
+          if (channelMatch) {
+            channelId = channelMatch[1];
+          }
+          const feedId = urlObj.searchParams.get("channel_id");
+          if (!channelId && feedId && /^UC[\w-]{22}$/.test(feedId)) {
+            channelId = feedId;
           }
         } catch (e) {}
       }
 
-      // すでにUC形式のチャンネルIDが分かっている場合はRSSから直接チャンネル名を取得
-      if (channelId) {
-        const name = await fetchChannelTitleFromRss(channelId);
-        return { channelId, name: name || channelId, rawUrl: targetUrl };
-      }
+      let name = "";
 
-      // @ハンドルやカスタムURLの場合はページHTMLからchannelIdとタイトルを取得
-      const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
-      const res = await fetch(proxyUrl);
-      if (!res.ok) throw new Error("チャンネルページの取得に失敗しました");
-      const data = await res.json();
-      const html = data.contents || "";
-
-      const idMatch = html.match(/"channelId":"(UC[\w-]{22})"/) || html.match(/channel_id=(UC[\w-]{22})/);
-      if (!idMatch) {
-        throw new Error("URLからチャンネルIDを特定できませんでした。チャンネルのトップページURLを貼ってください。");
-      }
-      channelId = idMatch[1];
-
-      let title = "";
-      const ogTitleMatch = html.match(/<meta property="og:title" content="([^"]+)"/);
-      if (ogTitleMatch) {
-        title = decodeHtmlEntities(ogTitleMatch[1]);
-      }
-      if (!title) {
-        title = await fetchChannelTitleFromRss(channelId);
-      }
-
-      return { channelId, name: title || channelId, rawUrl: targetUrl };
-    }
-
-    async function fetchChannelTitleFromRss(channelId) {
+      // 1. oEmbed APIでチャンネル名を高速取得（動画URL・ハンドルURL・チャンネルURL対応）
       try {
-        const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
-        const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-        const res = await fetch(apiUrl);
-        const data = await res.json();
-        if (data && data.feed && data.feed.title) {
-          return data.feed.title;
+        const oembedRes = await fetch(
+          "https://www.youtube.com/oembed?format=json&url=" + encodeURIComponent(targetUrl)
+        );
+        if (oembedRes.ok) {
+          const oembedData = await oembedRes.json();
+          if (oembedData.author_name) {
+            name = oembedData.author_name;
+          }
+          if (!channelId && oembedData.author_url) {
+            const authorMatch = oembedData.author_url.match(/\/channel\/(UC[\w-]{22})/);
+            if (authorMatch) channelId = authorMatch[1];
+          }
         }
       } catch (e) {}
-      return "";
+
+      // 2. channelIdが分かっていればRSSから正式名を取得
+      if (channelId) {
+        const rssTitle = await fetchTitleFromRss(channelId);
+        if (rssTitle) name = rssTitle;
+      } else {
+        // 3. @ハンドルや動画URLからUC...のchannelIdをページHTML経由で抽出
+        const proxies = [
+          "https://api.allorigins.win/get?url=" + encodeURIComponent(targetUrl),
+          "https://corsproxy.io/?" + encodeURIComponent(targetUrl)
+        ];
+        for (const proxyUrl of proxies) {
+          try {
+            const res = await fetch(proxyUrl);
+            if (!res.ok) continue;
+            const text = await res.text();
+            let html = text;
+            try {
+              const json = JSON.parse(text);
+              if (json && json.contents) html = json.contents;
+            } catch (e) {}
+
+            const idMatch =
+              html.match(/"channelId":"(UC[\w-]{22})"/) ||
+              html.match(/"externalId":"(UC[\w-]{22})"/) ||
+              html.match(/channel_id=(UC[\w-]{22})/);
+            if (idMatch) {
+              channelId = idMatch[1];
+              const rssTitle = await fetchTitleFromRss(channelId);
+              if (rssTitle) name = rssTitle;
+              break;
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (!channelId) {
+        throw new Error("チャンネルIDを特定できませんでした");
+      }
+
+      return {
+        channelId,
+        name: name || channelId,
+        rawUrl: targetUrl
+      };
     }
 
-    async function addChannel() {
-      const inputEl = document.getElementById("channelUrlInput");
-      const btn = document.getElementById("addChannelBtn");
-      const val = inputEl.value.trim();
-      if (!val) return;
-
-      btn.disabled = true;
-      btn.textContent = "取得中...";
-      setStatus("チャンネル情報を自動取得しています...");
-
+    async function fetchTitleFromRss(channelId) {
       try {
-        const info = await resolveChannelInfo(val);
-        const tab = getActiveTab();
-
-        if (tab.channels.some(c => c.channelId === info.channelId)) {
-          alert(`「${info.name}」はすでにこのタブに登録されています。`);
-        } else {
-          tab.channels.push(info);
-          saveState();
-          inputEl.value = "";
-          renderChannelList();
-          await loadCurrentTabVideos();
-        }
-      } catch (err) {
-        alert(err.message || "チャンネルの追加に失敗しました。URLを確認してください。");
-        setStatus("");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "追加";
-      }
+        const rss = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+        const res = await fetch(
+          "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss)
+        );
+        const data = await res.json();
+        if (data && data.feed && data.feed.title) return data.feed.title;
+      } catch (e) {}
+      return "";
     }
 
     async function loadCurrentTabVideos() {
@@ -452,82 +623,86 @@
       grid.innerHTML = "";
 
       if (tab.channels.length === 0) {
-        setStatus("表示する動画がありません。上の入力欄にYouTubeチャンネルのURLを貼って追加してください。");
+        grid.innerHTML =
+          '<div class="status-msg">左上の「☰」からチャンネルを追加してください。</div>';
         return;
       }
 
-      setStatus("最新動画を読み込み中...");
+      grid.innerHTML = '<div class="status-msg">最新動画を読み込み中...</div>';
 
-      try {
-        const results = await Promise.all(
-          tab.channels.map(async (ch) => {
-            const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${ch.channelId}`;
-            const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
-            const res = await fetch(apiUrl);
+      const results = await Promise.all(
+        tab.channels.map(async ch => {
+          try {
+            const rss = `https://www.youtube.com/feeds/videos.xml?channel_id=${ch.channelId}`;
+            const res = await fetch(
+              "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss)
+            );
             const data = await res.json();
             if (data.status !== "ok" || !Array.isArray(data.items)) return [];
 
-            // もし保存されている名前がIDのままなら、フィードの正式なチャンネル名で自動更新
+            // 名前がIDのままになっていたらフィードの正式タイトルで自動更新
             if (data.feed && data.feed.title && (!ch.name || ch.name.startsWith("UC"))) {
               ch.name = data.feed.title;
               saveState();
-              renderChannelList();
+              renderSidebar();
             }
 
-            const channelName = (data.feed && data.feed.title) || ch.name || ch.channelId;
-            return data.items.slice(0, 6).map(item => {
-              const videoIdMatch = (item.guid || item.link || "").match(/(?:yt:video:|v=)([\w-]{11})/);
-              const videoId = videoIdMatch ? videoIdMatch[1] : "";
+            const channelName = (data.feed && data.feed.title) || ch.name;
+            return data.items.map(item => {
+              const vIdMatch = (item.guid || item.link || "").match(/(?:yt:video:|v=)([\w-]{11})/);
+              const vId = vIdMatch ? vIdMatch[1] : "";
               return {
                 title: item.title,
                 link: item.link,
                 pubDate: item.pubDate,
                 channelName,
-                thumbnail: videoId ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg` : (item.thumbnail || "")
+                thumbnail: vId
+                  ? `https://i.ytimg.com/vi/${vId}/mqdefault.jpg`
+                  : item.thumbnail || ""
               };
             });
-          })
-        );
+          } catch (e) {
+            return [];
+          }
+        })
+      );
 
-        const allVideos = results
-          .flat()
-          .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+      grid.innerHTML = "";
+      const allVideos = results
+        .flat()
+        .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
 
-        if (allVideos.length === 0) {
-          setStatus("動画を取得できませんでした。しばらくしてから再読み込みしてみてください。");
-          return;
-        }
-
-        setStatus("");
-        allVideos.forEach(v => {
-          const card = document.createElement("a");
-          card.className = "card";
-          card.href = v.link;
-          card.target = "_blank";
-          card.rel = "noopener noreferrer";
-          card.innerHTML = `
-            <img class="thumb" src="${escapeHtml(v.thumbnail)}" alt="" loading="lazy" />
-            <div class="card-body">
-              <div class="channel-badge">${escapeHtml(v.channelName)}</div>
-              <div class="video-title">${escapeHtml(v.title)}</div>
-              <div class="video-date">${formatDate(v.pubDate)}</div>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-      } catch (e) {
-        setStatus("読み込み中にエラーが発生しました。");
+      if (allVideos.length === 0) {
+        grid.innerHTML = '<div class="status-msg">動画を取得できませんでした。</div>';
+        return;
       }
+
+      allVideos.forEach(v => {
+        const card = document.createElement("a");
+        card.className = "card";
+        card.href = v.link;
+        card.target = "_blank";
+        card.rel = "noopener noreferrer";
+        card.innerHTML = `
+          <img class="thumb" src="${escapeHtml(v.thumbnail)}" alt="" loading="lazy" />
+          <div class="card-body">
+            <div class="channel-badge">${escapeHtml(v.channelName)}</div>
+            <div class="video-title">${escapeHtml(v.title)}</div>
+            <div class="video-date">${formatDate(v.pubDate)}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
     }
 
-    function setStatus(msg) {
-      document.getElementById("statusArea").textContent = msg;
-    }
-
-    function formatDate(dateStr) {
-      const d = new Date(dateStr);
-      if (isNaN(d.getTime())) return dateStr;
-      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    function formatDate(dStr) {
+      const d = new Date(dStr);
+      if (isNaN(d.getTime())) return dStr;
+      return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(
+        d.getDate()
+      ).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(
+        d.getMinutes()
+      ).padStart(2, "0")}`;
     }
 
     function escapeHtml(str) {
@@ -538,15 +713,9 @@
         .replace(/"/g, "&quot;");
     }
 
-    function decodeHtmlEntities(str) {
-      const txt = document.createElement("textarea");
-      txt.innerHTML = str;
-      return txt.value;
-    }
-
     function renderAll() {
       renderTabs();
-      renderChannelList();
+      renderSidebar();
       loadCurrentTabVideos();
     }
 
